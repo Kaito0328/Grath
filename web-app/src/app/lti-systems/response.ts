@@ -6,6 +6,12 @@ export const presets = [
   { name: "二次共振", definitions: "G=1|1,0.2,1", expression: "G" },
   { name: "積分器", definitions: "G=1|0,1", expression: "G" },
   { name: "不安定系", definitions: "G=1|-1,1", expression: "G" },
+  {
+    name: "安定余裕の例",
+    definitions: "G=1|0,1,2,1\nH=1",
+    expression: "feedback(G,H)",
+  },
+  { name: "複数交差", definitions: "G=0.5|1,0.2,1", expression: "G" },
   { name: "負帰還", definitions: "G=1|1,1\nH=1", expression: "feedback(G,H)" },
 ];
 export type Settings = {

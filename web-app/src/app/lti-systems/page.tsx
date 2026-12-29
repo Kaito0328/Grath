@@ -22,6 +22,7 @@ import { Text } from "../../design/baseComponents/Text";
 import { LinkText } from "../../design/baseComponents/LinkText";
 import { AppMenu } from "../../shared/nav/AppMenu";
 import { ensureClientSdkReady } from "../../shared/wasm/ensureClientSdkReady";
+import { Margins } from "./Margins";
 import { TimeDomain, PoleZeroMap } from "./TimeDomain";
 import { ResponsePlot, format } from "./ResponsePlot";
 import { analyze, presets, type Settings } from "./response";
@@ -146,7 +147,9 @@ export default function FrequencyPage() {
   const [revision, setRevision] = useState(0);
   const [diagramMode, setDiagramMode] = useState(false);
   const [transfer, setTransfer] = useState("");
-  const [timeView, setTimeView] = useState(false);
+  const [view, setView] = useState<"frequency" | "time" | "margins">(
+    "frequency",
+  );
   const [applied, setApplied] = useState<Settings>();
   const [points, setPoints] = useState<ReturnType<typeof analyze>>();
   const [reference, setReference] = useState<{
@@ -372,7 +375,7 @@ export default function FrequencyPage() {
             </Button>
           )}
         </View>
-        {reference && (
+        {reference && view !== "margins" && (
           <Stack gap="sm" className="border-l-4 border-orange-400 pl-3">
             <Text className="break-all">
               比較基準「{reference.name}」 {reference.label}
@@ -384,41 +387,46 @@ export default function FrequencyPage() {
         )}
         {busy && <Text>読み込み中…</Text>}
         <View className="flex flex-wrap gap-2">
-          <Button
-            variant={timeView ? "outline" : "solid"}
-            aria-pressed={!timeView}
-            onClick={() => setTimeView(false)}
-          >
-            周波数応答
-          </Button>
-          <Button
-            variant={timeView ? "solid" : "outline"}
-            aria-pressed={timeView}
-            onClick={() => setTimeView(true)}
-          >
-            時間応答・極零点
-          </Button>
+          {(
+            [
+              ["frequency", "周波数応答"],
+              ["time", "時間応答・極零点"],
+              ["margins", "安定余裕"],
+            ] as const
+          ).map(([id, label]) => (
+            <Button
+              key={id}
+              variant={view === id ? "solid" : "outline"}
+              aria-pressed={view === id}
+              onClick={() => setView(id)}
+            >
+              {label}
+            </Button>
+          ))}
         </View>
         {!busy && !applied && !error && (
           <Text>
             入力を変更しました。「応答を計算」でグラフを更新してください。
           </Text>
         )}
-        {error && (!timeView || !applied) && (
+        {error && (view === "frequency" || !applied) && (
           <Text role="alert">計算できませんでした {error}</Text>
         )}
-        {!timeView && typeof baseline === "string" && (
+        {view === "frequency" && typeof baseline === "string" && (
           <Text role="alert">
             基準の周波数応答を計算できませんでした {baseline}
           </Text>
         )}
-        {!timeView && points && (
+        {view === "frequency" && points && (
           <Results
             points={points}
             baseline={typeof baseline === "string" ? undefined : baseline}
           />
         )}
-        {timeView && applied && (
+        {view === "margins" && applied && (
+          <Margins system={applied} reference={reference?.system} />
+        )}
+        {view === "time" && applied && (
           <>
             <TimeDomain {...applied} reference={reference?.system} />
             <PoleZeroMap {...applied} />

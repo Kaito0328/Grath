@@ -5,7 +5,16 @@ export function format(v: number) {
   return Number.isFinite(v) ? String(Number(v.toPrecision(4))) : "—";
 }
 
+export type Marker = {
+  index: number;
+  value: number;
+  target?: number;
+  label: string;
+  color: string;
+};
 type Props = {
+  markers?: Marker[];
+  guides?: number[];
   title: string;
   series: number[][];
   ticks: string[];
@@ -21,8 +30,14 @@ export function ResponsePlot({
   cursor,
   select,
   comparison,
+  markers = [],
+  guides = [],
 }: Props) {
-  const valid = series.flat().filter(Number.isFinite);
+  const valid = [
+    ...series.flat(),
+    ...guides,
+    ...markers.flatMap((m) => [m.value, m.target ?? m.value]),
+  ].filter(Number.isFinite);
   const lower = Math.min(...valid, 0),
     upper = Math.max(...valid, 0);
   const padding = Math.max((upper - lower) * 0.07, 0.1);
@@ -94,6 +109,25 @@ export function ResponsePlot({
           );
         })}
         <path d={"M76 " + y(0) + "h584"} stroke="currentColor" opacity=".36" />
+        {guides.map((v) => (
+          <g key={v}>
+            <path
+              d={"M76 " + y(v) + "h584"}
+              stroke="currentColor"
+              strokeDasharray="4 4"
+              opacity=".6"
+            />
+            <text
+              x={655}
+              y={y(v) - 4}
+              textAnchor="end"
+              fontSize="13"
+              fill="currentColor"
+            >
+              {format(v)}
+            </text>
+          </g>
+        ))}
         {series.map((values, k) => (
           <path
             key={k}
@@ -114,6 +148,29 @@ export function ResponsePlot({
               )
               .join(" ")}
           />
+        ))}
+        {markers.map(({ index, value, target, color, label }, i) => (
+          <g key={i} stroke={color}>
+            <title>{label}</title>
+            <path
+              d={"M" + x(index) + " 14V158"}
+              strokeDasharray="3 4"
+              opacity=".65"
+            />
+            {target !== undefined && (
+              <path
+                d={"M" + x(index) + " " + y(value) + "V" + y(target)}
+                strokeWidth="3"
+              />
+            )}
+            <circle
+              cx={x(index)}
+              cy={y(value)}
+              r={target === undefined ? 6 : 4}
+              fill={target === undefined ? "white" : color}
+              strokeWidth="2"
+            />
+          </g>
         ))}
         {cursor !== undefined && (
           <g>
