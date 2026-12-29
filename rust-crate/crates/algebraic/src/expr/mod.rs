@@ -5,6 +5,10 @@ use std::str::FromStr;
 
 use crate::error::Result;
 
+mod syntax;
+mod eval;
+pub use syntax::{Expression, is_valid_identifier, parse_expression};
+pub use eval::{Evaluator, Function, scalar_evaluator};
 pub mod fmt;
 pub mod ops;
 pub(crate) mod parser;
