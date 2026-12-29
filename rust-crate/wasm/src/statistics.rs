@@ -526,6 +526,26 @@ impl WasmStatisticsApi {
         StatisticsApi::logistic_predict(coefficients_csv, x_csv)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
+    pub fn run_kalman_filter_step(
+        state_csv: String,
+        covariance_matrix_csv: String,
+        f_matrix_csv: String,
+        h_matrix_csv: String,
+        q_matrix_csv: String,
+        r_matrix_csv: String,
+        observation_csv: String,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::run_kalman_filter_step(
+            state_csv,
+            covariance_matrix_csv,
+            f_matrix_csv,
+            h_matrix_csv,
+            q_matrix_csv,
+            r_matrix_csv,
+            observation_csv,
+        )
+        .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn run_kalman_filter(
         initial_x_csv: String,
         initial_p_matrix_csv: String,

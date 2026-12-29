@@ -278,7 +278,7 @@ pub fn lasso_regression(
     })
 }
 
-fn matrix_to_rows(m: &Matrix<f64>) -> Vec<Vec<f64>> {
+pub(crate) fn matrix_to_rows(m: &Matrix<f64>) -> Vec<Vec<f64>> {
     (0..m.rows)
         .map(|r| (0..m.cols).map(|c| m[(r, c)]).collect::<Vec<_>>())
         .collect::<Vec<_>>()
@@ -785,6 +785,13 @@ impl KalmanFilter {
     }
 
     pub fn update(&mut self, z: &Vector<f64>) -> StatisticsResult<()> {
+        self.correct(z).map(|_| ())
+    }
+
+    pub(crate) fn correct(
+        &mut self,
+        z: &Vector<f64>,
+    ) -> StatisticsResult<(Vector<f64>, Matrix<f64>, Matrix<f64>)> {
         if z.len() != self.h.rows {
             return Err(StatisticsError::InvalidParameter {
                 what: "z",
@@ -802,10 +809,11 @@ impl KalmanFilter {
         })?;
         let k = y.transpose();
 
-        self.x = &self.x + &k * (z - &self.h * &self.x);
+        let innovation = z - &self.h * &self.x;
+        self.x = &self.x + &k * &innovation;
         let i_kh = &Matrix::identity(self.p.rows) - &(&k * &self.h);
         self.p = &(&i_kh * &self.p) * &i_kh.transpose() + &(&k * &self.r) * &k.transpose();
-        Ok(())
+        Ok((innovation, s, k))
     }
 
     pub fn state(&self) -> &Vector<f64> {

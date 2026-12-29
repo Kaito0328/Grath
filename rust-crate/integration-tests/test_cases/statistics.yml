@@ -154,3 +154,7 @@
 - function: StatisticsApi::evaluate_expression
   inputs: ["normal_cdf(0,0,1)", ""]
   expected: "0.5"
+
+- function: StatisticsApi::run_kalman_filter_step
+  inputs: ["0","1","1","1","0","1","2"]
+  expected: '{"filtered_covariance":[[0.5]],"filtered_state":[1.0],"innovation":[2.0],"innovation_covariance":[[2.0]],"kalman_gain":[[0.5]],"predicted_covariance":[[1.0]],"predicted_state":[0.0]}'

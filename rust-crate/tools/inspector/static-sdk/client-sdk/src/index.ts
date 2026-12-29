@@ -40,3 +40,4 @@ export { evaluateExpression as statisticsExpression } from "./wrappers/statistic
 export { evaluateExpression as signalProcessingExpression } from "./wrappers/signalProcessing";
 export { evaluateExpression as finiteFieldExpression } from "./wrappers/finiteField";
 export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/ltiSystems";
+export { runKalmanFilterStep } from "./wrappers/statistics";

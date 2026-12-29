@@ -283,6 +283,20 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 StatisticsApi::evaluate_expression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "StatisticsApi::run_kalman_filter_step" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+            let arg2 = inputs[2].to_string();
+            let arg3 = inputs[3].to_string();
+            let arg4 = inputs[4].to_string();
+            let arg5 = inputs[5].to_string();
+            let arg6 = inputs[6].to_string();
+
+            let result =
+                StatisticsApi::run_kalman_filter_step(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
+                    .map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

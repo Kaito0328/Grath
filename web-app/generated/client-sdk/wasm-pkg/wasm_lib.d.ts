@@ -516,6 +516,7 @@ export class WasmStatisticsApi {
     static run_gmm_predict(data_matrix_csv: string, x_csv: string, k: number, max_iter: number, tol: number): number;
     static run_gmm_predict_proba(data_matrix_csv: string, x_csv: string, k: number, max_iter: number, tol: number): string;
     static run_kalman_filter(initial_x_csv: string, initial_p_matrix_csv: string, f_matrix_csv: string, h_matrix_csv: string, q_matrix_csv: string, r_matrix_csv: string, observations_matrix_csv: string): string;
+    static run_kalman_filter_step(state_csv: string, covariance_matrix_csv: string, f_matrix_csv: string, h_matrix_csv: string, q_matrix_csv: string, r_matrix_csv: string, observation_csv: string): string;
     static run_kruskal_wallis(groups_csv: string, tail: string): string;
     static run_lasso_regression(x_matrix_csv: string, y_csv: string, alpha: number, max_iter: number, tol: number): string;
     static run_logistic_regression(x_matrix_csv: string, y_csv: string, alpha: number, max_iter: number): string;

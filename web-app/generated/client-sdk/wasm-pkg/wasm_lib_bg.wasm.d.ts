@@ -66,6 +66,7 @@ export const wasmstatisticsapi_run_gmm_pdf: (a: number, b: number, c: number, d:
 export const wasmstatisticsapi_run_gmm_predict: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number];
 export const wasmstatisticsapi_run_gmm_predict_proba: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
 export const wasmstatisticsapi_run_kalman_filter: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => [number, number, number, number];
+export const wasmstatisticsapi_run_kalman_filter_step: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => [number, number, number, number];
 export const wasmstatisticsapi_run_kruskal_wallis: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const wasmstatisticsapi_run_lasso_regression: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
 export const wasmstatisticsapi_run_logistic_regression: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];

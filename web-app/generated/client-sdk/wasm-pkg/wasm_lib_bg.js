@@ -4900,6 +4900,48 @@ export class WasmStatisticsApi {
         }
     }
     /**
+     * @param {string} state_csv
+     * @param {string} covariance_matrix_csv
+     * @param {string} f_matrix_csv
+     * @param {string} h_matrix_csv
+     * @param {string} q_matrix_csv
+     * @param {string} r_matrix_csv
+     * @param {string} observation_csv
+     * @returns {string}
+     */
+    static run_kalman_filter_step(state_csv, covariance_matrix_csv, f_matrix_csv, h_matrix_csv, q_matrix_csv, r_matrix_csv, observation_csv) {
+        let deferred9_0;
+        let deferred9_1;
+        try {
+            const ptr0 = passStringToWasm0(state_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(covariance_matrix_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len1 = WASM_VECTOR_LEN;
+            const ptr2 = passStringToWasm0(f_matrix_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len2 = WASM_VECTOR_LEN;
+            const ptr3 = passStringToWasm0(h_matrix_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len3 = WASM_VECTOR_LEN;
+            const ptr4 = passStringToWasm0(q_matrix_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len4 = WASM_VECTOR_LEN;
+            const ptr5 = passStringToWasm0(r_matrix_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len5 = WASM_VECTOR_LEN;
+            const ptr6 = passStringToWasm0(observation_csv, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len6 = WASM_VECTOR_LEN;
+            const ret = wasm.wasmstatisticsapi_run_kalman_filter_step(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5, ptr6, len6);
+            var ptr8 = ret[0];
+            var len8 = ret[1];
+            if (ret[3]) {
+                ptr8 = 0; len8 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred9_0 = ptr8;
+            deferred9_1 = len8;
+            return getStringFromWasm0(ptr8, len8);
+        } finally {
+            wasm.__wbindgen_free(deferred9_0, deferred9_1, 1);
+        }
+    }
+    /**
      * @param {string} groups_csv
      * @param {string} tail
      * @returns {string}

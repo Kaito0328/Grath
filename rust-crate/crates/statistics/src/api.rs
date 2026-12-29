@@ -597,6 +597,36 @@ impl StatisticsApi {
         logistic_predict(&coefficients, &x)
     }
 
+    pub fn run_kalman_filter_step(
+        state_csv: String,
+        covariance_matrix_csv: String,
+        f_matrix_csv: String,
+        h_matrix_csv: String,
+        q_matrix_csv: String,
+        r_matrix_csv: String,
+        observation_csv: String,
+    ) -> Result<String> {
+        use crate::modeling::{matrix_to_rows, KalmanFilter};
+        let mut filter = KalmanFilter::new(
+            parse_vector(&state_csv)?,
+            parse_matrix(&covariance_matrix_csv)?,
+            parse_matrix(&f_matrix_csv)?,
+            parse_matrix(&h_matrix_csv)?,
+            parse_matrix(&q_matrix_csv)?,
+            parse_matrix(&r_matrix_csv)?,
+        )?;
+        filter.predict();
+        let predicted_state = filter.state().as_slice().to_vec();
+        let predicted_covariance = matrix_to_rows(filter.covariance());
+        let (innovation, s, k) = filter.correct(&parse_vector(&observation_csv)?)?;
+        to_json(&serde_json::json!({
+            "predicted_state": predicted_state, "predicted_covariance": predicted_covariance,
+            "innovation":innovation.as_slice(), "innovation_covariance":matrix_to_rows(&s),
+            "kalman_gain":matrix_to_rows(&k), "filtered_state":filter.state().as_slice(),
+            "filtered_covariance":matrix_to_rows(filter.covariance())
+        }))
+    }
+
     pub fn run_kalman_filter(
         initial_x_csv: String,
         initial_p_matrix_csv: String,

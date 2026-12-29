@@ -177,6 +177,20 @@ describe('statistics wasm integration', () => {
     });
   });
 
+  describe('StatisticsApi::run_kalman_filter_step', () => {
+    it('case 1', () => {
+      const arg0 = "0";
+      const arg1 = "1";
+      const arg2 = "1";
+      const arg3 = "1";
+      const arg4 = "0";
+      const arg5 = "1";
+      const arg6 = "2";
+      const result = statistics.runKalmanFilterStep(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+      expect(normalizeJsonNumbers(JSON.parse(String(result)))).toEqual(normalizeJsonNumbers(JSON.parse("{\"filtered_covariance\":[[0.5]],\"filtered_state\":[1.0],\"innovation\":[2.0],\"innovation_covariance\":[[2.0]],\"kalman_gain\":[[0.5]],\"predicted_covariance\":[[1.0]],\"predicted_state\":[0.0]}")));
+    });
+  });
+
   describe('StatisticsApi::run_lasso_regression', () => {
     it('case 1', () => {
       const arg0 = "1,0;1,1;1,2;1,3";

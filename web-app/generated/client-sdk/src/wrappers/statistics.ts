@@ -105,6 +105,10 @@ export function logisticPredict(coefficients_csv: string, x_csv: string): number
     return getWasm().WasmStatisticsApi.logistic_predict(coefficients_csv, x_csv);
 }
 
+export function runKalmanFilterStep(state_csv: string, covariance_matrix_csv: string, f_matrix_csv: string, h_matrix_csv: string, q_matrix_csv: string, r_matrix_csv: string, observation_csv: string): string {
+    return getWasm().WasmStatisticsApi.run_kalman_filter_step(state_csv, covariance_matrix_csv, f_matrix_csv, h_matrix_csv, q_matrix_csv, r_matrix_csv, observation_csv);
+}
+
 export function runKalmanFilter(initial_x_csv: string, initial_p_matrix_csv: string, f_matrix_csv: string, h_matrix_csv: string, q_matrix_csv: string, r_matrix_csv: string, observations_matrix_csv: string): string {
     return getWasm().WasmStatisticsApi.run_kalman_filter(initial_x_csv, initial_p_matrix_csv, f_matrix_csv, h_matrix_csv, q_matrix_csv, r_matrix_csv, observations_matrix_csv);
 }

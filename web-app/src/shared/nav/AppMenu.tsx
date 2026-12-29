@@ -98,6 +98,7 @@ const sections: MenuSection[] = [
 		key: "statistics",
 		item: { key: "statistics", href: routes.statistics.root, label: featureLabels.statistics.ja },
 		children: [
+			{ key: "statistics.kalman", href: "/statistics/kalman", label: "カルマンフィルタ" },
 			{ key: "statistics.expression", href: "/statistics/expression", label: "数式入力" },
 			{ key: "statistics.workshop", href: routes.statistics.workshop, label: "ワークショップ" },
 			{ key: "statistics.testing", href: routes.statistics.testing, label: "仮説検定" },

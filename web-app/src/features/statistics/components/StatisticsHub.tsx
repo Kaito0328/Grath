@@ -14,6 +14,13 @@ import Link from "next/link";
 export const StatisticsHub: React.FC = () => {
     const tools = [
         {
+            title: "カルマンフィルタ",
+            description: "観測を1つずつ取り込み、予測と補正、推定の不確かさを比較します。",
+            href: "/statistics/kalman",
+            icon: <Activity className="text-brand-primary" size={32} />,
+            color: "border-blue-500/30"
+        },
+        {
             title: "統計ワークショップ (Workshop)",
             description: "サンプリングからノイズ注入、検定までの実験一連の流れを体験します。",
             href: routes.statistics.workshop,
