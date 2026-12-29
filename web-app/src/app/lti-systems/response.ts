@@ -36,6 +36,10 @@ export function analyze({ definitions, expression, low, high }: Settings) {
             ((Math.log10(end) - Math.log10(start)) * i) / 400),
   );
   const response = ltiFrequencyResponse(expression, definitions, omega);
+  return polarResponse(omega, response);
+}
+
+export function polarResponse(omega: Float64Array, response: Float64Array) {
   let previous = NaN;
   const points = Array.from(omega, (w, i) => {
     const re = response[2 * i],

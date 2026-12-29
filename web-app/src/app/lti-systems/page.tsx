@@ -22,6 +22,7 @@ import { Text } from "../../design/baseComponents/Text";
 import { LinkText } from "../../design/baseComponents/LinkText";
 import { AppMenu } from "../../shared/nav/AppMenu";
 import { ensureClientSdkReady } from "../../shared/wasm/ensureClientSdkReady";
+import { Discrete } from "./Discrete";
 import { Margins } from "./Margins";
 import { TimeDomain, PoleZeroMap } from "./TimeDomain";
 import { ResponsePlot, format } from "./ResponsePlot";
@@ -147,9 +148,9 @@ export default function FrequencyPage() {
   const [revision, setRevision] = useState(0);
   const [diagramMode, setDiagramMode] = useState(false);
   const [transfer, setTransfer] = useState("");
-  const [view, setView] = useState<"frequency" | "time" | "margins">(
-    "frequency",
-  );
+  const [view, setView] = useState<
+    "frequency" | "time" | "margins" | "discrete"
+  >("frequency");
   const [applied, setApplied] = useState<Settings>();
   const [points, setPoints] = useState<ReturnType<typeof analyze>>();
   const [reference, setReference] = useState<{
@@ -375,7 +376,7 @@ export default function FrequencyPage() {
             </Button>
           )}
         </View>
-        {reference && view !== "margins" && (
+        {reference && view !== "margins" && view !== "discrete" && (
           <Stack gap="sm" className="border-l-4 border-orange-400 pl-3">
             <Text className="break-all">
               比較基準「{reference.name}」 {reference.label}
@@ -392,6 +393,7 @@ export default function FrequencyPage() {
               ["frequency", "周波数応答"],
               ["time", "時間応答・極零点"],
               ["margins", "安定余裕"],
+              ["discrete", "離散時間系"],
             ] as const
           ).map(([id, label]) => (
             <Button
@@ -423,6 +425,7 @@ export default function FrequencyPage() {
             baseline={typeof baseline === "string" ? undefined : baseline}
           />
         )}
+        {view === "discrete" && applied && <Discrete system={applied} />}
         {view === "margins" && applied && (
           <Margins system={applied} reference={reference?.system} />
         )}

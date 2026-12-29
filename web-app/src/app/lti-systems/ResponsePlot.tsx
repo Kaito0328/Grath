@@ -13,6 +13,7 @@ export type Marker = {
   color: string;
 };
 type Props = {
+  sampleStride?: number;
   markers?: Marker[];
   guides?: number[];
   title: string;
@@ -30,6 +31,7 @@ export function ResponsePlot({
   cursor,
   select,
   comparison,
+  sampleStride,
   markers = [],
   guides = [],
 }: Props) {
@@ -138,17 +140,26 @@ export function ResponsePlot({
             }
             strokeWidth="2.8"
             d={values
-              .map((v, i) =>
-                Number.isFinite(v)
-                  ? (i && Number.isFinite(values[i - 1]) ? "L" : "M") +
-                    x(i) +
-                    " " +
-                    y(v)
-                  : "",
-              )
+              .map((v, i) => {
+                if (!Number.isFinite(v)) return "";
+                const connected = i > 0 && Number.isFinite(values[i - 1]);
+                if (connected && sampleStride && k > 0)
+                  return "H" + x(i) + "V" + y(v);
+                return (connected ? "L" : "M") + x(i) + " " + y(v);
+              })
               .join(" ")}
           />
         ))}
+        {sampleStride &&
+          series.slice(1).map((values, k) => (
+            <g key={k} fill={colors[k + 1]}>
+              {values.map((v, i) =>
+                i % sampleStride === 0 && Number.isFinite(v) ? (
+                  <circle key={i} cx={x(i)} cy={y(v)} r={k === 0 ? 3.5 : 2} />
+                ) : null,
+              )}
+            </g>
+          ))}
         {markers.map(({ index, value, target, color, label }, i) => (
           <g key={i} stroke={color}>
             <title>{label}</title>
