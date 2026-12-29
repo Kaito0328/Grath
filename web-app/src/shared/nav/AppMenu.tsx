@@ -24,6 +24,10 @@ const sections: MenuSection[] = [
 		item: { key: "home", href: routes.home, label: "ホーム" },
 	},
 	{
+    key: "machineLearning",
+    item: { key: "machineLearning", href: "/machine-learning", label: "機械学習" },
+  },
+  {
 		key: "signalProcessing",
 		item: { key: "signalProcessing", href: routes.signalProcessing.root, label: featureLabels.signalProcessing.ja },
 		children: [

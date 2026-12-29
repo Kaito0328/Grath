@@ -59,6 +59,12 @@ export default function HomePage() {
             icon={<Zap size={28} className="text-yellow-500" />}
           />
           <FeatureLinkCard
+            href="/machine-learning"
+            title="機械学習"
+            description="決定境界と正解率の変化を観察し、学習したモデルで手書き数字を予測します。"
+            icon={<TrendingUp size={28} className="text-teal-500" />}
+          />
+          <FeatureLinkCard
             href={routes.statistics.root}
             title={featureLabels.statistics.ja}
             description="分布、仮説検定、相関、回帰などを横断的に扱います。"
