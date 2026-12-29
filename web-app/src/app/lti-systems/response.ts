@@ -4,6 +4,8 @@ export const presets = [
   { name: "一次ローパス", definitions: "G=1|1,1", expression: "G" },
   { name: "一次ハイパス", definitions: "G=0,1|1,1", expression: "G" },
   { name: "二次共振", definitions: "G=1|1,0.2,1", expression: "G" },
+  { name: "積分器", definitions: "G=1|0,1", expression: "G" },
+  { name: "不安定系", definitions: "G=1|-1,1", expression: "G" },
   { name: "負帰還", definitions: "G=1|1,1\nH=1", expression: "feedback(G,H)" },
 ];
 export type Settings = {

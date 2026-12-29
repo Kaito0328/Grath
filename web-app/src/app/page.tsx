@@ -60,8 +60,8 @@ export default function HomePage() {
           />
           <FeatureLinkCard
             href="/lti-systems"
-            title="伝達関数と周波数応答"
-            description="ボード線図で周波数を選び、正弦波の振幅と位相の変化を比較します。"
+            title="伝達関数とシステム応答"
+            description="ボード線図、ステップ応答、インパルス応答、極零点配置を比較します。"
             icon={<LineChart size={28} className="text-teal-500" />}
           />
           <FeatureLinkCard

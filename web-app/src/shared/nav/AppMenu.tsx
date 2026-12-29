@@ -28,7 +28,7 @@ const sections: MenuSection[] = [
   },
   {
 		key: "ltiSystems",
-		item: { key: "ltiSystems", href: "/lti-systems", label: "伝達関数と周波数応答" },
+		item: { key: "ltiSystems", href: "/lti-systems", label: "伝達関数とシステム応答" },
 		children: [
 			{ key: "ltiSystems.expression", href: "/lti-systems/expression", label: "伝達関数の数式入力" },
 		],

@@ -13,6 +13,7 @@ import { Text } from "../../design/baseComponents/Text";
 import { LinkText } from "../../design/baseComponents/LinkText";
 import { AppMenu } from "../../shared/nav/AppMenu";
 import { ensureClientSdkReady } from "../../shared/wasm/ensureClientSdkReady";
+import { TimeDomain, PoleZeroMap } from "./TimeDomain";
 import { ResponsePlot, format } from "./ResponsePlot";
 import { analyze, presets, type Settings } from "./response";
 
@@ -93,6 +94,8 @@ function Results({ points }: { points: ReturnType<typeof analyze> }) {
 
 export default function FrequencyPage() {
   const [settings, setSettings] = useState<Settings>(initial);
+  const [timeView, setTimeView] = useState(false);
+  const [applied, setApplied] = useState<Settings>();
   const [points, setPoints] = useState<ReturnType<typeof analyze>>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(true);
@@ -100,7 +103,10 @@ export default function FrequencyPage() {
     let active = true;
     ensureClientSdkReady()
       .then(() => {
-        if (active) setPoints(analyze(initial));
+        if (active) {
+          setApplied(initial);
+          setPoints(analyze(initial));
+        }
       })
       .catch((e) => {
         if (active) setError(String(e));
@@ -113,12 +119,14 @@ export default function FrequencyPage() {
     };
   }, []);
   function update(changes: Partial<Settings>) {
+    setApplied(undefined);
     setSettings({ ...settings, ...changes });
     setPoints(undefined);
     setError("");
   }
   function run(next: Settings) {
     setSettings(next);
+    setApplied(next);
     try {
       setPoints(analyze(next));
       setError("");
@@ -129,14 +137,13 @@ export default function FrequencyPage() {
   }
   return (
     <Page
-      title="伝達関数と周波数応答"
+      title="伝達関数とシステム応答"
       leading={<AppMenu />}
       actions={<ThemeSwitcher />}
     >
       <Stack gap="lg" className="max-w-6xl mx-auto">
         <Text>
-          連続時間の伝達関数 G(s) に s = jω
-          を代入し、周波数ごとの振幅と位相の変化をボード線図で確認します。
+          連続時間の伝達関数を入力して、周波数応答と時間応答を比較します。
         </Text>
         <View className="flex flex-wrap gap-2">
           {presets.map((item) => (
@@ -197,13 +204,42 @@ export default function FrequencyPage() {
               })}
             </View>
             <Button disabled={busy} onClick={() => run(settings)}>
-              周波数応答を計算
+              応答を計算
             </Button>
           </Stack>
         </View>
         {busy && <Text>読み込み中…</Text>}
-        {error && <Text role="alert">計算できませんでした {error}</Text>}
-        {points && <Results points={points} />}
+        <View className="flex flex-wrap gap-2">
+          <Button
+            variant={timeView ? "outline" : "solid"}
+            aria-pressed={!timeView}
+            onClick={() => setTimeView(false)}
+          >
+            周波数応答
+          </Button>
+          <Button
+            variant={timeView ? "solid" : "outline"}
+            aria-pressed={timeView}
+            onClick={() => setTimeView(true)}
+          >
+            時間応答・極零点
+          </Button>
+        </View>
+        {!busy && !applied && !error && (
+          <Text>
+            入力を変更しました。「応答を計算」でグラフを更新してください。
+          </Text>
+        )}
+        {error && (!timeView || !applied) && (
+          <Text role="alert">計算できませんでした {error}</Text>
+        )}
+        {!timeView && points && <Results points={points} />}
+        {timeView && applied && (
+          <>
+            <TimeDomain {...applied} />
+            <PoleZeroMap {...applied} />
+          </>
+        )}
         <LinkText href="/lti-systems/expression">
           伝達関数の数式入力を開く →
         </LinkText>
