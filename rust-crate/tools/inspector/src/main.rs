@@ -477,6 +477,10 @@ async fn main() -> Result<()> {
             fs::create_dir_all(&final_output_dir)?;
 
             for target in targets.iter().cloned() {
+                if !is_real_crate(&target) {
+                    println!("Skipping TS tests for {}: not a crates/ member", target);
+                    continue;
+                }
                 let json_path = Path::new(&specs_dir).join(format!("{}.json", target));
                 let yaml_path = Path::new(&cases_dir).join(format!("{}.yml", target));
                 let ts_path =

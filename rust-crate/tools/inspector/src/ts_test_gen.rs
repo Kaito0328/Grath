@@ -16,7 +16,9 @@ fn is_vec_like_return(ret: &str) -> bool {
 }
 
 fn escape_ts_literal(s: &str) -> String {
-    s.replace('\\', "\\\\").replace('"', "\\\"")
+    // 呼び出し側が引用符を付けるため、JSON 文字列の内側だけを返す。
+    let quoted = serde_json::to_string(s).expect("serializing a string cannot fail");
+    quoted[1..quoted.len() - 1].to_owned()
 }
 
 fn is_json_string_expected(return_type: &str, expected: &str) -> bool {
@@ -710,6 +712,7 @@ mod tests {
 
     #[test]
     fn escape_ts_literal_escapes_backslash_and_quote() {
+        assert_eq!(escape_ts_literal("G=1\r\nH=2\t"), r"G=1\r\nH=2\t");
         assert_eq!(escape_ts_literal("\""), "\\\"");
         assert_eq!(escape_ts_literal("\\"), "\\\\");
         assert_eq!(
