@@ -19,6 +19,7 @@ export { setWasmFromWasmLib as setConcreteMathWasm } from "./wrappers/concreteMa
 export { setWasmFromWasmLib as setFiniteFieldWasm } from "./wrappers/finiteField";
 export { setWasmFromWasmLib as setLinalgWasm } from "./wrappers/linalg";
 export { setWasmFromWasmLib as setLtiSystemsWasm } from "./wrappers/ltiSystems";
+export { setWasmFromWasmLib as setMachineLearningWasm } from "./wrappers/machineLearning";
 export { setWasmFromWasmLib as setPolynomialWasm } from "./wrappers/polynomial";
 export { setWasmFromWasmLib as setSignalProcessingWasm } from "./wrappers/signalProcessing";
 export { setWasmFromWasmLib as setSourceCodingWasm } from "./wrappers/sourceCoding";
@@ -31,6 +32,7 @@ import { setWasmFromWasmLib as setConcreteMathWasmFromWasmLib } from "./wrappers
 import { setWasmFromWasmLib as setFiniteFieldWasmFromWasmLib } from "./wrappers/finiteField";
 import { setWasmFromWasmLib as setLinalgWasmFromWasmLib } from "./wrappers/linalg";
 import { setWasmFromWasmLib as setLtiSystemsWasmFromWasmLib } from "./wrappers/ltiSystems";
+import { setWasmFromWasmLib as setMachineLearningWasmFromWasmLib } from "./wrappers/machineLearning";
 import { setWasmFromWasmLib as setPolynomialWasmFromWasmLib } from "./wrappers/polynomial";
 import { setWasmFromWasmLib as setSignalProcessingWasmFromWasmLib } from "./wrappers/signalProcessing";
 import { setWasmFromWasmLib as setSourceCodingWasmFromWasmLib } from "./wrappers/sourceCoding";
@@ -46,6 +48,7 @@ export function bindWasmFromWasmLib(wasmLib: unknown) {
 	setFiniteFieldWasmFromWasmLib(wasmLib);
 	setLinalgWasmFromWasmLib(wasmLib);
 	setLtiSystemsWasmFromWasmLib(wasmLib);
+	setMachineLearningWasmFromWasmLib(wasmLib);
 	setPolynomialWasmFromWasmLib(wasmLib);
 	setSignalProcessingWasmFromWasmLib(wasmLib);
 	setSourceCodingWasmFromWasmLib(wasmLib);
@@ -81,3 +84,4 @@ export { evaluateExpression as finiteFieldExpression } from "./wrappers/finiteFi
 export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/ltiSystems";
 export { runKalmanFilterStep } from "./wrappers/statistics";
 export { pitchHz } from "./wrappers/signalProcessing";
+export { trainEpoch, predictClasses } from "./wrappers/machineLearning";

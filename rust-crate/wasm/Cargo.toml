@@ -30,6 +30,7 @@ finite-field = { path = "../crates/finite-field" }
 source-coding = { path = "../crates/source-coding" }
 coding = { path = "../crates/coding" }
 signal-processing = { path = "../crates/signal-processing" }
+machine-learning = { path = "../crates/machine-learning" }
 statistics = { path = "../crates/statistics" }
 rand = { version = "0.8", features = ["small_rng"] }
 rand_distr = "0.4"

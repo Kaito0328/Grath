@@ -42,3 +42,4 @@ export { evaluateExpression as finiteFieldExpression } from "./wrappers/finiteFi
 export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/ltiSystems";
 export { runKalmanFilterStep } from "./wrappers/statistics";
 export { pitchHz } from "./wrappers/signalProcessing";
+export { trainEpoch, predictClasses } from "./wrappers/machineLearning";

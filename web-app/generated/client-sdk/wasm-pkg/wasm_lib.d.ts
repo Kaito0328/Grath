@@ -298,6 +298,15 @@ export class WasmLz78Code {
     toString(): string;
 }
 
+export class WasmMachineLearningApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    static predict_classes(weights: Float64Array, features: Float64Array, width: number, hidden: number, classes: number): Float64Array;
+    toString(): string;
+    static train_epoch(weights: Float64Array, features: Float64Array, labels: Float64Array, width: number, hidden: number, classes: number, rate: number): Float64Array;
+}
+
 export class WasmMarkov {
     private constructor();
     free(): void;

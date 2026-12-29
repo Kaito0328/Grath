@@ -19,6 +19,7 @@ coding = { path = "../crates/coding" }
 finite-field = { path = "../crates/finite-field" }
 source-coding = { path = "../crates/source-coding" }
 signal-processing = { path = "../crates/signal-processing" }
+machine-learning = { path = "../crates/machine-learning" }
 statistics = { path = "../crates/statistics" }
 concrete-math = { path = "../crates/concrete-math" }
 serde = { version = "1.0", features = ["derive"] }

@@ -2763,6 +2763,81 @@ export class WasmLz78Code {
 }
 if (Symbol.dispose) WasmLz78Code.prototype[Symbol.dispose] = WasmLz78Code.prototype.free;
 
+export class WasmMachineLearningApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmMachineLearningApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmmachinelearningapi_free(ptr, 0);
+    }
+    /**
+     * @param {Float64Array} weights
+     * @param {Float64Array} features
+     * @param {number} width
+     * @param {number} hidden
+     * @param {number} classes
+     * @returns {Float64Array}
+     */
+    static predict_classes(weights, features, width, hidden, classes) {
+        const ptr0 = passArrayF64ToWasm0(weights, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArrayF64ToWasm0(features, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmmachinelearningapi_predict_classes(ptr0, len0, ptr1, len1, width, hidden, classes);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v3 = getArrayF64FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+        return v3;
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmmachinelearningapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @param {Float64Array} weights
+     * @param {Float64Array} features
+     * @param {Float64Array} labels
+     * @param {number} width
+     * @param {number} hidden
+     * @param {number} classes
+     * @param {number} rate
+     * @returns {Float64Array}
+     */
+    static train_epoch(weights, features, labels, width, hidden, classes, rate) {
+        const ptr0 = passArrayF64ToWasm0(weights, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArrayF64ToWasm0(features, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ptr2 = passArrayF64ToWasm0(labels, wasm.__wbindgen_malloc);
+        const len2 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmmachinelearningapi_train_epoch(ptr0, len0, ptr1, len1, ptr2, len2, width, hidden, classes, rate);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v4 = getArrayF64FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+        return v4;
+    }
+}
+if (Symbol.dispose) WasmMachineLearningApi.prototype[Symbol.dispose] = WasmMachineLearningApi.prototype.free;
+
 export class WasmMarkov {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -8180,6 +8255,9 @@ const WasmLtiSystemsApiFinalization = (typeof FinalizationRegistry === 'undefine
 const WasmLz78CodeFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmlz78code_free(ptr >>> 0, 1));
+const WasmMachineLearningApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmmachinelearningapi_free(ptr >>> 0, 1));
 const WasmMarkovFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmmarkov_free(ptr >>> 0, 1));

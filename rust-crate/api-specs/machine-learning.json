@@ -1,0 +1,636 @@
+{
+  "structs": [
+    {
+      "name": "MachineLearningApi",
+      "crate_name": "machine-learning",
+      "doc": "",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    }
+  ],
+  "impl_blocks": [
+    {
+      "crate_name": "machine-learning",
+      "target_struct": "MachineLearningApi",
+      "functions": [
+        {
+          "name": "predict_classes",
+          "visibility": "pub",
+          "args": [
+            "weights : Vec < f64 >",
+            "features : Vec < f64 >",
+            "width : usize",
+            "hidden : usize",
+            "classes : usize"
+          ],
+          "return_type": "Result < Vec < f64 > , String >",
+          "doc": "",
+          "source_code": "pub fn predict_classes (weights : Vec < f64 > , features : Vec < f64 > , width : usize , hidden : usize , classes : usize ,) -> Result < Vec < f64 > , String > { validate (& weights , & features , width , hidden , classes) ? ; let len = (features . len () / width) . checked_mul (classes) . filter (| n | * n <= 16_000_000) . ok_or (\"Output too large\") ? ; let mut result = vec ! [0. ; len] ; let mut z = vec ! [0. ; hidden] ; for (x , out) in features . chunks_exact (width) . zip (result . chunks_exact_mut (classes)) { forward (& weights , x , & mut z , out) ; } if result . iter () . any (| v | ! v . is_finite ()) { return Err (\"Non-finite predictions\" . into ()) ; } Ok (result) }",
+          "typed_args": [
+            {
+              "name": "weights",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "features",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "hidden",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "classes",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Vec": {
+                    "Primitive": "F64"
+                  }
+                },
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "train_epoch",
+          "visibility": "pub",
+          "args": [
+            "weights : Vec < f64 >",
+            "features : Vec < f64 >",
+            "labels : Vec < f64 >",
+            "width : usize",
+            "hidden : usize",
+            "classes : usize",
+            "rate : f64"
+          ],
+          "return_type": "Result < Vec < f64 > , String >",
+          "doc": "",
+          "source_code": "pub fn train_epoch (weights : Vec < f64 > , features : Vec < f64 > , labels : Vec < f64 > , width : usize , hidden : usize , classes : usize , rate : f64 ,) -> Result < Vec < f64 > , String > { validate (& weights , & features , width , hidden , classes) ? ; if labels . len () != features . len () / width || labels . iter () . any (| v | v . fract () != 0. || * v < 0. || * v >= classes as f64) || ! (rate > 0. && rate <= 1.) { return Err (\"Invalid labels or learning rate\" . into ()) ; } let mut w = weights ; let mut z = vec ! [0. ; hidden] ; let mut delta = vec ! [0. ; hidden] ; let mut out = vec ! [0. ; classes] ; for (x , y) in features . chunks_exact (width) . zip (labels) { forward (& w , x , & mut z , & mut out) ; out [y as usize] -= 1. ; delta . fill (0.) ; let (a , b) = w . split_at_mut ((width + 1) * hidden) ; for (row , & grad) in b . chunks_exact_mut (hidden + 1) . zip (& out) { for j in 0 .. hidden { delta [j] += row [j] * grad ; row [j] -= rate * grad * z [j] ; } row [hidden] -= rate * grad ; } for (j , row) in a . chunks_exact_mut (width + 1) . enumerate () { let step = rate * delta [j] * (1. - z [j] * z [j]) ; for (v , x) in row . iter_mut () . zip (x) { * v -= step * x ; } row [width] -= step ; } } if w . iter () . any (| v | ! v . is_finite ()) { return Err (\"Training diverged\" . into ()) ; } Ok (w) }",
+          "typed_args": [
+            {
+              "name": "weights",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "features",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "labels",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "hidden",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "classes",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Vec": {
+                    "Primitive": "F64"
+                  }
+                },
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    }
+  ],
+  "crate_apis": [
+    {
+      "crate_name": "machine-learning",
+      "api_struct": "MachineLearningApi",
+      "api_crate_name": "machine-learning",
+      "functions": [
+        {
+          "name": "predict_classes",
+          "visibility": "pub",
+          "args": [
+            "weights : Vec < f64 >",
+            "features : Vec < f64 >",
+            "width : usize",
+            "hidden : usize",
+            "classes : usize"
+          ],
+          "return_type": "Result < Vec < f64 > , String >",
+          "doc": "",
+          "source_code": "pub fn predict_classes (weights : Vec < f64 > , features : Vec < f64 > , width : usize , hidden : usize , classes : usize ,) -> Result < Vec < f64 > , String > { validate (& weights , & features , width , hidden , classes) ? ; let len = (features . len () / width) . checked_mul (classes) . filter (| n | * n <= 16_000_000) . ok_or (\"Output too large\") ? ; let mut result = vec ! [0. ; len] ; let mut z = vec ! [0. ; hidden] ; for (x , out) in features . chunks_exact (width) . zip (result . chunks_exact_mut (classes)) { forward (& weights , x , & mut z , out) ; } if result . iter () . any (| v | ! v . is_finite ()) { return Err (\"Non-finite predictions\" . into ()) ; } Ok (result) }",
+          "typed_args": [
+            {
+              "name": "weights",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "features",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "hidden",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "classes",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Vec": {
+                    "Primitive": "F64"
+                  }
+                },
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "train_epoch",
+          "visibility": "pub",
+          "args": [
+            "weights : Vec < f64 >",
+            "features : Vec < f64 >",
+            "labels : Vec < f64 >",
+            "width : usize",
+            "hidden : usize",
+            "classes : usize",
+            "rate : f64"
+          ],
+          "return_type": "Result < Vec < f64 > , String >",
+          "doc": "",
+          "source_code": "pub fn train_epoch (weights : Vec < f64 > , features : Vec < f64 > , labels : Vec < f64 > , width : usize , hidden : usize , classes : usize , rate : f64 ,) -> Result < Vec < f64 > , String > { validate (& weights , & features , width , hidden , classes) ? ; if labels . len () != features . len () / width || labels . iter () . any (| v | v . fract () != 0. || * v < 0. || * v >= classes as f64) || ! (rate > 0. && rate <= 1.) { return Err (\"Invalid labels or learning rate\" . into ()) ; } let mut w = weights ; let mut z = vec ! [0. ; hidden] ; let mut delta = vec ! [0. ; hidden] ; let mut out = vec ! [0. ; classes] ; for (x , y) in features . chunks_exact (width) . zip (labels) { forward (& w , x , & mut z , & mut out) ; out [y as usize] -= 1. ; delta . fill (0.) ; let (a , b) = w . split_at_mut ((width + 1) * hidden) ; for (row , & grad) in b . chunks_exact_mut (hidden + 1) . zip (& out) { for j in 0 .. hidden { delta [j] += row [j] * grad ; row [j] -= rate * grad * z [j] ; } row [hidden] -= rate * grad ; } for (j , row) in a . chunks_exact_mut (width + 1) . enumerate () { let step = rate * delta [j] * (1. - z [j] * z [j]) ; for (v , x) in row . iter_mut () . zip (x) { * v -= step * x ; } row [width] -= step ; } } if w . iter () . any (| v | ! v . is_finite ()) { return Err (\"Training diverged\" . into ()) ; } Ok (w) }",
+          "typed_args": [
+            {
+              "name": "weights",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "features",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "labels",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "hidden",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "classes",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Vec": {
+                    "Primitive": "F64"
+                  }
+                },
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    }
+  ],
+  "type_apis": [],
+  "unsupported": []
+}
