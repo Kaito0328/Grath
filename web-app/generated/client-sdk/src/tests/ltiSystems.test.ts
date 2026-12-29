@@ -24,6 +24,36 @@ describe('lti-systems wasm integration', () => {
     ltiSystems.setWasmFromWasmLib(wasm);
   });
 
+  describe('LtiSystemsApi::discrete_response', () => {
+    it('case 1', () => {
+      const arg0 = "G";
+      const arg1 = "G=1|0,1";
+      const arg2 = 1;
+      const arg3 = new Float64Array([3.141592653589793]);
+      const arg4 = 3;
+      const result = ltiSystems.discreteResponse(arg0, arg1, arg2, arg3, arg4);
+      expect(String(result)).toBe("{\"tustin\":{\"a\":[1.0,-1.0],\"b\":[0.5,0.5],\"frequency\":[[0.0,0.0]],\"poles\":[[1.0,0.0]],\"step\":[0.5,1.5,2.5]},\"zoh\":{\"a\":[1.0,-1.0],\"b\":[0.0,1.0],\"frequency\":[[-0.5,0.0]],\"poles\":[[1.0,0.0]],\"step\":[0.0,1.0,2.0]}}");
+    });
+    it('case 2', () => {
+      const arg0 = "2";
+      const arg1 = "";
+      const arg2 = 0.5;
+      const arg3 = new Float64Array([0, 1]);
+      const arg4 = 2;
+      const result = ltiSystems.discreteResponse(arg0, arg1, arg2, arg3, arg4);
+      expect(String(result)).toBe("{\"tustin\":{\"a\":[1.0],\"b\":[2.0],\"frequency\":[[2.0,0.0],[2.0,0.0]],\"poles\":[],\"step\":[2.0,2.0]},\"zoh\":{\"a\":[1.0],\"b\":[2.0],\"frequency\":[[2.0,0.0],[2.0,0.0]],\"poles\":[],\"step\":[2.0,2.0]}}");
+    });
+    it('case 3', () => {
+      const arg0 = "G";
+      const arg1 = "G=1,2|0,1";
+      const arg2 = 0.5;
+      const arg3 = new Float64Array([6.283185307179586]);
+      const arg4 = 3;
+      const result = ltiSystems.discreteResponse(arg0, arg1, arg2, arg3, arg4);
+      expect(String(result)).toBe("{\"tustin\":{\"a\":[1.0,-1.0],\"b\":[2.25,-1.75],\"frequency\":[[2.0,0.0]],\"poles\":[[1.0,0.0]],\"step\":[2.25,2.75,3.25]},\"zoh\":{\"a\":[1.0,-1.0],\"b\":[2.0,-1.5],\"frequency\":[[1.75,0.0]],\"poles\":[[1.0,0.0]],\"step\":[2.0,2.5,3.0]}}");
+    });
+  });
+
   describe('LtiSystemsApi::evaluate_transfer_expression', () => {
     it('case 1', () => {
       const arg0 = "G";

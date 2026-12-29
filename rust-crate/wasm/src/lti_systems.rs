@@ -85,6 +85,16 @@ impl WasmLtiSystemsApi {
 
 #[wasm_bindgen]
 impl WasmLtiSystemsApi {
+    pub fn discrete_response(
+        expression: String,
+        definitions: String,
+        period: f64,
+        omega: Vec<f64>,
+        count: usize,
+    ) -> std::result::Result<String, JsError> {
+        LtiSystemsApi::discrete_response(expression, definitions, period, omega, count)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn stability_margins(
         expression: String,
         definitions: String,

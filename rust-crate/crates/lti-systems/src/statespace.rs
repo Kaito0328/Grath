@@ -191,11 +191,16 @@ impl fmt::Display for DiscreteStateSpace {
 impl DiscreteStateSpace {
     /// 離散の状態空間から SISO 伝達関数へ（多項式比）
     pub fn to_tf_siso(&mut self) -> RationalFunction<f64> {
+        let (num, den) = self.siso_coefficients();
+        RationalFunction::new(num, den)
+    }
+
+    // 表示用の係数は浮動小数点の多項式 GCD による約分を避ける。
+    pub(crate) fn siso_coefficients(&self) -> (Polynomial<f64>, Polynomial<f64>) {
         // 厳密: Faddeev–LeVerrier で p(z)=det(zI-A)=z^n + c1 z^{n-1}+...+c_n を求め、
         // adj(zI-A)B の係数列 w_k を w_0=B, w_k = A w_{k-1} + c_k B で作り、
         // u(z) = Σ (C w_k) z^{n-1-k} として、最終 num(z) = u(z) + D*p(z) を構成する。
         use crate::Polynomial as Poly;
-        use crate::RationalFunction;
 
         let n = self.a.rows;
         assert!(
@@ -209,7 +214,7 @@ impl DiscreteStateSpace {
         if n == 0 {
             let num = Poly::new(vec![self.d[(0, 0)]]);
             let den = Poly::new(vec![1.0]);
-            return RationalFunction::new(num, den);
+            return (num, den);
         }
 
         // 1) Faddeev–LeVerrier: 係数 c1..c_n を得る
@@ -287,7 +292,7 @@ impl DiscreteStateSpace {
 
         let num = Poly::new(num_coeffs);
         let den = Poly::new(den_coeffs);
-        RationalFunction::new(num, den)
+        (num, den)
     }
 }
 

@@ -88,3 +88,4 @@ export { trainEpoch, predictClasses } from "./wrappers/machineLearning";
 export { frequencyResponse as ltiFrequencyResponse } from "./wrappers/ltiSystems";
 export { timeResponse as ltiTimeResponse, poleZeroMap as ltiPoleZeroMap } from "./wrappers/ltiSystems";
 export { stabilityMargins as ltiStabilityMargins } from "./wrappers/ltiSystems";
+export { discreteResponse as ltiDiscreteResponse } from "./wrappers/ltiSystems";

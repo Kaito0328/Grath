@@ -41,3 +41,12 @@
 - function: LtiSystemsApi::stability_margins
   inputs: ["G", "G=2,0,2,0,1|1", 0.5, 2]
   expected: '{"denominator":[1.0],"feedback":false,"gain_crossings":[[1.0,180.0]],"numerator":[2.0,0.0,2.0,0.0,1.0],"phase_crossings":[],"real_axis":true,"unity":false}'
+- function: LtiSystemsApi::discrete_response
+  inputs: ["G", "G=1|0,1", 1, "3.141592653589793", 3]
+  expected: '{"tustin":{"a":[1.0,-1.0],"b":[0.5,0.5],"frequency":[[0.0,0.0]],"poles":[[1.0,0.0]],"step":[0.5,1.5,2.5]},"zoh":{"a":[1.0,-1.0],"b":[0.0,1.0],"frequency":[[-0.5,0.0]],"poles":[[1.0,0.0]],"step":[0.0,1.0,2.0]}}'
+- function: LtiSystemsApi::discrete_response
+  inputs: ["2", "", 0.5, "0,1", 2]
+  expected: '{"tustin":{"a":[1.0],"b":[2.0],"frequency":[[2.0,0.0],[2.0,0.0]],"poles":[],"step":[2.0,2.0]},"zoh":{"a":[1.0],"b":[2.0],"frequency":[[2.0,0.0],[2.0,0.0]],"poles":[],"step":[2.0,2.0]}}'
+- function: LtiSystemsApi::discrete_response
+  inputs: ["G", "G=1,2|0,1", 0.5, "6.283185307179586", 3]
+  expected: '{"tustin":{"a":[1.0,-1.0],"b":[2.25,-1.75],"frequency":[[2.0,0.0]],"poles":[[1.0,0.0]],"step":[2.25,2.75,3.25]},"zoh":{"a":[1.0,-1.0],"b":[2.0,-1.5],"frequency":[[1.75,0.0]],"poles":[[1.0,0.0]],"step":[2.0,2.5,3.0]}}'

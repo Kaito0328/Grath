@@ -287,6 +287,7 @@ export class WasmLtiSystemsApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
+    static discrete_response(expression: string, definitions: string, period: number, omega: Float64Array, count: number): string;
     static evaluate_transfer_expression(expression: string, definitions: string): string;
     static frequency_response(expression: string, definitions: string, omega: Float64Array): Float64Array;
     static pole_zero_map(expression: string, definitions: string): Float64Array;

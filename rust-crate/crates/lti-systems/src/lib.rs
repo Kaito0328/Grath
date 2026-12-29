@@ -6,6 +6,7 @@ pub mod diagram;
 pub mod discrete;
 pub mod error;
 mod margins;
+mod sampling;
 pub mod plot;
 mod responses;
 pub mod statespace;

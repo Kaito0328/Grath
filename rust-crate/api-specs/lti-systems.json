@@ -412,6 +412,118 @@
       "target_struct": "LtiSystemsApi",
       "functions": [
         {
+          "name": "discrete_response",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String",
+            "period : f64",
+            "omega : Vec < f64 >",
+            "count : usize"
+          ],
+          "return_type": "Result < String , String >",
+          "doc": "連続系を ZOH と双一次変換で離散化。period は秒、omega は rad/s。",
+          "source_code": "# [doc = \" 連続系を ZOH と双一次変換で離散化。period は秒、omega は rad/s。\"] pub fn discrete_response (expression : String , definitions : String , period : f64 , omega : Vec < f64 > , count : usize ,) -> Result < String , String > { crate :: sampling :: compare (& evaluate (& expression , & definitions) ? , period , & omega , count) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "period",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "omega",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "count",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "stability_margins",
           "visibility": "pub",
           "args": [
@@ -818,6 +930,118 @@
       "api_struct": "LtiSystemsApi",
       "api_crate_name": "lti-systems",
       "functions": [
+        {
+          "name": "discrete_response",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String",
+            "period : f64",
+            "omega : Vec < f64 >",
+            "count : usize"
+          ],
+          "return_type": "Result < String , String >",
+          "doc": "連続系を ZOH と双一次変換で離散化。period は秒、omega は rad/s。",
+          "source_code": "# [doc = \" 連続系を ZOH と双一次変換で離散化。period は秒、omega は rad/s。\"] pub fn discrete_response (expression : String , definitions : String , period : f64 , omega : Vec < f64 > , count : usize ,) -> Result < String , String > { crate :: sampling :: compare (& evaluate (& expression , & definitions) ? , period , & omega , count) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "period",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "omega",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "count",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "stability_margins",
           "visibility": "pub",

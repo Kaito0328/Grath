@@ -81,6 +81,30 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 .map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "LtiSystemsApi::discrete_response" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+            let arg2 = inputs[2]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg2 error: {}", e))?;
+            let raw = inputs[3].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg3 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg3 Vec error: {}", e))?
+            };
+            let arg4 = inputs[4]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg4 error: {}", e))?;
+
+            let result = LtiSystemsApi::discrete_response(arg0, arg1, arg2, arg3, arg4)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

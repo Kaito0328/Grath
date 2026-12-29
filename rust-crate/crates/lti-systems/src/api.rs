@@ -14,6 +14,17 @@ fn transfer(s: &str) -> Result<Tf, String> {
     Ok(Tf::from_coeffs(coefficients(b)?, a))
 }
 impl LtiSystemsApi {
+    /// 連続系を ZOH と双一次変換で離散化。period は秒、omega は rad/s。
+    pub fn discrete_response(
+        expression: String,
+        definitions: String,
+        period: f64,
+        omega: Vec<f64>,
+        count: usize,
+    ) -> Result<String, String> {
+        crate::sampling::compare(&evaluate(&expression, &definitions)?, period, &omega, count)
+    }
+
     /// 最外層の負帰還を開いてループ伝達関数を求める。その他は入力式を開ループとする。
     pub fn stability_margins(
         expression: String,
