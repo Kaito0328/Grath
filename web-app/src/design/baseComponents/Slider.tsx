@@ -9,6 +9,7 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
     onChange: (value: number) => void;
     label?: string;
     showValue?: boolean;
+    endpointLabels?: [string, string];
 }
 
 /**
@@ -22,6 +23,7 @@ export function Slider({
     onChange,
     label,
     showValue = true,
+    endpointLabels,
     className,
     disabled,
     ...props
@@ -63,8 +65,8 @@ export function Slider({
                 />
             </div>
             <div className="flex justify-between items-center px-1">
-                <span className="text-[10px] text-secondary/60 font-medium">{min}</span>
-                <span className="text-[10px] text-secondary/60 font-medium">{max}</span>
+                <span className="text-[10px] text-secondary/60 font-medium">{endpointLabels?.[0] ?? min}</span>
+                <span className="text-[10px] text-secondary/60 font-medium">{endpointLabels?.[1] ?? max}</span>
             </div>
         </div>
     );

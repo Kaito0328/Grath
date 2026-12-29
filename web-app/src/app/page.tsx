@@ -59,6 +59,12 @@ export default function HomePage() {
             icon={<Zap size={28} className="text-yellow-500" />}
           />
           <FeatureLinkCard
+            href="/lti-systems"
+            title="伝達関数と周波数応答"
+            description="ボード線図で周波数を選び、正弦波の振幅と位相の変化を比較します。"
+            icon={<LineChart size={28} className="text-teal-500" />}
+          />
+          <FeatureLinkCard
             href="/machine-learning"
             title="機械学習"
             description="決定境界と正解率の変化を観察し、学習したモデルで手書き数字を予測します。"

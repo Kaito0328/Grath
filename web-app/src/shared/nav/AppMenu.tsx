@@ -18,7 +18,6 @@ type MenuItem = { key: string; href: string; label: string };
 type MenuSection = { key: string; item: MenuItem; children?: MenuItem[] };
 
 const sections: MenuSection[] = [
-	{ key: "ltiSystems", item: { key: "ltiSystems.expression", href: "/lti-systems/expression", label: "伝達関数の数式入力" } },
 	{
 		key: "home",
 		item: { key: "home", href: routes.home, label: "ホーム" },
@@ -28,6 +27,13 @@ const sections: MenuSection[] = [
     item: { key: "machineLearning", href: "/machine-learning", label: "機械学習" },
   },
   {
+		key: "ltiSystems",
+		item: { key: "ltiSystems", href: "/lti-systems", label: "伝達関数と周波数応答" },
+		children: [
+			{ key: "ltiSystems.expression", href: "/lti-systems/expression", label: "伝達関数の数式入力" },
+		],
+	},
+	{
 		key: "signalProcessing",
 		item: { key: "signalProcessing", href: routes.signalProcessing.root, label: featureLabels.signalProcessing.ja },
 		children: [
