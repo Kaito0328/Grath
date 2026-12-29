@@ -14,3 +14,4 @@ polynomial = { path = "../polynomial" }
 linalg = { path = "../linalg" }
 algebraic = { path = "../algebraic" }
 num-traits = "0.2"
+serde_json = "1"

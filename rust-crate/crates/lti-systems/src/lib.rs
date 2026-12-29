@@ -5,6 +5,7 @@ pub mod conversions;
 pub mod diagram;
 pub mod discrete;
 pub mod error;
+mod margins;
 pub mod plot;
 mod responses;
 pub mod statespace;

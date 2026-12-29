@@ -412,6 +412,97 @@
       "target_struct": "LtiSystemsApi",
       "functions": [
         {
+          "name": "stability_margins",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String",
+            "low : f64",
+            "high : f64"
+          ],
+          "return_type": "Result < String , String >",
+          "doc": "最外層の負帰還を開いてループ伝達関数を求める。その他は入力式を開ループとする。",
+          "source_code": "# [doc = \" 最外層の負帰還を開いてループ伝達関数を求める。その他は入力式を開ループとする。\"] pub fn stability_margins (expression : String , definitions : String , low : f64 , high : f64 ,) -> Result < String , String > { use algebraic :: expr :: { parse_expression , Expression } ; let ast = parse_expression (& expression) ? ; let evaluator = make_evaluator (& definitions) ? ; let (system , feedback) = match & ast { Expression :: Apply (name , args) if name == \"feedback\" && args . len () == 2 => { let g = evaluator . evaluate_ast (& args [0]) ? ; let h = evaluator . evaluate_ast (& args [1]) ? ; (g . series (& h) , true) } _ => (evaluator . evaluate_ast (& ast) ? , false) , } ; crate :: margins :: analyze (& system , feedback , low , high) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "low",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "high",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "time_response",
           "visibility": "pub",
           "args": [
@@ -727,6 +818,97 @@
       "api_struct": "LtiSystemsApi",
       "api_crate_name": "lti-systems",
       "functions": [
+        {
+          "name": "stability_margins",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String",
+            "low : f64",
+            "high : f64"
+          ],
+          "return_type": "Result < String , String >",
+          "doc": "最外層の負帰還を開いてループ伝達関数を求める。その他は入力式を開ループとする。",
+          "source_code": "# [doc = \" 最外層の負帰還を開いてループ伝達関数を求める。その他は入力式を開ループとする。\"] pub fn stability_margins (expression : String , definitions : String , low : f64 , high : f64 ,) -> Result < String , String > { use algebraic :: expr :: { parse_expression , Expression } ; let ast = parse_expression (& expression) ? ; let evaluator = make_evaluator (& definitions) ? ; let (system , feedback) = match & ast { Expression :: Apply (name , args) if name == \"feedback\" && args . len () == 2 => { let g = evaluator . evaluate_ast (& args [0]) ? ; let h = evaluator . evaluate_ast (& args [1]) ? ; (g . series (& h) , true) } _ => (evaluator . evaluate_ast (& ast) ? , false) , } ; crate :: margins :: analyze (& system , feedback , low , high) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "low",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "high",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "time_response",
           "visibility": "pub",

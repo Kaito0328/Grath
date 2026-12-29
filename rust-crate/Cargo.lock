@@ -1138,6 +1138,7 @@ dependencies = [
  "num-complex",
  "num-traits",
  "polynomial",
+ "serde_json",
 ]
 
 [[package]]

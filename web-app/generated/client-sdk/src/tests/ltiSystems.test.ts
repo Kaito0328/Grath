@@ -77,6 +77,49 @@ describe('lti-systems wasm integration', () => {
     });
   });
 
+  describe('LtiSystemsApi::stability_margins', () => {
+    it('case 1', () => {
+      const arg0 = "feedback(G,H)";
+      const arg1 = "G=1|0,1\nH=2";
+      const arg2 = 1;
+      const arg3 = 4;
+      const result = ltiSystems.stabilityMargins(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("{\"denominator\":[0.0,1.0],\"feedback\":true,\"gain_crossings\":[[2.0,90.0]],\"numerator\":[2.0],\"phase_crossings\":[],\"real_axis\":false,\"unity\":false}");
+    });
+    it('case 2', () => {
+      const arg0 = "G";
+      const arg1 = "G=2|0,1,2,1";
+      const arg2 = 1;
+      const arg3 = 10;
+      const result = ltiSystems.stabilityMargins(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("{\"denominator\":[0.0,1.0,2.0,1.0],\"feedback\":false,\"gain_crossings\":[[1.0,0.0]],\"numerator\":[2.0],\"phase_crossings\":[[1.0,0.0]],\"real_axis\":false,\"unity\":false}");
+    });
+    it('case 3', () => {
+      const arg0 = "G";
+      const arg1 = "G=1|0,1";
+      const arg2 = 2;
+      const arg3 = 4;
+      const result = ltiSystems.stabilityMargins(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("{\"denominator\":[0.0,1.0],\"feedback\":false,\"gain_crossings\":[],\"numerator\":[1.0],\"phase_crossings\":[],\"real_axis\":false,\"unity\":false}");
+    });
+    it('case 4', () => {
+      const arg0 = "G";
+      const arg1 = "G=1.25,0,0.25|1";
+      const arg2 = 1;
+      const arg3 = 3;
+      const result = ltiSystems.stabilityMargins(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("{\"denominator\":[1.0],\"feedback\":false,\"gain_crossings\":[[1.0,180.0],[3.0,0.0]],\"numerator\":[1.25,0.0,0.25],\"phase_crossings\":[],\"real_axis\":true,\"unity\":false}");
+    });
+    it('case 5', () => {
+      const arg0 = "G";
+      const arg1 = "G=2,0,2,0,1|1";
+      const arg2 = 0.5;
+      const arg3 = 2;
+      const result = ltiSystems.stabilityMargins(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("{\"denominator\":[1.0],\"feedback\":false,\"gain_crossings\":[[1.0,180.0]],\"numerator\":[2.0,0.0,2.0,0.0,1.0],\"phase_crossings\":[],\"real_axis\":true,\"unity\":false}");
+    });
+  });
+
   describe('LtiSystemsApi::time_response', () => {
     it('case 1', () => {
       const arg0 = "G";

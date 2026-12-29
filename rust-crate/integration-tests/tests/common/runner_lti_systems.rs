@@ -67,6 +67,20 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 LtiSystemsApi::pole_zero_map(arg0, arg1).map_err(|e| format!("{:?}", e))?;
             Ok(vec_to_csv(&result))
         }
+        "LtiSystemsApi::stability_margins" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+            let arg2 = inputs[2]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg2 error: {}", e))?;
+            let arg3 = inputs[3]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg3 error: {}", e))?;
+
+            let result = LtiSystemsApi::stability_margins(arg0, arg1, arg2, arg3)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

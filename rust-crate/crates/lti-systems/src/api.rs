@@ -14,6 +14,27 @@ fn transfer(s: &str) -> Result<Tf, String> {
     Ok(Tf::from_coeffs(coefficients(b)?, a))
 }
 impl LtiSystemsApi {
+    /// 最外層の負帰還を開いてループ伝達関数を求める。その他は入力式を開ループとする。
+    pub fn stability_margins(
+        expression: String,
+        definitions: String,
+        low: f64,
+        high: f64,
+    ) -> Result<String, String> {
+        use algebraic::expr::{parse_expression, Expression};
+        let ast = parse_expression(&expression)?;
+        let evaluator = make_evaluator(&definitions)?;
+        let (system, feedback) = match &ast {
+            Expression::Apply(name, args) if name == "feedback" && args.len() == 2 => {
+                let g = evaluator.evaluate_ast(&args[0])?;
+                let h = evaluator.evaluate_ast(&args[1])?;
+                (g.series(&h), true)
+            }
+            _ => (evaluator.evaluate_ast(&ast)?, false),
+        };
+        crate::margins::analyze(&system, feedback, low, high)
+    }
+
     /// Direct impulse weight D, then (unit step, regular impulse) at t = k*duration/(count-1).
     pub fn time_response(
         expression: String,
@@ -138,6 +159,10 @@ impl LtiSystemsApi {
 }
 
 fn evaluate(expression: &str, definitions: &str) -> Result<Tf, String> {
+    make_evaluator(definitions)?.evaluate(expression)
+}
+
+fn make_evaluator(definitions: &str) -> Result<Evaluator<'static, Tf>, String> {
     let mut e = Evaluator {
         literal: transfer,
         variables: Default::default(),
@@ -167,5 +192,5 @@ fn evaluate(expression: &str, definitions: &str) -> Result<Tf, String> {
             _ => Err("Expected feedback(G,H)".into()),
         }),
     );
-    e.evaluate(expression)
+    Ok(e)
 }

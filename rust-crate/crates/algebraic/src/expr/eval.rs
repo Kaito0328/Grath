@@ -13,6 +13,10 @@ pub struct Evaluator<'a, T> {
 
 impl<T: Clone> Evaluator<'_, T> {
     pub fn evaluate(&self, input: &str) -> Result<T, String> {
+        self.evaluate_ast(&parse_expression(input)?)
+    }
+
+    pub fn evaluate_ast(&self, expression: &Expression) -> Result<T, String> {
         if let Some(name) = self
             .variables
             .keys()
@@ -21,7 +25,7 @@ impl<T: Clone> Evaluator<'_, T> {
         {
             return Err(format!("Invalid name {name}"));
         }
-        self.eval(&parse_expression(input)?)
+        self.eval(expression)
     }
 
     fn eval(&self, expr: &Expression) -> Result<T, String> {

@@ -290,6 +290,7 @@ export class WasmLtiSystemsApi {
     static evaluate_transfer_expression(expression: string, definitions: string): string;
     static frequency_response(expression: string, definitions: string, omega: Float64Array): Float64Array;
     static pole_zero_map(expression: string, definitions: string): Float64Array;
+    static stability_margins(expression: string, definitions: string, low: number, high: number): string;
     static time_response(expression: string, definitions: string, duration: number, count: number): Float64Array;
     toString(): string;
 }

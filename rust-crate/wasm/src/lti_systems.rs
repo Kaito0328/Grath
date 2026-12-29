@@ -85,6 +85,15 @@ impl WasmLtiSystemsApi {
 
 #[wasm_bindgen]
 impl WasmLtiSystemsApi {
+    pub fn stability_margins(
+        expression: String,
+        definitions: String,
+        low: f64,
+        high: f64,
+    ) -> std::result::Result<String, JsError> {
+        LtiSystemsApi::stability_margins(expression, definitions, low, high)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn time_response(
         expression: String,
         definitions: String,

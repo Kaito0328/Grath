@@ -21,6 +21,10 @@ function getWasm(): LtiSystemsModule {
     return wasm;
 }
 
+export function stabilityMargins(expression: string, definitions: string, low: number, high: number): string {
+    return getWasm().WasmLtiSystemsApi.stability_margins(expression, definitions, low, high);
+}
+
 export function timeResponse(expression: string, definitions: string, duration: number, count: number): Float64Array {
     return getWasm().WasmLtiSystemsApi.time_response(expression, definitions, duration, count);
 }
