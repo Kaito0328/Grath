@@ -92,4 +92,12 @@ impl WasmLtiSystemsApi {
         LtiSystemsApi::evaluate_transfer_expression(expression, definitions)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
+    pub fn frequency_response(
+        expression: String,
+        definitions: String,
+        omega: Vec<f64>,
+    ) -> std::result::Result<Vec<f64>, JsError> {
+        LtiSystemsApi::frequency_response(expression, definitions, omega)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
 }

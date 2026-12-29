@@ -43,3 +43,4 @@ export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/l
 export { runKalmanFilterStep } from "./wrappers/statistics";
 export { pitchHz } from "./wrappers/signalProcessing";
 export { trainEpoch, predictClasses } from "./wrappers/machineLearning";
+export { frequencyResponse as ltiFrequencyResponse } from "./wrappers/ltiSystems";

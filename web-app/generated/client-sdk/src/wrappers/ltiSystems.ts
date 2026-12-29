@@ -25,3 +25,7 @@ export function evaluateTransferExpression(expression: string, definitions: stri
     return getWasm().WasmLtiSystemsApi.evaluate_transfer_expression(expression, definitions);
 }
 
+export function frequencyResponse(expression: string, definitions: string, omega: Float64Array): Float64Array {
+    return getWasm().WasmLtiSystemsApi.frequency_response(expression, definitions, omega);
+}
+

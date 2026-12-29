@@ -2,3 +2,12 @@
 - function: LtiSystemsApi::evaluate_transfer_expression
   inputs: ["G", "G=1|1,1"]
   expected: "numerator=1;denominator=1,1"
+- function: LtiSystemsApi::frequency_response
+  inputs: ["G", "G=1|1,1", "0,1,2"]
+  expected: "1,0,0.5,-0.5,0.2,-0.4"
+- function: LtiSystemsApi::frequency_response
+  inputs: ["feedback(G,1)", "G=1|1,1", "0,2"]
+  expected: "0.5,0,0.25,-0.25"
+- function: LtiSystemsApi::frequency_response
+  inputs: ["G*G", "G=1|1,1", "1"]
+  expected: "0,-0.5"

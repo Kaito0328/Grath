@@ -27,6 +27,24 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 .map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "LtiSystemsApi::frequency_response" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+            let raw = inputs[2].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg2 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg2 Vec error: {}", e))?
+            };
+
+            let result = LtiSystemsApi::frequency_response(arg0, arg1, arg2)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(vec_to_csv(&result))
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

@@ -288,6 +288,7 @@ export class WasmLtiSystemsApi {
     free(): void;
     [Symbol.dispose](): void;
     static evaluate_transfer_expression(expression: string, definitions: string): string;
+    static frequency_response(expression: string, definitions: string, omega: Float64Array): Float64Array;
     toString(): string;
 }
 
