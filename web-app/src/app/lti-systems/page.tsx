@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ltiSystemsExpression } from "@my-project/client-sdk";
+import { DiagramEditor } from "../../features/lti-systems/DiagramEditor";
+import {
+  compile,
+  initialDiagram,
+  polynomial,
+} from "../../features/lti-systems/diagram";
 import { Page } from "../../design/layouts/Page";
 import { ThemeSwitcher } from "../../design/features/ThemeSwitcher";
 import { Stack } from "../../design/primitives/Stack";
@@ -92,8 +99,19 @@ function Results({ points }: { points: ReturnType<typeof analyze> }) {
   );
 }
 
+function transferLabel(system: Settings) {
+  const result = ltiSystemsExpression(system.expression, system.definitions);
+  const [num, den] = result
+    .split(";")
+    .map((part) => polynomial(part.split("=")[1]));
+  return "T(s) = (" + num + ") / (" + den + ")";
+}
+
 export default function FrequencyPage() {
   const [settings, setSettings] = useState<Settings>(initial);
+  const [diagram, setDiagram] = useState(initialDiagram);
+  const [diagramMode, setDiagramMode] = useState(false);
+  const [transfer, setTransfer] = useState("");
   const [timeView, setTimeView] = useState(false);
   const [applied, setApplied] = useState<Settings>();
   const [points, setPoints] = useState<ReturnType<typeof analyze>>();
@@ -104,6 +122,7 @@ export default function FrequencyPage() {
     ensureClientSdkReady()
       .then(() => {
         if (active) {
+          setTransfer(transferLabel(initial));
           setApplied(initial);
           setPoints(analyze(initial));
         }
@@ -119,21 +138,30 @@ export default function FrequencyPage() {
     };
   }, []);
   function update(changes: Partial<Settings>) {
+    setTransfer("");
     setApplied(undefined);
     setSettings({ ...settings, ...changes });
     setPoints(undefined);
     setError("");
   }
-  function run(next: Settings) {
-    setSettings(next);
-    setApplied(next);
+  function run(next: Settings, useDiagram = diagramMode) {
+    setApplied(undefined);
+    setPoints(undefined);
+    setTransfer("");
     try {
-      setPoints(analyze(next));
+      const system = useDiagram ? { ...next, ...compile(diagram.root) } : next;
+      if (!useDiagram) setSettings(next);
+      setTransfer(transferLabel(system));
+      setApplied(system);
+      setPoints(analyze(system));
       setError("");
     } catch (e) {
-      setPoints(undefined);
       setError(String(e));
     }
+  }
+  function switchMode(next: boolean) {
+    setDiagramMode(next);
+    run(settings, next);
   }
   return (
     <Page
@@ -146,68 +174,116 @@ export default function FrequencyPage() {
           連続時間の伝達関数を入力して、周波数応答と時間応答を比較します。
         </Text>
         <View className="flex flex-wrap gap-2">
-          {presets.map((item) => (
-            <Button
-              key={item.name}
-              disabled={busy}
-              variant={
-                settings.expression === item.expression &&
-                settings.definitions === item.definitions
-                  ? "solid"
-                  : "outline"
-              }
-              onClick={() => run({ ...initial, ...item })}
-            >
-              {item.name}
-            </Button>
-          ))}
+          <Button
+            disabled={busy}
+            aria-pressed={!diagramMode}
+            variant={diagramMode ? "outline" : "solid"}
+            onClick={() => switchMode(false)}
+          >
+            数式入力
+          </Button>
+          <Button
+            disabled={busy}
+            aria-pressed={diagramMode}
+            variant={diagramMode ? "solid" : "outline"}
+            onClick={() => switchMode(true)}
+          >
+            ブロック線図
+          </Button>
         </View>
-        <View className="grid gap-5 md:grid-cols-2">
-          <Stack gap="sm">
-            <Text>伝達関数の定義</Text>
-            <TextArea
-              aria-label="伝達関数の定義"
-              disabled={busy}
-              value={settings.definitions}
-              onChange={(e) => update({ definitions: e.target.value })}
-            />
-            <Text>
-              分子 | 分母 の順で、係数は定数項から並べます。G=1|1,1 は 1/(1+s)
-              を表します。
-            </Text>
-          </Stack>
-          <Stack gap="sm">
-            <Text>合成式</Text>
-            <Input
-              aria-label="合成式"
-              disabled={busy}
-              value={settings.expression}
-              onChange={(e) => update({ expression: e.target.value })}
-            />
-            <Text>直列 G*H、並列 G+H、負帰還 feedback(G,H)</Text>
-            <View className="grid grid-cols-2 gap-3">
-              {(["low", "high"] as const).map((key) => {
-                const name = key === "low" ? "下限" : "上限";
-                return (
-                  <Stack key={key} gap="sm">
-                    <Text>{name} [rad/s]</Text>
-                    <Input
-                      type="number"
-                      step="any"
-                      aria-label={name}
-                      disabled={busy}
-                      value={settings[key]}
-                      onChange={(e) => update({ [key]: e.target.value })}
-                    />
-                  </Stack>
-                );
-              })}
+        {diagramMode ? (
+          <DiagramEditor
+            diagram={diagram}
+            change={(next) => {
+              setDiagram(next);
+              if (next.root !== diagram.root) update({});
+            }}
+          />
+        ) : (
+          <>
+            <View className="flex flex-wrap gap-2">
+              {presets.map((item) => (
+                <Button
+                  key={item.name}
+                  disabled={busy}
+                  variant={
+                    settings.expression === item.expression &&
+                    settings.definitions === item.definitions
+                      ? "solid"
+                      : "outline"
+                  }
+                  onClick={() => run({ ...initial, ...item })}
+                >
+                  {item.name}
+                </Button>
+              ))}
             </View>
-            <Button disabled={busy} onClick={() => run(settings)}>
-              応答を計算
+            <View className="grid gap-5 md:grid-cols-2">
+              <Stack gap="sm">
+                <Text>伝達関数の定義</Text>
+                <TextArea
+                  aria-label="伝達関数の定義"
+                  disabled={busy}
+                  value={settings.definitions}
+                  onChange={(e) => update({ definitions: e.target.value })}
+                />
+                <Text>
+                  分子 | 分母 の順で、係数は定数項から並べます。G=1|1,1 は
+                  1/(1+s) を表します。
+                </Text>
+              </Stack>
+              <Stack gap="sm">
+                <Text>合成式</Text>
+                <Input
+                  aria-label="合成式"
+                  disabled={busy}
+                  value={settings.expression}
+                  onChange={(e) => update({ expression: e.target.value })}
+                />
+                <Text>直列 G*H、並列 G+H、負帰還 feedback(G,H)</Text>
+              </Stack>
+            </View>
+          </>
+        )}
+        <View className="flex flex-wrap gap-4 items-end">
+          <View className="grid grid-cols-2 gap-3">
+            {(["low", "high"] as const).map((key) => {
+              const name = key === "low" ? "下限" : "上限";
+              return (
+                <Stack key={key} gap="sm">
+                  <Text>{name} [rad/s]</Text>
+                  <Input
+                    type="number"
+                    step="any"
+                    aria-label={name}
+                    disabled={busy}
+                    value={settings[key]}
+                    onChange={(e) => update({ [key]: e.target.value })}
+                  />
+                </Stack>
+              );
+            })}
+          </View>
+          <Button disabled={busy} onClick={() => run(settings)}>
+            応答を計算
+          </Button>
+          {diagramMode && applied && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setDiagramMode(false);
+                run(applied, false);
+              }}
+            >
+              合成式を数式入力に反映
             </Button>
-          </Stack>
+          )}
         </View>
+        {transfer && (
+          <Text className="font-mono break-all rounded-lg bg-teal-500/10 p-3">
+            {transfer}
+          </Text>
+        )}
         {busy && <Text>読み込み中…</Text>}
         <View className="flex flex-wrap gap-2">
           <Button
