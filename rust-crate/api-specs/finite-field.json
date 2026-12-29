@@ -147,6 +147,63 @@
       "target_struct": "FiniteFieldApi",
       "functions": [
         {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { type F = GFp < 5 > ; fn parse (s : & str) -> std :: result :: Result < F , String > { parse_i64_dec (s) . map (F :: new) . map_err (| e | e . to_string ()) } let mut e = algebraic :: expr :: Evaluator { literal : parse , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match op { '+' => Ok (a + b) , '-' => Ok (a - b) , '*' => Ok (a * b) , '/' => Ok (a * b . inv () . map_err (| e | e . to_string ()) ?) , _ => Err (\"Unsupported GF(5) operation\" . into ()) , } , } ; e . define (& definitions , parse) ? ; e . functions . insert (\"inv\" . into () , Box :: new (| args | match args { [x] => x . inv () . map_err (| e | e . to_string ()) , _ => Err (\"Expected inv(x)\" . into ()) , }) ,) ; Ok (e . evaluate (& expression) ? . 0 . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "gf256_mul",
           "visibility": "pub",
           "args": [
@@ -1347,6 +1404,63 @@
       "api_struct": "FiniteFieldApi",
       "api_crate_name": "finite-field",
       "functions": [
+        {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { type F = GFp < 5 > ; fn parse (s : & str) -> std :: result :: Result < F , String > { parse_i64_dec (s) . map (F :: new) . map_err (| e | e . to_string ()) } let mut e = algebraic :: expr :: Evaluator { literal : parse , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match op { '+' => Ok (a + b) , '-' => Ok (a - b) , '*' => Ok (a * b) , '/' => Ok (a * b . inv () . map_err (| e | e . to_string ()) ?) , _ => Err (\"Unsupported GF(5) operation\" . into ()) , } , } ; e . define (& definitions , parse) ? ; e . functions . insert (\"inv\" . into () , Box :: new (| args | match args { [x] => x . inv () . map_err (| e | e . to_string ()) , _ => Err (\"Expected inv(x)\" . into ()) , }) ,) ; Ok (e . evaluate (& expression) ? . 0 . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "gf256_mul",
           "visibility": "pub",

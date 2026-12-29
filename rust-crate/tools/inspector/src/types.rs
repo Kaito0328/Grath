@@ -4,6 +4,10 @@ use crate::codec::{parse_arg_type, BoundaryMode, RustType};
 
 #[derive(Debug, Deserialize, Default)]
 pub struct InspectorConfig {
+    /// Limit bindings to explicitly marked API implementations.
+    #[serde(default)]
+    pub marker_only_crates: Vec<String>,
+
     #[serde(default)]
     pub ignored_crates: Vec<String>,
 

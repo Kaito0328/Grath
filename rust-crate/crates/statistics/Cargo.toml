@@ -8,6 +8,7 @@ name = "statistics"
 path = "src/lib.rs"
 
 [dependencies]
+algebraic = { path = "../algebraic" }
 num-traits = "0.2"
 num-complex = "0.4"
 rand = "0.8"

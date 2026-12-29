@@ -164,6 +164,63 @@
       "target_struct": "PolynomialApi",
       "functions": [
         {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { type P = Polynomial < f64 > ; fn parse (s : & str) -> Result < P , String > { Ok (P :: new (algebraic :: expr :: coefficients (s) ?)) } let mut e = algebraic :: expr :: Evaluator { literal : parse , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match op { '+' => Ok (& a + & b) , '-' => Ok (& a - & b) , '*' => Ok (& a * & b) , '^' if b . deg () <= 0 && b . get (0) . fract () == 0. && (0.0 ..= 100.) . contains (& b . get (0)) && a . deg () * b . get (0) as isize <= 4096 => { Ok ((0 .. b . get (0) as usize) . fold (P :: one () , | v , _ | & v * & a)) } _ => Err (\"Invalid polynomial operation\" . into ()) , } , } ; e . define (& definitions , parse) ? ; e . functions . insert (\"diff\" . into () , Box :: new (| args | match args { [x] => Ok (x . differentiate ()) , _ => Err (\"Expected diff(P)\" . into ()) , }) ,) ; let result = e . evaluate (& expression) ? ; Ok (if result . is_zero () { \"0\" . into () } else { result . coeffs . iter () . map (ToString :: to_string) . collect :: < Vec < _ > > () . join (\",\") }) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "find_roots_symbolic_expr",
           "visibility": "pub",
           "args": [
@@ -325,6 +382,63 @@
       "api_struct": "PolynomialApi",
       "api_crate_name": "polynomial",
       "functions": [
+        {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { type P = Polynomial < f64 > ; fn parse (s : & str) -> Result < P , String > { Ok (P :: new (algebraic :: expr :: coefficients (s) ?)) } let mut e = algebraic :: expr :: Evaluator { literal : parse , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match op { '+' => Ok (& a + & b) , '-' => Ok (& a - & b) , '*' => Ok (& a * & b) , '^' if b . deg () <= 0 && b . get (0) . fract () == 0. && (0.0 ..= 100.) . contains (& b . get (0)) && a . deg () * b . get (0) as isize <= 4096 => { Ok ((0 .. b . get (0) as usize) . fold (P :: one () , | v , _ | & v * & a)) } _ => Err (\"Invalid polynomial operation\" . into ()) , } , } ; e . define (& definitions , parse) ? ; e . functions . insert (\"diff\" . into () , Box :: new (| args | match args { [x] => Ok (x . differentiate ()) , _ => Err (\"Expected diff(P)\" . into ()) , }) ,) ; let result = e . evaluate (& expression) ? ; Ok (if result . is_zero () { \"0\" . into () } else { result . coeffs . iter () . map (ToString :: to_string) . collect :: < Vec < _ > > () . join (\",\") }) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "find_roots_symbolic_expr",
           "visibility": "pub",

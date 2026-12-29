@@ -7,6 +7,7 @@ edition = "2021"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+lti-systems = { path = "../crates/lti-systems" }
 wasm-bindgen = "0.2"
 # DTO (plain JS objects via JsValue)
 serde-wasm-bindgen = "0.6"

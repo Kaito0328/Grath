@@ -468,7 +468,7 @@ pub fn generate_ts_wrapper(
 
     let mut known_structs = HashSet::new();
     let mut prefixes = Vec::new();
-    for s in &report.structs {
+    for s in report.structs.iter().filter(|s| s.dto_candidate) {
         known_structs.insert(s.name.clone());
         if !s.name.ends_with("Error") && s.name != "Token" {
             prefixes.push((s.name.to_case(Case::Camel), s.name.clone()));
@@ -476,7 +476,7 @@ pub fn generate_ts_wrapper(
     }
 
     let mut type_defs = Vec::new();
-    for s in &report.structs {
+    for s in report.structs.iter().filter(|s| s.dto_candidate) {
         if s.name.ends_with("Error") || s.name == "Token" {
             continue;
         }

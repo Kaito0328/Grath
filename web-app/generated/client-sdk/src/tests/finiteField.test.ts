@@ -24,6 +24,15 @@ describe('finite-field wasm integration', () => {
     finiteField.setWasmFromWasmLib(wasm);
   });
 
+  describe('FiniteFieldApi::evaluate_expression', () => {
+    it('case 1', () => {
+      const arg0 = "inv(2)";
+      const arg1 = "";
+      const result = finiteField.evaluateExpression(arg0, arg1);
+      expect(String(result)).toBe("3");
+    });
+  });
+
   describe('FiniteFieldApi::gf256_inv_check', () => {
     it('case 1', () => {
       const arg0 = "0x53";

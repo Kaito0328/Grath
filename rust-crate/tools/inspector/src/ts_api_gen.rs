@@ -159,6 +159,10 @@ export function toOutputTextLatex(obj: TextLatexable): OutputTextLatex {
 
 /// Generates a high-level, JS-value-only API for a given crate.
 pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str) -> Result<()> {
+    // The legacy class template requires DTO definitions from the wrapper.
+    if !crate::ts_gen::uses_legacy_dto(report) && !report.structs.iter().any(|s| s.dto_enabled) {
+        return Ok(());
+    }
     let api_class_path = Path::new(output_dir).join(format!("{}Api.ts", target_crate));
     let mut tera = tera::Tera::default();
     let template = include_str!("../templates/ts_api_class.tera");
@@ -168,7 +172,7 @@ pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str)
     let mut known_structs = std::collections::HashSet::new();
     let mut prefixes = Vec::new();
 
-    for s in &report.structs {
+    for s in report.structs.iter().filter(|s| s.dto_candidate) {
         if s.name.ends_with("Error") || s.name == "Token" {
             continue;
         }
@@ -232,7 +236,7 @@ pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str)
         instance_methods: Vec<Meth>,
     }
 
-    for s in &report.structs {
+    for s in report.structs.iter().filter(|s| s.dto_candidate) {
         if s.name.ends_with("Error") || s.name == "Token" {
             continue;
         }

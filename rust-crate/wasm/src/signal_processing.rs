@@ -204,6 +204,13 @@ impl WasmAdaptiveFilterNLMS {
 
 #[wasm_bindgen]
 impl WasmSignalProcessingApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        SignalProcessingApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn conv_simple_f64(x: Vec<f64>, h: Vec<f64>) -> Vec<f64> {
         SignalProcessingApi::conv_simple_f64(x, h)
     }

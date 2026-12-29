@@ -6,6 +6,7 @@ pub mod concrete_math;
 pub mod concrete_math_manual;
 pub mod finite_field;
 pub mod linalg;
+pub mod lti_systems;
 pub mod polynomial;
 pub mod signal_processing;
 pub mod solver_manual;

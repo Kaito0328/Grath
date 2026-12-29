@@ -24,6 +24,15 @@ describe('polynomial wasm integration', () => {
     polynomial.setWasmFromWasmLib(wasm);
   });
 
+  describe('PolynomialApi::evaluate_expression', () => {
+    it('case 1', () => {
+      const arg0 = "diff(P)";
+      const arg1 = "P=1,2,3";
+      const result = polynomial.evaluateExpression(arg0, arg1);
+      expect(String(result)).toBe("2,6");
+    });
+  });
+
   describe('PolynomialApi::find_roots_symbolic_expr', () => {
     it('case 1', () => {
       const arg0 = "[c, b, a]";

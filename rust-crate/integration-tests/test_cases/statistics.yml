@@ -150,3 +150,7 @@
 - function: StatisticsApi::run_one_sample_t_test
   inputs: ["1,2,3", "2", "two-sided", "0.05"]
   expected: '{"stat":0.0,"p_value":1.0,"df1":2.0,"df2":null,"ci_lower":-0.48413771175033027,"ci_upper":4.48413771175033,"effect":0.0,"n1":3,"n2":0,"method":"one-sample t-test","tail":"two-sided"}'
+
+- function: StatisticsApi::evaluate_expression
+  inputs: ["normal_cdf(0,0,1)", ""]
+  expected: "0.5"

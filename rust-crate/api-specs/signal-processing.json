@@ -845,6 +845,63 @@
       "target_struct": "SignalProcessingApi",
       "functions": [
         {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; for (name , f) in [(\"sin\" , f64 :: sin as fn (f64) -> f64) , (\"cos\" , f64 :: cos) , (\"exp\" , f64 :: exp) , (\"db\" , | x | 20.0 * x . abs () . log10 ()) ,] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x] => Ok (f (* x)) , _ => Err (\"Expected one argument\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "conv_simple_f64",
           "visibility": "pub",
           "args": [
@@ -7419,6 +7476,63 @@
       "api_struct": "SignalProcessingApi",
       "api_crate_name": "signal-processing",
       "functions": [
+        {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; for (name , f) in [(\"sin\" , f64 :: sin as fn (f64) -> f64) , (\"cos\" , f64 :: cos) , (\"exp\" , f64 :: exp) , (\"db\" , | x | 20.0 * x . abs () . log10 ()) ,] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x] => Ok (f (* x)) , _ => Err (\"Expected one argument\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "conv_simple_f64",
           "visibility": "pub",

@@ -35,6 +35,15 @@ describe('concrete-math wasm integration', () => {
     });
   });
 
+  describe('ConcreteMathApi::evaluate_expression', () => {
+    it('case 1', () => {
+      const arg0 = "gcd(12,18)";
+      const arg1 = "";
+      const result = concreteMath.evaluateExpression(arg0, arg1);
+      expect(String(result)).toBe("6");
+    });
+  });
+
   describe('ConcreteMathApi::nt_factorize', () => {
     it('case 1', () => {
       const arg0 = "84";

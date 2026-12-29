@@ -9,11 +9,46 @@ impl GrathCrateApi for ConcreteMathApi {
 }
 
 impl ConcreteMathApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, String> {
+        let mut e = algebraic::expr::scalar_evaluator();
+        e.define(&definitions, algebraic::expr::finite)?;
+        e.functions.insert(
+            "gcd".into(),
+            Box::new(|a| match a {
+                [x, y]
+                    if a.iter()
+                        .all(|v| v.fract() == 0.0 && *v >= 0.0 && *v < 9_007_199_254_740_992.0) =>
+                {
+                    Ok(ConcreteMathApi::nt_gcd(*x as u64, *y as u64) as f64)
+                }
+                _ => Err("Expected two non-negative safe integers".into()),
+            }),
+        );
+        let result = e.evaluate(&expression)?;
+        if !result.is_finite() {
+            return Err("Non-finite result".into());
+        }
+        Ok(result.to_string())
+    }
+
     /// Inclusive sum of (a0 + k*d) * r^k over k=0..n for integer inputs.
     pub fn arithmetic_geometric_sum(a0: i32, d: i32, r: i32, n: u32) -> Result<String> {
         use algebraic::expr::SymbolicExpr as E;
-        if n > 10000 { return Err(ConcreteMathError::InvalidArgument { text: "n must be <= 10000".into() }); }
-        Ok(crate::symbolic::sums::arith_geom_sum(E::int(a0.into()), E::int(d.into()), E::int(r.into()), E::int(n.into())).to_string())
+        if n > 10000 {
+            return Err(ConcreteMathError::InvalidArgument {
+                text: "n must be <= 10000".into(),
+            });
+        }
+        Ok(crate::symbolic::sums::arith_geom_sum(
+            E::int(a0.into()),
+            E::int(d.into()),
+            E::int(r.into()),
+            E::int(n.into()),
+        )
+        .to_string())
     }
 
     // --- Number theory ---

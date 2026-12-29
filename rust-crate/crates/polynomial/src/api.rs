@@ -10,6 +10,53 @@ impl GrathCrateApi for PolynomialApi {
 }
 
 impl PolynomialApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, String> {
+        type P = Polynomial<f64>;
+        fn parse(s: &str) -> Result<P, String> {
+            Ok(P::new(algebraic::expr::coefficients(s)?))
+        }
+        let mut e = algebraic::expr::Evaluator {
+            literal: parse,
+            variables: Default::default(),
+            functions: Default::default(),
+            binary: |op, a, b| match op {
+                '+' => Ok(&a + &b),
+                '-' => Ok(&a - &b),
+                '*' => Ok(&a * &b),
+                '^' if b.deg() <= 0
+                    && b.get(0).fract() == 0.
+                    && (0.0..=100.).contains(&b.get(0))
+                    && a.deg() * b.get(0) as isize <= 4096 =>
+                {
+                    Ok((0..b.get(0) as usize).fold(P::one(), |v, _| &v * &a))
+                }
+                _ => Err("Invalid polynomial operation".into()),
+            },
+        };
+        e.define(&definitions, parse)?;
+        e.functions.insert(
+            "diff".into(),
+            Box::new(|args| match args {
+                [x] => Ok(x.differentiate()),
+                _ => Err("Expected diff(P)".into()),
+            }),
+        );
+        let result = e.evaluate(&expression)?;
+        Ok(if result.is_zero() {
+            "0".into()
+        } else {
+            result
+                .coeffs
+                .iter()
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+                .join(",")
+        })
+    }
+
     pub fn find_roots_symbolic_expr(
         coeffs: String,
     ) -> std::result::Result<String, algebraic::error::AlgebraicError> {

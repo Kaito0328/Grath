@@ -83,3 +83,7 @@
   inputs:
     - '{"values":[[{"numer":1,"denom":1},{"numer":2,"denom":1}],[{"numer":3,"denom":1},{"numer":4,"denom":1}]]}'
   expected: '{"values":[[{"numer":1,"denom":1},{"numer":3,"denom":1}],[{"numer":2,"denom":1},{"numer":4,"denom":1}]]}'
+
+- function: LinalgApi::evaluate_expression
+  inputs: ["A^2", "A=1,0;0,2"]
+  expected: "1,0;0,4"

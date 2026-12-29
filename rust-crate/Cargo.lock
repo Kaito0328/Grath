@@ -508,6 +508,7 @@ checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
 name = "finite-field"
 version = "0.1.0"
 dependencies = [
+ "algebraic",
  "common",
  "linalg",
  "num-traits",
@@ -1005,6 +1006,7 @@ dependencies = [
  "finite-field",
  "libtest-mimic",
  "linalg",
+ "lti-systems",
  "polynomial",
  "serde",
  "serde_json",
@@ -1130,6 +1132,7 @@ name = "lti-systems"
 version = "0.1.0"
 dependencies = [
  "algebraic",
+ "common",
  "linalg",
  "num-complex",
  "num-traits",
@@ -1846,6 +1849,7 @@ dependencies = [
 name = "signal-processing"
 version = "0.1.0"
 dependencies = [
+ "algebraic",
  "common",
  "fft-core",
  "hound",
@@ -1940,6 +1944,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 name = "statistics"
 version = "0.1.0"
 dependencies = [
+ "algebraic",
  "common",
  "linalg",
  "num-complex",
@@ -2403,6 +2408,7 @@ dependencies = [
  "getrandom 0.2.17",
  "js-sys",
  "linalg",
+ "lti-systems",
  "num-bigint",
  "num-complex",
  "num-traits",

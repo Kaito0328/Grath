@@ -122,6 +122,33 @@ fn parse_border(mode: &str, constant: f32) -> Result<crate::image::convolution::
 }
 
 impl SignalProcessingApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, String> {
+        let mut e = algebraic::expr::scalar_evaluator();
+        e.define(&definitions, algebraic::expr::finite)?;
+        for (name, f) in [
+            ("sin", f64::sin as fn(f64) -> f64),
+            ("cos", f64::cos),
+            ("exp", f64::exp),
+            ("db", |x| 20.0 * x.abs().log10()),
+        ] {
+            e.functions.insert(
+                name.into(),
+                Box::new(move |args| match args {
+                    [x] => Ok(f(*x)),
+                    _ => Err("Expected one argument".into()),
+                }),
+            );
+        }
+        let result = e.evaluate(&expression)?;
+        if !result.is_finite() {
+            return Err("Non-finite result".into());
+        }
+        Ok(result.to_string())
+    }
+
     pub fn conv_simple_f64(x: Vec<f64>, h: Vec<f64>) -> Vec<f64> {
         dft::conv_simple_f64(&x, &h)
     }

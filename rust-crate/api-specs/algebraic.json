@@ -111,6 +111,20 @@
       "dto_enabled": false
     },
     {
+      "name": "Evaluator",
+      "crate_name": "algebraic",
+      "doc": "Domains supply literals, operators, variables and named functions.",
+      "fields": [
+        "literal: fn (& str) -> Result < T , String >",
+        "binary: fn (char , T , T) -> Result < T , String >",
+        "variables: HashMap < String , T >",
+        "functions: HashMap < String , Function < 'a , T > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
       "name": "SymbolicExpr",
       "crate_name": "algebraic",
       "doc": "",
@@ -295,6 +309,129 @@
         {
           "name": "Eof",
           "fields": "Unit"
+        }
+      ],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "Expression",
+      "crate_name": "algebraic",
+      "doc": "",
+      "fields": [
+        "Number(String)",
+        "Identifier(String)",
+        "Negative(Box < Self >)",
+        "Binary(char, Box < Self >, Box < Self >)",
+        "Apply(String, Vec < Self >)"
+      ],
+      "enum_variants": [
+        {
+          "name": "Number",
+          "fields": {
+            "Unnamed": [
+              "String"
+            ]
+          }
+        },
+        {
+          "name": "Identifier",
+          "fields": {
+            "Unnamed": [
+              "String"
+            ]
+          }
+        },
+        {
+          "name": "Negative",
+          "fields": {
+            "Unnamed": [
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "Self"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Binary",
+          "fields": {
+            "Unnamed": [
+              {
+                "Path": {
+                  "segments": [
+                    "char"
+                  ],
+                  "args": []
+                }
+              },
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "Self"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "Self"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Apply",
+          "fields": {
+            "Unnamed": [
+              "String",
+              {
+                "Vec": {
+                  "Path": {
+                    "segments": [
+                      "Self"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
       "dto_candidate": false,

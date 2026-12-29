@@ -170,6 +170,14 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
             let result = RationalMatrixDtoApi::transpose(arg0).map_err(|e| format!("{:?}", e))?;
             Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
         }
+        "LinalgApi::evaluate_expression" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+
+            let result =
+                LinalgApi::evaluate_expression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

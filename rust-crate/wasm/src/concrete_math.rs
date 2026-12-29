@@ -119,6 +119,13 @@ impl WasmRecurrenceRelation {
 
 #[wasm_bindgen]
 impl WasmConcreteMathApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        ConcreteMathApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn arithmetic_geometric_sum(
         a0: i32,
         d: i32,

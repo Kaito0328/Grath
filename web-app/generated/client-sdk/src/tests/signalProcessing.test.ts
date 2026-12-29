@@ -44,6 +44,15 @@ describe('signal-processing wasm integration', () => {
     });
   });
 
+  describe('SignalProcessingApi::evaluate_expression', () => {
+    it('case 1', () => {
+      const arg0 = "db(10)";
+      const arg1 = "";
+      const result = signalProcessing.evaluateExpression(arg0, arg1);
+      expect(String(result)).toBe("20");
+    });
+  });
+
   describe('SignalProcessingApi::expand', () => {
     it('case 1', () => {
       const arg0 = new Float64Array([1, 2, 3]);

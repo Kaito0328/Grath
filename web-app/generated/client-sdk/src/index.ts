@@ -18,6 +18,7 @@ export { setWasmFromWasmLib as setCommonWasm } from "./wrappers/common";
 export { setWasmFromWasmLib as setConcreteMathWasm } from "./wrappers/concreteMath";
 export { setWasmFromWasmLib as setFiniteFieldWasm } from "./wrappers/finiteField";
 export { setWasmFromWasmLib as setLinalgWasm } from "./wrappers/linalg";
+export { setWasmFromWasmLib as setLtiSystemsWasm } from "./wrappers/ltiSystems";
 export { setWasmFromWasmLib as setPolynomialWasm } from "./wrappers/polynomial";
 export { setWasmFromWasmLib as setSignalProcessingWasm } from "./wrappers/signalProcessing";
 export { setWasmFromWasmLib as setSourceCodingWasm } from "./wrappers/sourceCoding";
@@ -29,6 +30,7 @@ import { setWasmFromWasmLib as setCommonWasmFromWasmLib } from "./wrappers/commo
 import { setWasmFromWasmLib as setConcreteMathWasmFromWasmLib } from "./wrappers/concreteMath";
 import { setWasmFromWasmLib as setFiniteFieldWasmFromWasmLib } from "./wrappers/finiteField";
 import { setWasmFromWasmLib as setLinalgWasmFromWasmLib } from "./wrappers/linalg";
+import { setWasmFromWasmLib as setLtiSystemsWasmFromWasmLib } from "./wrappers/ltiSystems";
 import { setWasmFromWasmLib as setPolynomialWasmFromWasmLib } from "./wrappers/polynomial";
 import { setWasmFromWasmLib as setSignalProcessingWasmFromWasmLib } from "./wrappers/signalProcessing";
 import { setWasmFromWasmLib as setSourceCodingWasmFromWasmLib } from "./wrappers/sourceCoding";
@@ -43,6 +45,7 @@ export function bindWasmFromWasmLib(wasmLib: unknown) {
 	setConcreteMathWasmFromWasmLib(wasmLib);
 	setFiniteFieldWasmFromWasmLib(wasmLib);
 	setLinalgWasmFromWasmLib(wasmLib);
+	setLtiSystemsWasmFromWasmLib(wasmLib);
 	setPolynomialWasmFromWasmLib(wasmLib);
 	setSignalProcessingWasmFromWasmLib(wasmLib);
 	setSourceCodingWasmFromWasmLib(wasmLib);
@@ -68,3 +71,11 @@ export { SourceCodingApi } from "./api/sourceCodingApi";
 export type { SourceCodingCodec } from "./api/sourceCodingApi";
 export { CodingApi } from "./api/codingApi";
 export { SignalProcessingApi } from "./api/signalProcessingApi";
+
+export { evaluateExpression as linalgExpression } from "./wrappers/linalg";
+export { evaluateExpression as polynomialExpression } from "./wrappers/polynomial";
+export { evaluateExpression as concreteMathExpression } from "./wrappers/concreteMath";
+export { evaluateExpression as statisticsExpression } from "./wrappers/statistics";
+export { evaluateExpression as signalProcessingExpression } from "./wrappers/signalProcessing";
+export { evaluateExpression as finiteFieldExpression } from "./wrappers/finiteField";
+export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/ltiSystems";

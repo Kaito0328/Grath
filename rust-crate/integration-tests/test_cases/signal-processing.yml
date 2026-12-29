@@ -13,3 +13,7 @@
     - 1,2,3
     - 2
   expected: 1,0,2,0,3,0
+
+- function: SignalProcessingApi::evaluate_expression
+  inputs: ["db(10)", ""]
+  expected: "20"

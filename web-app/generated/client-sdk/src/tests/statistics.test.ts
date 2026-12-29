@@ -24,6 +24,15 @@ describe('statistics wasm integration', () => {
     statistics.setWasmFromWasmLib(wasm);
   });
 
+  describe('StatisticsApi::evaluate_expression', () => {
+    it('case 1', () => {
+      const arg0 = "normal_cdf(0,0,1)";
+      const arg1 = "";
+      const result = statistics.evaluateExpression(arg0, arg1);
+      expect(String(result)).toBe("0.5");
+    });
+  });
+
   describe('StatisticsApi::get_descriptive_stats', () => {
     it('case 1', () => {
       const arg0 = "1,2,3";

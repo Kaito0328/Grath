@@ -21,6 +21,10 @@ function getWasm(): StatisticsModule {
     return wasm;
 }
 
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmStatisticsApi.evaluate_expression(expression, definitions);
+}
+
 export function getDescriptiveStats(data_csv: string): string {
     return getWasm().WasmStatisticsApi.get_descriptive_stats(data_csv);
 }

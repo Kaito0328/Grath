@@ -8,6 +8,7 @@ name = "lti_systems"
 path = "src/lib.rs"
 
 [dependencies]
+common = { path = "../common" }
 num-complex = "0.4"
 polynomial = { path = "../polynomial" }
 linalg = { path = "../linalg" }

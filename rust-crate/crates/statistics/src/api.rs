@@ -359,6 +359,32 @@ impl GrathCrateApi for StatisticsApi {
 }
 
 impl StatisticsApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, String> {
+        let mut e = algebraic::expr::scalar_evaluator();
+        e.define(&definitions, algebraic::expr::finite)?;
+        use crate::distribution::continuous::{core::Distribution, normal::Normal};
+        for (name, cdf) in [("normal_pdf", false), ("normal_cdf", true)] {
+            e.functions.insert(
+                name.into(),
+                Box::new(move |args| match args {
+                    [x, m, s] => {
+                        let n = Normal::new(*m, *s).map_err(|err| err.to_string())?;
+                        Ok(if cdf { n.cdf(*x) } else { n.pdf(*x) })
+                    }
+                    _ => Err("Expected x, mean, std".into()),
+                }),
+            );
+        }
+        let result = e.evaluate(&expression)?;
+        if !result.is_finite() {
+            return Err("Non-finite result".into());
+        }
+        Ok(result.to_string())
+    }
+
     // --- Descriptive statistics ---
 
     pub fn get_descriptive_stats(data_csv: String) -> Result<String> {

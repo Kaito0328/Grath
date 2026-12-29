@@ -135,6 +135,13 @@ impl WasmSvd {
 
 #[wasm_bindgen]
 impl WasmLinalgApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        LinalgApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn add_numeric(a: String, b: String) -> std::result::Result<String, JsError> {
         LinalgApi::add_numeric(a, b).map_err(|e| js_error_from_to_app_error(e, None))
     }

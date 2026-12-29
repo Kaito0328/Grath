@@ -275,6 +275,14 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 .map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "StatisticsApi::evaluate_expression" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+
+            let result =
+                StatisticsApi::evaluate_expression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

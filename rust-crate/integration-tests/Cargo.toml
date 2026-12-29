@@ -10,6 +10,7 @@ name = "integration_test" # ファイル名 (tests/integration_test.rs)
 harness = false           # ★重要: 標準のテストランナーを無効化
 
 [dependencies]
+lti-systems = { path = "../crates/lti-systems" }
 algebraic = { path = "../crates/algebraic" }
 common = { path = "../crates/common" }
 polynomial = { path = "../crates/polynomial" }

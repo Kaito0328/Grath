@@ -102,6 +102,13 @@ impl WasmFiniteField2m {
 
 #[wasm_bindgen]
 impl WasmFiniteFieldApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        FiniteFieldApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn gf256_mul(a: String, b: String) -> std::result::Result<String, JsError> {
         FiniteFieldApi::gf256_mul(a, b).map_err(|e| JsError::new(&format!("{:?}", e)))
     }

@@ -8,6 +8,7 @@ name = "finite_field"
 path = "src/lib.rs"
 
 [dependencies]
+algebraic = { path = "../algebraic" }
 linalg = { path = "../linalg" }
 num-traits = "0.2"
 serde = { version = "1", features = ["derive"], optional = true }

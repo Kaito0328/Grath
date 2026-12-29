@@ -10,6 +10,37 @@ impl GrathCrateApi for FiniteFieldApi {
 }
 
 impl FiniteFieldApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, String> {
+        type F = GFp<5>;
+        fn parse(s: &str) -> std::result::Result<F, String> {
+            parse_i64_dec(s).map(F::new).map_err(|e| e.to_string())
+        }
+        let mut e = algebraic::expr::Evaluator {
+            literal: parse,
+            variables: Default::default(),
+            functions: Default::default(),
+            binary: |op, a, b| match op {
+                '+' => Ok(a + b),
+                '-' => Ok(a - b),
+                '*' => Ok(a * b),
+                '/' => Ok(a * b.inv().map_err(|e| e.to_string())?),
+                _ => Err("Unsupported GF(5) operation".into()),
+            },
+        };
+        e.define(&definitions, parse)?;
+        e.functions.insert(
+            "inv".into(),
+            Box::new(|args| match args {
+                [x] => x.inv().map_err(|e| e.to_string()),
+                _ => Err("Expected inv(x)".into()),
+            }),
+        );
+        Ok(e.evaluate(&expression)?.0.to_string())
+    }
+
     pub fn gf256_mul(a: String, b: String) -> Result<String> {
         let a = parse_u8_hex_or_dec(&a)?;
         let b = parse_u8_hex_or_dec(&b)?;

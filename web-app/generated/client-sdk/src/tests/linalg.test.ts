@@ -42,6 +42,15 @@ describe('linalg wasm integration', () => {
     });
   });
 
+  describe('LinalgApi::evaluate_expression', () => {
+    it('case 1', () => {
+      const arg0 = "A^2";
+      const arg1 = "A=1,0;0,2";
+      const result = linalg.evaluateExpression(arg0, arg1);
+      expect(String(result)).toBe("1,0;0,4");
+    });
+  });
+
   describe('LinalgApi::inverse_exact_rational', () => {
     it('case 1', () => {
       const arg0 = "1,2;3,4";

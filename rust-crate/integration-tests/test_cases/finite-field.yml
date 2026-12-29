@@ -28,3 +28,7 @@
   inputs:
     - "2"
   expected: "3"
+
+- function: FiniteFieldApi::evaluate_expression
+  inputs: ["inv(2)", ""]
+  expected: "3"

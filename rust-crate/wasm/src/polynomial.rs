@@ -102,6 +102,13 @@ impl WasmPolynomialSolver {
 
 #[wasm_bindgen]
 impl WasmPolynomialApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        PolynomialApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn find_roots_symbolic_expr(coeffs: String) -> std::result::Result<String, JsError> {
         PolynomialApi::find_roots_symbolic_expr(coeffs)
             .map_err(|e| js_error_from_to_app_error(e, None))

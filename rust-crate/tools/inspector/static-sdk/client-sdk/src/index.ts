@@ -32,3 +32,11 @@ export { SourceCodingApi } from "./api/sourceCodingApi";
 export type { SourceCodingCodec } from "./api/sourceCodingApi";
 export { CodingApi } from "./api/codingApi";
 export { SignalProcessingApi } from "./api/signalProcessingApi";
+
+export { evaluateExpression as linalgExpression } from "./wrappers/linalg";
+export { evaluateExpression as polynomialExpression } from "./wrappers/polynomial";
+export { evaluateExpression as concreteMathExpression } from "./wrappers/concreteMath";
+export { evaluateExpression as statisticsExpression } from "./wrappers/statistics";
+export { evaluateExpression as signalProcessingExpression } from "./wrappers/signalProcessing";
+export { evaluateExpression as finiteFieldExpression } from "./wrappers/finiteField";
+export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/ltiSystems";

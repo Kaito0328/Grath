@@ -532,6 +532,22 @@ pub fn run(
         .impl_blocks
         .retain(|block| public_structs.contains(&block.target_struct));
 
+    if config
+        .marker_only_crates
+        .iter()
+        .any(|name| name == target_crate)
+    {
+        let marked: HashSet<_> = visitor
+            .pending_crate_apis
+            .iter()
+            .map(|a| &a.api_struct)
+            .chain(visitor.pending_type_apis.iter().map(|a| &a.api_struct))
+            .collect();
+        visitor
+            .report
+            .impl_blocks
+            .retain(|b| marked.contains(&b.target_struct));
+    }
     let after_count = visitor.report.impl_blocks.len();
 
     println!(

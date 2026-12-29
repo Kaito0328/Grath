@@ -98,3 +98,33 @@ mod tests {
         assert!(!is_valid_identifier("foo("));
     }
 }
+
+impl<T: Clone> Evaluator<'_, T> {
+    pub fn define(
+        &mut self,
+        lines: &str,
+        parse: impl Fn(&str) -> Result<T, String>,
+    ) -> Result<(), String> {
+        for line in lines.lines().map(str::trim).filter(|l| !l.is_empty()) {
+            let (name, raw) = line.split_once('=').ok_or("Expected name=value")?;
+            let name = name.trim();
+            if !is_valid_identifier(name) || self.variables.contains_key(name) {
+                return Err(format!("Invalid or duplicate name {name}"));
+            }
+            self.variables.insert(name.into(), parse(raw.trim())?);
+        }
+        Ok(())
+    }
+}
+
+pub fn finite(s: &str) -> Result<f64, String> {
+    s.trim()
+        .parse::<f64>()
+        .ok()
+        .filter(|x| x.is_finite())
+        .ok_or_else(|| format!("Invalid number {s}"))
+}
+
+pub fn coefficients(s: &str) -> Result<Vec<f64>, String> {
+    s.split(',').map(finite).collect()
+}

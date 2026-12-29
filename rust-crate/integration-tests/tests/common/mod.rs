@@ -7,6 +7,7 @@ pub mod runner_common;
 pub mod runner_concrete_math;
 pub mod runner_finite_field;
 pub mod runner_linalg;
+pub mod runner_lti_systems;
 pub mod runner_polynomial;
 pub mod runner_signal_processing;
 pub mod runner_source_coding;
@@ -24,6 +25,7 @@ pub fn dispatch_test(
         "concrete-math" => runner_concrete_math::run_dynamic_test(func_key, inputs),
         "finite-field" => runner_finite_field::run_dynamic_test(func_key, inputs),
         "linalg" => runner_linalg::run_dynamic_test(func_key, inputs),
+        "lti-systems" => runner_lti_systems::run_dynamic_test(func_key, inputs),
         "polynomial" => runner_polynomial::run_dynamic_test(func_key, inputs),
         "signal-processing" => runner_signal_processing::run_dynamic_test(func_key, inputs),
         "source-coding" => runner_source_coding::run_dynamic_test(func_key, inputs),

@@ -14,8 +14,10 @@
     "coding",
     "concrete-math",
     "test-cases",
+    "lti-systems",
     "statistics"
   ],
+  "marker_only_crates": ["lti-systems"],
   "paths": {
     "ts_wrapper_dir": "../web-app/generated/client-sdk/src/wrappers",
     "ts_test_dir": "../web-app/generated/client-sdk/src/tests",

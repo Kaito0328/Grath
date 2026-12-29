@@ -18,6 +18,7 @@ type MenuItem = { key: string; href: string; label: string };
 type MenuSection = { key: string; item: MenuItem; children?: MenuItem[] };
 
 const sections: MenuSection[] = [
+	{ key: "ltiSystems", item: { key: "ltiSystems.expression", href: "/lti-systems/expression", label: "伝達関数の数式入力" } },
 	{
 		key: "home",
 		item: { key: "home", href: routes.home, label: "ホーム" },
@@ -26,6 +27,7 @@ const sections: MenuSection[] = [
 		key: "signalProcessing",
 		item: { key: "signalProcessing", href: routes.signalProcessing.root, label: featureLabels.signalProcessing.ja },
 		children: [
+			{ key: "signalProcessing.expression", href: "/signal-processing/expression", label: "数式入力" },
 			{ key: "signalProcessing.convolution", href: routes.signalProcessing.convolution, label: "畳み込み" },
 			{ key: "signalProcessing.sampling", href: routes.signalProcessing.sampling, label: "サンプリング" },
 			{ key: "signalProcessing.filter", href: routes.signalProcessing.filter, label: "FIR" },
@@ -46,6 +48,7 @@ const sections: MenuSection[] = [
 		key: "polynomial",
 		item: { key: "polynomial", href: routes.polynomial.root, label: featureLabels.polynomial.ja },
 		children: [
+			{ key: "polynomial.expression", href: "/polynomial/expression", label: "数式入力" },
 			{ key: "polynomial.solver", href: routes.polynomial.solver, label: "方程式ソルバ" },
 			{ key: "polynomial.binary", href: routes.polynomial.binary, label: "二項演算" },
 		],
@@ -54,6 +57,7 @@ const sections: MenuSection[] = [
 		key: "linalg",
 		item: { key: "linalg", href: routes.linalg.root, label: featureLabels.linalg.ja },
 		children: [
+			{ key: "linalg.expression", href: "/linalg/expression", label: "数式入力" },
 			{ key: "linalg.unary", href: routes.linalg.unary, label: "単項演算" },
 			{ key: "linalg.binary", href: routes.linalg.binary, label: "二項演算" },
 			{ key: "linalg.vector", href: routes.linalg.vector, label: "ベクトル演算" },
@@ -73,6 +77,7 @@ const sections: MenuSection[] = [
 		key: "finiteField",
 		item: { key: "finiteField", href: routes.finiteField.root, label: featureLabels.finiteField.ja },
 		children: [
+			{ key: "finiteField.expression", href: "/finite-field/expression", label: "数式入力" },
 			{ key: "finiteField.gfp5", href: routes.finiteField.gfp5, label: "GF(5) 演算" },
 			{ key: "finiteField.gf256", href: routes.finiteField.gf256, label: "GF(256) 演算" },
 		],
@@ -81,6 +86,7 @@ const sections: MenuSection[] = [
 		key: "concreteMath",
 		item: { key: "concreteMath", href: routes.concreteMath.root, label: featureLabels.concreteMath.ja },
 		children: [
+			{ key: "concreteMath.expression", href: "/concrete-math/expression", label: "数式入力" },
 			{ key: "concreteMath.recurrence", href: routes.concreteMath.recurrence, label: "漸化式" },
 			{ key: "concreteMath.finiteCalculus", href: routes.concreteMath.finiteCalculus, label: "有限差分" },
 			{ key: "concreteMath.summation", href: routes.concreteMath.summation, label: "総和" },
@@ -92,6 +98,7 @@ const sections: MenuSection[] = [
 		key: "statistics",
 		item: { key: "statistics", href: routes.statistics.root, label: featureLabels.statistics.ja },
 		children: [
+			{ key: "statistics.expression", href: "/statistics/expression", label: "数式入力" },
 			{ key: "statistics.workshop", href: routes.statistics.workshop, label: "ワークショップ" },
 			{ key: "statistics.testing", href: routes.statistics.testing, label: "仮説検定" },
 			{ key: "statistics.distributions", href: routes.statistics.distributions, label: "確率分布" },

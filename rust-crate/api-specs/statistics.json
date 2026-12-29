@@ -430,6 +430,63 @@
       "target_struct": "StatisticsApi",
       "functions": [
         {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; use crate :: distribution :: continuous :: { core :: Distribution , normal :: Normal } ; for (name , cdf) in [(\"normal_pdf\" , false) , (\"normal_cdf\" , true)] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x , m , s] => { let n = Normal :: new (* m , * s) . map_err (| err | err . to_string ()) ? ; Ok (if cdf { n . cdf (* x) } else { n . pdf (* x) }) } _ => Err (\"Expected x, mean, std\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "get_descriptive_stats",
           "visibility": "pub",
           "args": [
@@ -5962,6 +6019,63 @@
       "api_struct": "StatisticsApi",
       "api_crate_name": "statistics",
       "functions": [
+        {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; use crate :: distribution :: continuous :: { core :: Distribution , normal :: Normal } ; for (name , cdf) in [(\"normal_pdf\" , false) , (\"normal_cdf\" , true)] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x , m , s] => { let n = Normal :: new (* m , * s) . map_err (| err | err . to_string ()) ? ; Ok (if cdf { n . cdf (* x) } else { n . pdf (* x) }) } _ => Err (\"Expected x, mean, std\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "get_descriptive_stats",
           "visibility": "pub",

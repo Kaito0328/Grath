@@ -143,6 +143,10 @@ export class RationalMatrixDto {
 
 }
 
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmLinalgApi.evaluate_expression(expression, definitions);
+}
+
 export function addNumeric(a: string, b: string): string {
     return getWasm().WasmLinalgApi.add_numeric(a, b);
 }

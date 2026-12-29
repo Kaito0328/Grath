@@ -113,6 +113,7 @@ export class WasmConcreteMathApi {
     free(): void;
     [Symbol.dispose](): void;
     static arithmetic_geometric_sum(a0: number, d: number, r: number, n: number): string;
+    static evaluate_expression(expression: string, definitions: string): string;
     static get_bernoulli(n: number): number;
     static get_harmonic(n: number): number;
     static get_stirling1(n: number, k: number): number;
@@ -187,6 +188,7 @@ export class WasmFiniteFieldApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
+    static evaluate_expression(expression: string, definitions: string): string;
     static gf256_inv_check(a: string): boolean;
     static gf256_mul(a: string, b: string): string;
     static gfp5_add(a: string, b: string): string;
@@ -251,6 +253,7 @@ export class WasmLinalgApi {
     static eigenvalues_numeric(a: string): string;
     static eigenvalues_rational(a: string): string;
     static eigenvalues_symbolic(_a: string): string;
+    static evaluate_expression(expression: string, definitions: string): string;
     static inv_numeric(a: string): string;
     static inv_rational(a: string): string;
     static inv_symbolic(a: string): string;
@@ -277,6 +280,14 @@ export class WasmLinalgApi {
     static svd_numeric(a: string): string;
     static svd_rational(_a: string): string;
     static svd_symbolic(a: string): string;
+    toString(): string;
+}
+
+export class WasmLtiSystemsApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    static evaluate_transfer_expression(expression: string, definitions: string): string;
     toString(): string;
 }
 
@@ -335,6 +346,7 @@ export class WasmPolynomialApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
+    static evaluate_expression(expression: string, definitions: string): string;
     static find_roots_symbolic_expr(coeffs: string): string;
     toString(): string;
 }
@@ -435,6 +447,7 @@ export class WasmSignalProcessingApi {
     static design_fir_highpass_taps(num_taps: number, normalized_cutoff: number, window_type: string, kaiser_beta: number): Float64Array;
     static design_fir_lowpass_taps(num_taps: number, normalized_cutoff: number, window_type: string, kaiser_beta: number): Float64Array;
     static dft_magnitudes(signal: Float64Array, sample_rate: number): Float64Array;
+    static evaluate_expression(expression: string, definitions: string): string;
     static expand(signal: Float64Array, factor: number): Float64Array;
     static iir_butterworth_apply_f64(x: Float64Array, fs: number, order: number, spec: string, f1_hz: number, f2_hz: number): Float64Array;
     static iir_chebyshev1_apply_f64(x: Float64Array, fs: number, order: number, ripple_db: number, spec: string, f1_hz: number, f2_hz: number): Float64Array;
@@ -481,6 +494,7 @@ export class WasmStatisticsApi {
     [Symbol.dispose](): void;
     static add_gaussian_noise(data_csv: string, std: number): string;
     static add_outliers(data_csv: string, count: number, min_val: number, max_val: number): string;
+    static evaluate_expression(expression: string, definitions: string): string;
     static get_binomial_pmf_svg(n: bigint, p: number, width: number, height: number): string;
     static get_chisq_pdf_svg(df: number, width: number, height: number): string;
     static get_descriptive_stats(data_csv: string): string;

@@ -1,0 +1,542 @@
+{
+  "structs": [
+    {
+      "name": "LtiSystemsApi",
+      "crate_name": "lti-systems",
+      "doc": "",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "TransferFunction",
+      "crate_name": "lti-systems",
+      "doc": "連続系の伝達関数 G(s) = B(s)/A(s)",
+      "fields": [
+        "ratio: RationalFunction < f64 >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "BlockExpr",
+      "crate_name": "lti-systems",
+      "doc": "",
+      "fields": [
+        "Atom(String)",
+        "Series(Box < BlockExpr >, Box < BlockExpr >)",
+        "Parallel(Box < BlockExpr >, Box < BlockExpr >)",
+        "Feedback {...}"
+      ],
+      "enum_variants": [
+        {
+          "name": "Atom",
+          "fields": {
+            "Unnamed": [
+              "String"
+            ]
+          }
+        },
+        {
+          "name": "Series",
+          "fields": {
+            "Unnamed": [
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "BlockExpr"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "BlockExpr"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Parallel",
+          "fields": {
+            "Unnamed": [
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "BlockExpr"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Path": {
+                  "segments": [
+                    "Box"
+                  ],
+                  "args": [
+                    {
+                      "Path": {
+                        "segments": [
+                          "BlockExpr"
+                        ],
+                        "args": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Feedback",
+          "fields": {
+            "Named": [
+              {
+                "name": "forward",
+                "rust_type": {
+                  "Path": {
+                    "segments": [
+                      "Box"
+                    ],
+                    "args": [
+                      {
+                        "Path": {
+                          "segments": [
+                            "BlockExpr"
+                          ],
+                          "args": []
+                        }
+                      }
+                    ]
+                  }
+                },
+                "is_receiver": false
+              },
+              {
+                "name": "feedback",
+                "rust_type": {
+                  "Option": {
+                    "Path": {
+                      "segments": [
+                        "Box"
+                      ],
+                      "args": [
+                        {
+                          "Path": {
+                            "segments": [
+                              "BlockExpr"
+                            ],
+                            "args": []
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "is_receiver": false
+              },
+              {
+                "name": "negative",
+                "rust_type": {
+                  "Primitive": "Bool"
+                },
+                "is_receiver": false
+              }
+            ]
+          }
+        }
+      ],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "DiagramTf",
+      "crate_name": "lti-systems",
+      "doc": "",
+      "fields": [
+        "expr: BlockExpr"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "LtiError",
+      "crate_name": "lti-systems",
+      "doc": "",
+      "fields": [
+        "InvalidArgument {...}",
+        "NotImplemented"
+      ],
+      "enum_variants": [
+        {
+          "name": "InvalidArgument",
+          "fields": {
+            "Named": [
+              {
+                "name": "text",
+                "rust_type": "String",
+                "is_receiver": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "NotImplemented",
+          "fields": "Unit"
+        }
+      ],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "DiscreteNyquistOptions",
+      "crate_name": "lti-systems",
+      "doc": "Nyquist プロット設定（離散系）",
+      "fields": [
+        "n_points: usize",
+        "theta_min: f64",
+        "theta_max: f64",
+        "legend: bool",
+        "real_range: Option < (f64 , f64) >",
+        "imag_range: Option < (f64 , f64) >",
+        "show_minus_one: bool",
+        "title: Option < String >",
+        "x_label: Option < String >",
+        "y_label: Option < String >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "ContinuousNyquistOptions",
+      "crate_name": "lti-systems",
+      "doc": "Nyquist プロット設定（連続系）",
+      "fields": [
+        "n_points: usize",
+        "f_min_hz: f64",
+        "f_max_hz: f64",
+        "legend: bool",
+        "real_range: Option < (f64 , f64) >",
+        "imag_range: Option < (f64 , f64) >",
+        "log_freq: bool",
+        "show_minus_one: bool",
+        "title: Option < String >",
+        "x_label: Option < String >",
+        "y_label: Option < String >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "DiscreteXAxis",
+      "crate_name": "lti-systems",
+      "doc": "X 軸モード（離散系）",
+      "fields": [
+        "Hz",
+        "Radian",
+        "Normalized"
+      ],
+      "enum_variants": [
+        {
+          "name": "Hz",
+          "fields": "Unit"
+        },
+        {
+          "name": "Radian",
+          "fields": "Unit"
+        },
+        {
+          "name": "Normalized",
+          "fields": "Unit"
+        }
+      ],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "DiscreteBodeOptions",
+      "crate_name": "lti-systems",
+      "doc": "Bode プロット設定（離散系）",
+      "fields": [
+        "n_points: usize",
+        "x_axis: DiscreteXAxis",
+        "unwrap_phase: bool",
+        "mag_db_range: Option < (f64 , f64) >",
+        "phase_deg_range: Option < (f64 , f64) >",
+        "legend: bool",
+        "f_min_hz: Option < f64 >",
+        "f_max_hz: Option < f64 >",
+        "w_min: Option < f64 >",
+        "w_max: Option < f64 >",
+        "norm_min: Option < f64 >",
+        "norm_max: Option < f64 >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "ContinuousBodeOptions",
+      "crate_name": "lti-systems",
+      "doc": "Bode プロット設定（連続系）",
+      "fields": [
+        "n_points: usize",
+        "unwrap_phase: bool",
+        "mag_db_range: Option < (f64 , f64) >",
+        "phase_deg_range: Option < (f64 , f64) >",
+        "legend: bool",
+        "f_min_hz: f64",
+        "f_max_hz: f64"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "ContinuousStateSpace",
+      "crate_name": "lti-systems",
+      "doc": "連続時間の状態空間表現",
+      "fields": [
+        "a: Matrix < f64 >",
+        "b: Matrix < f64 >",
+        "c: Matrix < f64 >",
+        "d: Matrix < f64 >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "DiscreteStateSpace",
+      "crate_name": "lti-systems",
+      "doc": "離散時間の状態空間表現",
+      "fields": [
+        "a: Matrix < f64 >",
+        "b: Matrix < f64 >",
+        "c: Matrix < f64 >",
+        "d: Matrix < f64 >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "SymbolicContinuousTF",
+      "crate_name": "lti-systems",
+      "doc": "連続系の象徴伝達関数 G(s) = B(s)/A(s) （有理係数）",
+      "fields": [
+        "ratio: RationalFunction < Rational >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "SymbolicDiscreteTF",
+      "crate_name": "lti-systems",
+      "doc": "離散系の象徴伝達関数 H(z) = B(z)/A(z) （有理係数）",
+      "fields": [
+        "ratio: RationalFunction < Rational >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "ContinuousZpk",
+      "crate_name": "lti-systems",
+      "doc": "連続系 ZPK: G(s) = gain * prod(s - z_i) / prod(s - p_i)",
+      "fields": [
+        "zeros: Vec < Complex < f64 > >",
+        "poles: Vec < Complex < f64 > >",
+        "gain: f64"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "DiscreteZpk",
+      "crate_name": "lti-systems",
+      "doc": "離散系 ZPK: H(z) = gain * prod(z - z_i) / prod(z - p_i)",
+      "fields": [
+        "zeros: Vec < Complex < f64 > >",
+        "poles: Vec < Complex < f64 > >",
+        "gain: f64"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    }
+  ],
+  "impl_blocks": [
+    {
+      "crate_name": "lti-systems",
+      "target_struct": "LtiSystemsApi",
+      "functions": [
+        {
+          "name": "evaluate_transfer_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_transfer_expression (expression : String , definitions : String ,) -> Result < String , String > { let mut e = Evaluator { literal : transfer , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match op { '+' => Ok (a . parallel (& b)) , '-' => Ok (a . parallel (& transfer (\"-1\") ? . series (& b))) , '*' => Ok (a . series (& b)) , '/' if b . b_coeffs () . iter () . any (| x | * x != 0.) => Ok (a . series (& Tf :: from_coeffs (b . a_coeffs () . to_vec () , b . b_coeffs () . to_vec () ,))) , _ => Err (\"Invalid transfer operation\" . into ()) , } , } ; e . define (& definitions , transfer) ? ; e . functions . insert (\"feedback\" . into () , Box :: new (| args | match args { [g , h] => Ok (g . feedback (h , 1)) , _ => Err (\"Expected feedback(G,H)\" . into ()) , }) ,) ; let tf = e . evaluate (& expression) ? ; let csv = | v : & [f64] | { v . iter () . map (ToString :: to_string) . collect :: < Vec < _ > > () . join (\",\") } ; Ok (format ! (\"numerator={};denominator={}\" , csv (tf . b_coeffs ()) , csv (tf . a_coeffs ()))) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    }
+  ],
+  "crate_apis": [
+    {
+      "crate_name": "lti-systems",
+      "api_struct": "LtiSystemsApi",
+      "api_crate_name": "lti-systems",
+      "functions": [
+        {
+          "name": "evaluate_transfer_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_transfer_expression (expression : String , definitions : String ,) -> Result < String , String > { let mut e = Evaluator { literal : transfer , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match op { '+' => Ok (a . parallel (& b)) , '-' => Ok (a . parallel (& transfer (\"-1\") ? . series (& b))) , '*' => Ok (a . series (& b)) , '/' if b . b_coeffs () . iter () . any (| x | * x != 0.) => Ok (a . series (& Tf :: from_coeffs (b . a_coeffs () . to_vec () , b . b_coeffs () . to_vec () ,))) , _ => Err (\"Invalid transfer operation\" . into ()) , } , } ; e . define (& definitions , transfer) ? ; e . functions . insert (\"feedback\" . into () , Box :: new (| args | match args { [g , h] => Ok (g . feedback (h , 1)) , _ => Err (\"Expected feedback(G,H)\" . into ()) , }) ,) ; let tf = e . evaluate (& expression) ? ; let csv = | v : & [f64] | { v . iter () . map (ToString :: to_string) . collect :: < Vec < _ > > () . join (\",\") } ; Ok (format ! (\"numerator={};denominator={}\" , csv (tf . b_coeffs ()) , csv (tf . a_coeffs ()))) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    }
+  ],
+  "type_apis": [],
+  "unsupported": []
+}

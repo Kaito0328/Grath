@@ -21,6 +21,10 @@ function getWasm(): PolynomialModule {
     return wasm;
 }
 
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmPolynomialApi.evaluate_expression(expression, definitions);
+}
+
 export function findRootsSymbolicExpr(coeffs: string): string {
     return getWasm().WasmPolynomialApi.find_roots_symbolic_expr(coeffs);
 }

@@ -21,6 +21,10 @@ function getWasm(): ConcreteMathModule {
     return wasm;
 }
 
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmConcreteMathApi.evaluate_expression(expression, definitions);
+}
+
 export function arithmeticGeometricSum(a0: number, d: number, r: number, n: number): string {
     return getWasm().WasmConcreteMathApi.arithmetic_geometric_sum(a0, d, r, n);
 }

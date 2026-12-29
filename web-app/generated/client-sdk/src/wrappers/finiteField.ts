@@ -21,6 +21,10 @@ function getWasm(): FiniteFieldModule {
     return wasm;
 }
 
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmFiniteFieldApi.evaluate_expression(expression, definitions);
+}
+
 export function gf256Mul(a: string, b: string): string {
     return getWasm().WasmFiniteFieldApi.gf256_mul(a, b);
 }

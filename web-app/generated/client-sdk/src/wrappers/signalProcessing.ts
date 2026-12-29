@@ -21,6 +21,10 @@ function getWasm(): SignalProcessingModule {
     return wasm;
 }
 
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmSignalProcessingApi.evaluate_expression(expression, definitions);
+}
+
 export function convSimpleF64(x: Float64Array, h: Float64Array): Float64Array {
     return getWasm().WasmSignalProcessingApi.conv_simple_f64(x, h);
 }

@@ -356,6 +356,13 @@ impl WasmKalmanFilter {
 
 #[wasm_bindgen]
 impl WasmStatisticsApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn get_descriptive_stats(data_csv: String) -> std::result::Result<String, JsError> {
         StatisticsApi::get_descriptive_stats(data_csv)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
