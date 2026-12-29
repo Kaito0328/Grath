@@ -61,6 +61,12 @@ describe('lti-systems wasm integration', () => {
       const result = ltiSystems.evaluateTransferExpression(arg0, arg1);
       expect(String(result)).toBe("numerator=1;denominator=1,1");
     });
+    it('case 2', () => {
+      const arg0 = "feedback((G1*G2),(G3+G4))";
+      const arg1 = "G1=1|1,1\nG2=2|1\nG3=1|1\nG4=0.5|1";
+      const result = ltiSystems.evaluateTransferExpression(arg0, arg1);
+      expect(String(result)).toBe("numerator=2;denominator=4,1");
+    });
   });
 
   describe('LtiSystemsApi::frequency_response', () => {
@@ -87,6 +93,22 @@ describe('lti-systems wasm integration', () => {
       const result = ltiSystems.frequencyResponse(arg0, arg1, arg2);
       const out = Array.from(result as any).join(',');
       expect(out).toBe("0,-0.5");
+    });
+    it('case 4', () => {
+      const arg0 = "feedback((G1*G2),(G3+G4))";
+      const arg1 = "G1=1|1,1\nG2=2|1\nG3=1|1\nG4=0.5|1";
+      const arg2 = new Float64Array([0, 4]);
+      const result = ltiSystems.frequencyResponse(arg0, arg1, arg2);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("0.5,0,0.25,-0.25");
+    });
+    it('case 5', () => {
+      const arg0 = "F";
+      const arg1 = "F=2|4,1";
+      const arg2 = new Float64Array([0, 4]);
+      const result = ltiSystems.frequencyResponse(arg0, arg1, arg2);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("0.5,0,0.25,-0.25");
     });
   });
 

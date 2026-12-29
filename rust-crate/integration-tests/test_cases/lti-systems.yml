@@ -50,3 +50,13 @@
 - function: LtiSystemsApi::discrete_response
   inputs: ["G", "G=1,2|0,1", 0.5, "6.283185307179586", 3]
   expected: '{"tustin":{"a":[1.0,-1.0],"b":[2.25,-1.75],"frequency":[[2.0,0.0]],"poles":[[1.0,0.0]],"step":[2.25,2.75,3.25]},"zoh":{"a":[1.0,-1.0],"b":[2.0,-1.5],"frequency":[[1.75,0.0]],"poles":[[1.0,0.0]],"step":[2.0,2.5,3.0]}}'
+# 直列と並列を負帰還で接続した線図と、簡約した 2/(s+4) を照合する。
+- function: LtiSystemsApi::evaluate_transfer_expression
+  inputs: ["feedback((G1*G2),(G3+G4))", "G1=1|1,1\nG2=2|1\nG3=1|1\nG4=0.5|1"]
+  expected: "numerator=2;denominator=4,1"
+- function: LtiSystemsApi::frequency_response
+  inputs: ["feedback((G1*G2),(G3+G4))", "G1=1|1,1\nG2=2|1\nG3=1|1\nG4=0.5|1", "0,4"]
+  expected: "0.5,0,0.25,-0.25"
+- function: LtiSystemsApi::frequency_response
+  inputs: ["F", "F=2|4,1", "0,4"]
+  expected: "0.5,0,0.25,-0.25"
