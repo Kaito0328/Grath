@@ -80,3 +80,4 @@ export { evaluateExpression as signalProcessingExpression } from "./wrappers/sig
 export { evaluateExpression as finiteFieldExpression } from "./wrappers/finiteField";
 export { evaluateTransferExpression as ltiSystemsExpression } from "./wrappers/ltiSystems";
 export { runKalmanFilterStep } from "./wrappers/statistics";
+export { pitchHz } from "./wrappers/signalProcessing";

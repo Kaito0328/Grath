@@ -17,3 +17,11 @@
 - function: SignalProcessingApi::evaluate_expression
   inputs: ["db(10)", ""]
   expected: "20"
+
+- function: SignalProcessingApi::pitch_hz
+  inputs: ["0,1,1,1,0,-1,-1,-1,0,1,1,1,0,-1,-1,-1,0,1,1,1,0,-1,-1,-1,0,1,1,1,0,-1,-1,-1", 8000]
+  expected: 1000
+
+- function: SignalProcessingApi::pitch_hz
+  inputs: ["0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0", 8000]
+  expected: 0

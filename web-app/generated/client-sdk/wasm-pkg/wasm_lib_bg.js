@@ -3921,6 +3921,20 @@ export class WasmSignalProcessingApi {
         return v3;
     }
     /**
+     * @param {Float64Array} signal
+     * @param {number} sample_rate
+     * @returns {number}
+     */
+    static pitch_hz(signal, sample_rate) {
+        const ptr0 = passArrayF64ToWasm0(signal, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmsignalprocessingapi_pitch_hz(ptr0, len0, sample_rate);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0];
+    }
+    /**
      * @returns {string}
      */
     toString() {

@@ -454,6 +454,7 @@ export class WasmSignalProcessingApi {
     static iir_chebyshev2_apply_f64(x: Float64Array, fs: number, order: number, stopband_atten_db: number, spec: string, f1_hz: number, f2_hz: number): Float64Array;
     static image_convolve2d_simple_f32(data: Float32Array, width: number, height: number, kernel: Float32Array, kernel_width: number, kernel_height: number, border_mode: string, border_constant: number): Float32Array;
     static image_gaussian_blur_f32(data: Float32Array, width: number, height: number, sigma: number, radius: number, border_mode: string, border_constant: number): Float32Array;
+    static pitch_hz(signal: Float64Array, sample_rate: number): number;
     toString(): string;
 }
 

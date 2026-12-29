@@ -122,6 +122,51 @@ fn parse_border(mode: &str, constant: f32) -> Result<crate::image::convolution::
 }
 
 impl SignalProcessingApi {
+    /// YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.
+    pub fn pitch_hz(signal: Vec<f64>, sample_rate: f64) -> Result<f64> {
+        if !(8000.0..=192000.0).contains(&sample_rate)
+            || signal.len() < 32
+            || signal.len() > 16384
+            || signal.iter().any(|v| !v.is_finite())
+        {
+            return Err(invalid_arg("Expected 32–16384 samples at 8–192 kHz"));
+        }
+        let end = (signal.len() / 2).min((sample_rate / 55.0).ceil() as usize);
+        let n = signal.len() - end;
+        let mean = signal.iter().sum::<f64>() / signal.len() as f64;
+        if signal.iter().map(|v| (v - mean).powi(2)).sum::<f64>() < 1e-6 * signal.len() as f64 {
+            return Ok(0.0);
+        }
+        let mut scores = vec![1.0; end + 1];
+        let mut total = 0.;
+        for lag in 1..=end {
+            let d = signal[..n]
+                .iter()
+                .zip(&signal[lag..])
+                .map(|(x, y)| (x - y).powi(2))
+                .sum::<f64>();
+            total += d;
+            if total > 0. {
+                scores[lag] = d * lag as f64 / total;
+            }
+            let k = lag - 1;
+            if k >= (sample_rate / 1500.).floor() as usize
+                && scores[k] < 0.15
+                && scores[k] <= scores[lag]
+                && scores[k] < scores[k - 1]
+            {
+                let (a, b, c) = (scores[k - 1], scores[k], scores[lag]);
+                let offset = if b == 0. {
+                    0.
+                } else {
+                    0.5 * (a - c) / (a + c - 2. * b)
+                };
+                return Ok(sample_rate / (k as f64 + offset));
+            }
+        }
+        Ok(0.)
+    }
+
     pub fn evaluate_expression(
         expression: String,
         definitions: String,

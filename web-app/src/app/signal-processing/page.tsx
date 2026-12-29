@@ -46,7 +46,13 @@ export default function SignalProcessingHomePage() {
 						icon={<AudioLines size={28} className="text-amber-500" />}
 					/>
 					<FeatureLinkCard
-						href={routes.signalProcessing.spectrum}
+						href="/signal-processing/audio"
+                        title="音声解析・チューナー"
+                        description="マイクや基準音の波形、スペクトル、音程を確認します。"
+                        icon={<AudioLines size={28} className="text-teal-500" />}
+                    />
+                    <FeatureLinkCard
+                        href={routes.signalProcessing.spectrum}
 						title="スペクトル"
 						description="DFTベースの振幅スペクトルを可視化します。"
 						icon={<ChartNoAxesColumn size={28} className="text-rose-500" />}

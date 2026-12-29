@@ -204,6 +204,10 @@ impl WasmAdaptiveFilterNLMS {
 
 #[wasm_bindgen]
 impl WasmSignalProcessingApi {
+    pub fn pitch_hz(signal: Vec<f64>, sample_rate: f64) -> std::result::Result<f64, JsError> {
+        SignalProcessingApi::pitch_hz(signal, sample_rate)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn evaluate_expression(
         expression: String,
         definitions: String,

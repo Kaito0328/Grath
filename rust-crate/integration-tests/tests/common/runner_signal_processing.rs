@@ -88,6 +88,25 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 .map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "SignalProcessingApi::pitch_hz" => {
+            let raw = inputs[0].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg0 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg0 Vec error: {}", e))?
+            };
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+
+            let result =
+                SignalProcessingApi::pitch_hz(arg0, arg1).map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

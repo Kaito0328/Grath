@@ -27,6 +27,7 @@ const sections: MenuSection[] = [
 		key: "signalProcessing",
 		item: { key: "signalProcessing", href: routes.signalProcessing.root, label: featureLabels.signalProcessing.ja },
 		children: [
+			{ key: "signalProcessing.audio", href: "/signal-processing/audio", label: "音声解析" },
 			{ key: "signalProcessing.expression", href: "/signal-processing/expression", label: "数式入力" },
 			{ key: "signalProcessing.convolution", href: routes.signalProcessing.convolution, label: "畳み込み" },
 			{ key: "signalProcessing.sampling", href: routes.signalProcessing.sampling, label: "サンプリング" },

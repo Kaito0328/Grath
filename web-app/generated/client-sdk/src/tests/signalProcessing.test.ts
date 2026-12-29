@@ -63,4 +63,19 @@ describe('signal-processing wasm integration', () => {
     });
   });
 
+  describe('SignalProcessingApi::pitch_hz', () => {
+    it('case 1', () => {
+      const arg0 = new Float64Array([0, 1, 1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1]);
+      const arg1 = 8000;
+      const result = signalProcessing.pitchHz(arg0, arg1);
+      expect(String(result)).toBe("1000");
+    });
+    it('case 2', () => {
+      const arg0 = new Float64Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+      const arg1 = 8000;
+      const result = signalProcessing.pitchHz(arg0, arg1);
+      expect(String(result)).toBe("0");
+    });
+  });
+
 });

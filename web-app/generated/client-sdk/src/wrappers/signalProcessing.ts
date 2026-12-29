@@ -21,6 +21,10 @@ function getWasm(): SignalProcessingModule {
     return wasm;
 }
 
+export function pitchHz(signal: Float64Array, sample_rate: number): number {
+    return getWasm().WasmSignalProcessingApi.pitch_hz(signal, sample_rate);
+}
+
 export function evaluateExpression(expression: string, definitions: string): string {
     return getWasm().WasmSignalProcessingApi.evaluate_expression(expression, definitions);
 }
