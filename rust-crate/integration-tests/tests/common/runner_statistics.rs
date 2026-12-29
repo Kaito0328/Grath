@@ -252,6 +252,29 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                     .map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "StatisticsApi::run_chisq_gof" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1].to_string();
+            let arg2 = inputs[2].to_string();
+
+            let result =
+                StatisticsApi::run_chisq_gof(arg0, arg1, arg2).map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
+        "StatisticsApi::run_one_sample_t_test" => {
+            let arg0 = inputs[0].to_string();
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let arg2 = inputs[2].to_string();
+            let arg3 = inputs[3]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg3 error: {}", e))?;
+
+            let result = StatisticsApi::run_one_sample_t_test(arg0, arg1, arg2, arg3)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

@@ -39,3 +39,7 @@
   inputs:
     - "36"
   expected: "12"
+
+- function: ConcreteMathApi::arithmetic_geometric_sum
+  inputs: ["2", "3", "1", "3"]
+  expected: "26"

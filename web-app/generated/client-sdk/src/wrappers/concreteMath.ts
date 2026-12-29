@@ -21,6 +21,10 @@ function getWasm(): ConcreteMathModule {
     return wasm;
 }
 
+export function arithmeticGeometricSum(a0: number, d: number, r: number, n: number): string {
+    return getWasm().WasmConcreteMathApi.arithmetic_geometric_sum(a0, d, r, n);
+}
+
 export function ntGcd(a: number | bigint, b: number | bigint): number {
     return Number(getWasm().WasmConcreteMathApi.nt_gcd((typeof a === "bigint" ? a : BigInt(Math.trunc(Number(a)))), (typeof b === "bigint" ? b : BigInt(Math.trunc(Number(b))))));
 }

@@ -9,6 +9,13 @@ impl GrathCrateApi for ConcreteMathApi {
 }
 
 impl ConcreteMathApi {
+    /// Inclusive sum of (a0 + k*d) * r^k over k=0..n for integer inputs.
+    pub fn arithmetic_geometric_sum(a0: i32, d: i32, r: i32, n: u32) -> Result<String> {
+        use algebraic::expr::SymbolicExpr as E;
+        if n > 10000 { return Err(ConcreteMathError::InvalidArgument { text: "n must be <= 10000".into() }); }
+        Ok(crate::symbolic::sums::arith_geom_sum(E::int(a0.into()), E::int(d.into()), E::int(r.into()), E::int(n.into())).to_string())
+    }
+
     // --- Number theory ---
 
     pub fn nt_gcd(a: u64, b: u64) -> u64 {

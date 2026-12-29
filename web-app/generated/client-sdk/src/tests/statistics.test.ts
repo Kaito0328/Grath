@@ -85,6 +85,16 @@ describe('statistics wasm integration', () => {
     });
   });
 
+  describe('StatisticsApi::run_chisq_gof', () => {
+    it('case 1', () => {
+      const arg0 = "10,10";
+      const arg1 = "10,10";
+      const arg2 = "greater";
+      const result = statistics.runChisqGof(arg0, arg1, arg2);
+      expect(normalizeJsonNumbers(JSON.parse(String(result)))).toEqual(normalizeJsonNumbers(JSON.parse("{\"stat\":0.0,\"p_value\":1.0,\"df1\":1.0,\"df2\":null,\"ci_lower\":null,\"ci_upper\":null,\"effect\":null,\"n1\":2,\"n2\":0,\"method\":\"Chi-square goodness-of-fit\",\"tail\":\"greater\"}")));
+    });
+  });
+
   describe('StatisticsApi::run_gmm_fit', () => {
     it('case 1', () => {
       const arg0 = "-0.1;0.0;0.2;9.8;10.0;10.2";
@@ -187,6 +197,17 @@ describe('statistics wasm integration', () => {
       const arg1 = "1,2,3";
       const result = statistics.runOlsSolveLinearSystem(arg0, arg1);
       expect(normalizeJsonNumbers(JSON.parse(String(result)))).toEqual(normalizeJsonNumbers(JSON.parse("{\"coefficients\":[1.0000000000000007,0.9999999999999993],\"residuals\":[-6.661338147750939e-16,0.0,8.881784197001252e-16]}")));
+    });
+  });
+
+  describe('StatisticsApi::run_one_sample_t_test', () => {
+    it('case 1', () => {
+      const arg0 = "1,2,3";
+      const arg1 = 2;
+      const arg2 = "two-sided";
+      const arg3 = 0.05;
+      const result = statistics.runOneSampleTTest(arg0, arg1, arg2, arg3);
+      expect(normalizeJsonNumbers(JSON.parse(String(result)))).toEqual(normalizeJsonNumbers(JSON.parse("{\"stat\":0.0,\"p_value\":1.0,\"df1\":2.0,\"df2\":null,\"ci_lower\":-0.48413771175033027,\"ci_upper\":4.48413771175033,\"effect\":0.0,\"n1\":3,\"n2\":0,\"method\":\"one-sample t-test\",\"tail\":\"two-sided\"}")));
     });
   });
 

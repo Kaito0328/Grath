@@ -96,13 +96,13 @@ function normalizeTestResult(raw: any): TestResult {
     return {
         stat: Number(raw?.stat ?? NaN),
         p_value: Number(raw?.p_value ?? NaN),
-        df1: Number.isFinite(Number(raw?.df1)) ? Number(raw.df1) : undefined,
-        df2: Number.isFinite(Number(raw?.df2)) ? Number(raw.df2) : undefined,
-        ci_lower: Number.isFinite(Number(raw?.ci_lower)) ? Number(raw.ci_lower) : undefined,
-        ci_upper: Number.isFinite(Number(raw?.ci_upper)) ? Number(raw.ci_upper) : undefined,
-        effect: Number.isFinite(Number(raw?.effect)) ? Number(raw.effect) : undefined,
-        n1: Number.isFinite(Number(raw?.n1)) ? Number(raw.n1) : undefined,
-        n2: Number.isFinite(Number(raw?.n2)) ? Number(raw.n2) : undefined,
+        df1: raw?.df1 != null && Number.isFinite(Number(raw.df1)) ? Number(raw.df1) : undefined,
+        df2: raw?.df2 != null && Number.isFinite(Number(raw.df2)) ? Number(raw.df2) : undefined,
+        ci_lower: raw?.ci_lower != null && Number.isFinite(Number(raw.ci_lower)) ? Number(raw.ci_lower) : undefined,
+        ci_upper: raw?.ci_upper != null && Number.isFinite(Number(raw.ci_upper)) ? Number(raw.ci_upper) : undefined,
+        effect: raw?.effect != null && Number.isFinite(Number(raw.effect)) ? Number(raw.effect) : undefined,
+        n1: raw?.n1 != null && Number.isFinite(Number(raw.n1)) ? Number(raw.n1) : undefined,
+        n2: raw?.n2 != null && Number.isFinite(Number(raw.n2)) ? Number(raw.n2) : undefined,
         method: String(raw?.method ?? ""),
         tail: raw?.tail ? String(raw.tail) : undefined,
     };
@@ -148,13 +148,13 @@ export class StatisticsApi {
         );
     }
 
-    static async runOneWayAnova(groups: number[][], tail = "two-sided"): Promise<TestResult> {
+    static async runOneWayAnova(groups: number[][], tail = "greater"): Promise<TestResult> {
         return await withReady(() =>
             normalizeTestResult(parseJson(W.runOneWayAnova(groupsToCsv(groups), tail))),
         );
     }
 
-    static async runChisqIndependence(table: number[][], tail = "two-sided"): Promise<TestResult> {
+    static async runChisqIndependence(table: number[][], tail = "greater"): Promise<TestResult> {
         return await withReady(() =>
             normalizeTestResult(parseJson(W.runChisqIndependence(tableToCsv(table), tail))),
         );
@@ -163,7 +163,7 @@ export class StatisticsApi {
     static async runChisqGof(
         observed: Float64Array | number[],
         expected: Float64Array | number[],
-        tail = "two-sided",
+        tail = "greater",
     ): Promise<TestResult> {
         return await withReady(() =>
             normalizeTestResult(parseJson(W.runChisqGof(toCsv(observed), toCsv(expected), tail))),

@@ -1,6 +1,6 @@
 use crate::common::{clean_finite, welford_sample_variance};
 use crate::distribution::continuous::{
-    chi_square::ChiSquare, core::Distribution, f::F, normal::Normal, t::T,
+    chi_square::ChiSquare, core::Distribution, f::F, normal::Normal, t::{T, student_cdf, student_quantile},
 };
 use crate::error::{Result, StatisticsError};
 
@@ -120,14 +120,13 @@ pub fn two_sample_t_welch(
     let df = se2 * se2
         / ((sx2 / nx as f64).powi(2) / (nx as f64 - 1.0)
             + (sy2 / ny as f64).powi(2) / (ny as f64 - 1.0));
-    let tdist = T::new(df.round() as usize).unwrap();
-    let p_left = tdist.cdf(t);
+    let p_left = student_cdf(df, t);
     let p_right = 1.0 - p_left;
     let p = tail_p(p_left, p_right, tail);
     let ci = if let Some(a) = alpha {
         if a > 0.0 && a < 1.0 {
             let q = 1.0 - 0.5 * a;
-            let crit = tdist.quantile(q).abs();
+            let crit = student_quantile(df, q).abs();
             let half = crit * se;
             Some(((mx - my) - half, (mx - my) + half))
         } else {
@@ -245,7 +244,7 @@ pub fn f_test_variance_ratio(
 }
 
 pub fn chisq_gof(obs: &[f64], exp: &[f64], tail: Tail) -> Result<TestResult> {
-    if obs.len() != exp.len() || obs.is_empty() {
+    if obs.len() != exp.len() || obs.len() < 2 {
         return Err(StatisticsError::EmptyInput);
     }
     if !exp.iter().all(|&e| e.is_finite() && e > 0.0) {
@@ -259,6 +258,11 @@ pub fn chisq_gof(obs: &[f64], exp: &[f64], tail: Tail) -> Result<TestResult> {
             what: "chisq_gof::obs",
             value: format!("{obs:?}"),
         });
+    }
+    let total: f64 = obs.iter().sum();
+    let expected: f64 = exp.iter().sum();
+    if !total.is_finite() || !expected.is_finite() || total <= 0.0 || (total - expected).abs() > total * 1e-8 {
+        return Err(StatisticsError::DomainError { what: "chisq_gof", details: "totals must match and be positive" });
     }
     let stat: f64 = obs
         .iter()

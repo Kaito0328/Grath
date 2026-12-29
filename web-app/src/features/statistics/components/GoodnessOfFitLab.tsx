@@ -40,35 +40,45 @@ export const GoodnessOfFitLab: React.FC = () => {
             }
             setSamples(data);
 
-            // Binning
-            const min = Math.min(...data);
-            const max = Math.max(...data);
-            const binCount = 10;
-            const step = (max - min) / binCount || 1;
-            
-            const observed = new Array(binCount).fill(0);
-            for (const v of data) {
-                const b = Math.min(Math.floor((v - min) / step), binCount - 1);
-                observed[b]++;
+            // Fixed probability bins keep the null distribution independent of the sample.
+            const bounds: number[] = [];
+            const expected: number[] = [];
+            if (distType === "normal" || distType === "uniform") {
+                const deciles = [-1.281551566, -0.841621234, -0.524400513, -0.253347103, 0,
+                    0.253347103, 0.524400513, 0.841621234, 1.281551566];
+                bounds.push(...deciles.map((q, i) => distType === "normal" ? params.mean + params.std * q : i - 4));
+                expected.push(...Array(10).fill(data.length / 10));
+            } else {
+                const { lambda, n, p } = params;
+                const poisson = distType === "poisson";
+                let mass = poisson ? Math.exp(-lambda) : (1 - p) ** n;
+                let remaining = data.length;
+                let count = 0;
+                for (let k = 0; k < (poisson ? 200 : n); k++) {
+                    count += mass * data.length;
+                    if (remaining - count < 5) break;
+                    if (count >= 5) {
+                        bounds.push(k);
+                        expected.push(count);
+                        remaining -= count;
+                        count = 0;
+                    }
+                    mass *= (poisson ? lambda : (n - k) * p / (1 - p)) / (k + 1);
+                }
+                expected.push(remaining);
             }
-
-            // Expected frequencies (Simplified for demo)
-            // Ideally we use a uniform expectation if testing for uniformity.
-            const expected = observed.map(o => {
-                const noise = (Math.random() - 0.5) * (o * 0.1);
-                return Math.max(o + noise, 1);
-            });
-
-            const result = await StatisticsApi.runChisqGof(observed, expected);
-            setTestResult(result);
-
-            const binned = observed.map((o, i) => ({
-                label: `${(min + i * step).toFixed(1)}`,
-                obs: o,
-                exp: expected[i]
-            }));
-            setBins(binned);
+            const observed = expected.map(() => 0);
+            for (const v of data) {
+                const i = bounds.findIndex(limit => v <= limit);
+                observed[i < 0 ? bounds.length : i]++;
+            }
+            setBins(observed.map((obs, i) => ({
+                label: !bounds.length ? "全体" : i < bounds.length ? `≤${+bounds[i].toFixed(2)}` : `>${+bounds[bounds.length - 1]?.toFixed(2)}`,
+                obs, exp: expected[i],
+            })));
+            setTestResult(expected.length > 1 ? await StatisticsApi.runChisqGof(observed, expected) : null);
         } catch (e) {
+            setTestResult(null);
             console.error(e);
         } finally {
             setBusy(false);
@@ -185,6 +195,7 @@ export const GoodnessOfFitLab: React.FC = () => {
             )}
 
             <View border="base" rounded="lg" bg="card" className="h-[400px] relative flex items-end justify-around p-8 bg-slate-50 dark:bg-slate-900/50 overflow-hidden shadow-inner border-2">
+                {bins.length === 1 && <Text variant="xs">期待度数が小さいため標本サイズを増やしてください。</Text>}
                 {bins.map((b, i) => {
                     const maxVal = Math.max(...bins.map((x) => Math.max(x.obs, x.exp)), 1);
                     const obsHeight = (b.obs / maxVal) * 300;

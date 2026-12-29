@@ -882,6 +882,31 @@ export class WasmConcreteMathApi {
         wasm.__wbg_wasmconcretemathapi_free(ptr, 0);
     }
     /**
+     * @param {number} a0
+     * @param {number} d
+     * @param {number} r
+     * @param {number} n
+     * @returns {string}
+     */
+    static arithmetic_geometric_sum(a0, d, r, n) {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+            const ret = wasm.wasmconcretemathapi_arithmetic_geometric_sum(a0, d, r, n);
+            var ptr1 = ret[0];
+            var len1 = ret[1];
+            if (ret[3]) {
+                ptr1 = 0; len1 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred2_0 = ptr1;
+            deferred2_1 = len1;
+            return getStringFromWasm0(ptr1, len1);
+        } finally {
+            wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        }
+    }
+    /**
      * @param {number} n
      * @returns {number}
      */

@@ -24,6 +24,17 @@ describe('concrete-math wasm integration', () => {
     concreteMath.setWasmFromWasmLib(wasm);
   });
 
+  describe('ConcreteMathApi::arithmetic_geometric_sum', () => {
+    it('case 1', () => {
+      const arg0 = 2;
+      const arg1 = 3;
+      const arg2 = 1;
+      const arg3 = 3;
+      const result = concreteMath.arithmeticGeometricSum(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("26");
+    });
+  });
+
   describe('ConcreteMathApi::nt_factorize', () => {
     it('case 1', () => {
       const arg0 = "84";

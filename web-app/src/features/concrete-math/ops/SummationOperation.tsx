@@ -52,18 +52,16 @@ export const SummationOperation = () => {
             return { numer, denom, dirty: false };
         };
 
-        // Basic parser for rational or simple symbolic
-        if (text.includes("/")) {
-            return { kind: "Rational", value: toRationalDto(text) };
+        if (/^[+-]?\d+\/[+-]?\d+$/.test(text)) {
+            const value = toRationalDto(text);
+            if (BigInt(value.denom) === BigInt(0)) throw new Error("分母に0は指定できません。");
+            return { kind: "Rational", value };
         }
-        // Fallback to a symbolic atom if it looks like a variable
-        if (/^[a-zA-Z]$/.test(text)) {
-            return { kind: "Symbol", value: text };
+        if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text)) {
+            const decimals = text.split(".")[1]?.length ?? 0;
+            return { kind: "Rational", value: { numer: BigInt(text.replace(".", "")).toString(), denom: "1" + "0".repeat(decimals), dirty: false } };
         }
-        // Default to integer (as rational)
-        const val = parseInt(text);
-        if (!isNaN(val)) return { kind: "Rational", value: { numer: val.toString(), denom: "1", dirty: false } };
-        // Complex fallback
+        if (!/^[a-zA-Z_]\w*$/.test(text)) throw new Error("数値、分数または変数名を入力してください。");
         return { kind: "Symbol", value: text };
     };
 
@@ -85,7 +83,7 @@ export const SummationOperation = () => {
             setSumSymbolic(res);
             setSumResult(await res.toLatex());
         } catch (e) {
-            console.error(e);
+            alert(String(e));
         } finally {
             setBusy(false);
         }

@@ -2,7 +2,7 @@ use crate::{
     distribution::continuous::{chi_square::ChiSquare, core::Distribution, normal::Normal},
     error::{Result, StatisticsError},
 };
-use special_functions::{beta::regularized_beta, erf::calc_quantile_acklam, gamma::log_gamma};
+use special_functions::{beta::regularized_beta, gamma::log_gamma};
 use std::f64::consts::PI;
 
 pub struct T {
@@ -84,31 +84,30 @@ impl Distribution for T {
     }
 
     fn cdf(&self, x: Self::Item) -> f64 {
-        let nu = self.nu;
-        let x2 = x * x;
-        let a = nu as f64 / 2.0;
-        let b = 0.5;
-        if x >= 0.0 {
-            let ib = regularized_beta(a, b, nu as f64 / (x2 + nu as f64));
-            1.0 - 0.5 * ib
-        } else {
-            0.5 * regularized_beta(a, b, x2 / (x2 + nu as f64))
-        }
+        student_cdf(self.nu as f64, x)
     }
 
-    fn quantile(&self, p: f64) -> Self::Item {
-        if !(0.0..=1.0).contains(&p) || p.is_nan() {
-            return f64::NAN;
-        }
-        if p > 0.5 {
-            return -self.quantile(1.0 - p);
-        }
-        let z = calc_quantile_acklam(p);
-        let z2 = z * z;
-        let nu = self.nu as f64;
-        let g1 = 0.25 * z * (z2 + 1.0);
-        let g2 = (z * (3.0 + z2 * (16.0 + 5.0 * z2))) / 96.0;
-        let g3 = (z * (-15.0 + z2 * (17.0 + z2 * (19.0 + z2 * 3.0)))) / 384.0;
-        z + (g1 + (g2 + g3 / nu) / nu) / nu
+    fn quantile(&self, p: f64) -> f64 {
+        student_quantile(self.nu as f64, p)
     }
+}
+
+pub(crate) fn student_cdf(df: f64, x: f64) -> f64 {
+    let tail = 0.5 * regularized_beta(df / 2.0, 0.5, df / (df + x*x));
+    if x < 0.0 { tail } else { 1.0 - tail }
+}
+
+pub(crate) fn student_quantile(df: f64, p: f64) -> f64 {
+    if !(0.0..=1.0).contains(&p) { return f64::NAN; }
+    if p == 0.5 { return 0.0; }
+    if p > 0.5 { return -student_quantile(df, 1.0-p); }
+    if p == 0.0 { return f64::NEG_INFINITY; }
+    let mut lo = -1.0;
+    let mut hi = 0.0;
+    while student_cdf(df, lo) > p { lo *= 2.0; }
+    for _ in 0..64 {
+        let mid = lo/2.0 + hi/2.0;
+        if student_cdf(df, mid) < p { lo = mid; } else { hi = mid; }
+    }
+    (lo + hi)/2.0
 }

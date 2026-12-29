@@ -112,6 +112,7 @@ export class WasmConcreteMathApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
+    static arithmetic_geometric_sum(a0: number, d: number, r: number, n: number): string;
     static get_bernoulli(n: number): number;
     static get_harmonic(n: number): number;
     static get_stirling1(n: number, k: number): number;

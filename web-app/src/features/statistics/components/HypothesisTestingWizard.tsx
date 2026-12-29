@@ -55,6 +55,7 @@ export const HypothesisTestingWizard: React.FC = () => {
 
     const handleRunTest = async () => {
         setBusy(true);
+        setTestResult(null);
         try {
             let res: TestResult;
             if (testType === "one-sample-t") {
@@ -68,9 +69,12 @@ export const HypothesisTestingWizard: React.FC = () => {
                 res = await StatisticsApi.runOneWayAnova(groups);
             } else if (testType === "chisq-independence") {
                 const table = matrixData.split("\n").map(line =>
-                    line.split(/[\s,]+/).map(v => parseInt(v)).filter(v => !isNaN(v))
+                    line.trim() ? line.trim().split(/[\s,]+/).map(Number) : []
                 ).filter(row => row.length > 0);
-                res = await StatisticsApi.runChisqIndependence(table as number[][]);
+                if (table.some(row => row.some(x => !Number.isSafeInteger(x) || x < 0))) {
+                    throw new Error("度数は0以上の整数で入力してください。");
+                }
+                res = await StatisticsApi.runChisqIndependence(table);
             } else return;
             setTestResult(res);
         } catch (e) {

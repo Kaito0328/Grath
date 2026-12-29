@@ -119,6 +119,15 @@ impl WasmRecurrenceRelation {
 
 #[wasm_bindgen]
 impl WasmConcreteMathApi {
+    pub fn arithmetic_geometric_sum(
+        a0: i32,
+        d: i32,
+        r: i32,
+        n: u32,
+    ) -> std::result::Result<String, JsError> {
+        ConcreteMathApi::arithmetic_geometric_sum(a0, d, r, n)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn nt_gcd(a: u64, b: u64) -> u64 {
         ConcreteMathApi::nt_gcd(a, b)
     }
