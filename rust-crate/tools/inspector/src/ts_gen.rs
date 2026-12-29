@@ -126,6 +126,11 @@ fn is_i64_u64_like(ty: &str) -> bool {
     matches!(last, "i64" | "u64")
 }
 
+pub(crate) fn uses_legacy_dto(report: &ApiReport) -> bool {
+    report.crate_apis.is_empty() && report.type_apis.is_empty()
+        && !has_public_api_bindings(report) && !report.impl_blocks.is_empty()
+}
+
 fn has_public_api_bindings(report: &ApiReport) -> bool {
     report.impl_blocks.iter().any(|b| {
         b.target_struct.ends_with("Api")
@@ -310,7 +315,7 @@ pub fn generate_ts_wrapper(
     tera.add_raw_template("wrapper", template_wrapper)?;
     tera.add_raw_template("stub", template_stub)?;
 
-    if target_crate != "algebraic" {
+    if !uses_legacy_dto(report) {
         // For non-DTO crates, only overwrite when we can actually generate useful API bindings.
         // This avoids clobbering hand-written wrappers (e.g., statistics/linalg).
         if !has_public_api_bindings(report) {

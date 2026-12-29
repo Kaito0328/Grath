@@ -64,11 +64,7 @@ pub fn generate_ts_test_with_boundary_types(
             .push(case);
     }
 
-    // Mode selection:
-    // - algebraic keeps legacy DTO-style tests
-    // - other crates: generate tests for *Api impl blocks using wrapper functions
-    let is_dto_mode = target_crate == "algebraic";
-
+    let is_dto_mode = crate::ts_gen::uses_legacy_dto(report);
     let ts_ns = crate::to_ts_ident(target_crate);
     let wrapper_file = crate::to_ts_ident(target_crate);
     let type_api_registry = type_api_codec_registry(report, known_boundary_types);
@@ -115,7 +111,7 @@ pub fn generate_ts_test_with_boundary_types(
     for (func_key, cases) in cases_by_func {
         let parts: Vec<&str> = func_key.split("::").collect();
         if parts.len() != 2 {
-            continue;
+            anyhow::bail!("Invalid YAML function: {func_key}");
         }
         let struct_name = parts[0];
         let method_name = parts[1];
@@ -126,7 +122,7 @@ pub fn generate_ts_test_with_boundary_types(
             .find(|api| api.api_struct == struct_name)
         {
             let Some(func_info) = type_api.functions.iter().find(|f| f.name == method_name) else {
-                continue;
+                anyhow::bail!("Unknown YAML method: {func_key}");
             };
             code.push_str(&format!("  describe('{}', () => {{\n", func_key));
             for (idx, case) in cases.iter().enumerate() {
@@ -152,7 +148,7 @@ pub fn generate_ts_test_with_boundary_types(
             .find(|f| f.name == method_name);
 
         let Some(func_info) = func_opt else {
-            continue;
+            anyhow::bail!("Unknown YAML function: {func_key}");
         };
 
         if is_dto_mode {
