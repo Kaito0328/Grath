@@ -1,5 +1,7 @@
 "use client";
 
+import { decodeDiagram, diagramKind } from "../../features/lti-systems/savedDiagram";
+import { compile } from "../../features/lti-systems/diagram";
 import { RationalOutput } from "../../features/algebraic/types/RationalOutput";
 import { SymbolicComplexOutput } from "../../features/algebraic/types/SymbolicComplexOutput";
 import { Text } from "../../design/baseComponents/Text";
@@ -12,6 +14,14 @@ export interface VariableValuePreviewProps {
 }
 
 export const VariableValuePreview = ({ kind, value, latex }: VariableValuePreviewProps) => {
+	if (kind === diagramKind) {
+		try {
+			const {expression, definitions} = compile(decodeDiagram(value));
+			return <Text className="whitespace-pre-wrap break-all font-mono text-xs">{expression + "\n" + definitions}</Text>;
+		} catch {
+			return <Text>線図の保存形式を確認してください。</Text>;
+		}
+	}
 	const common = {
 		value,
 		latex: latex ?? null,

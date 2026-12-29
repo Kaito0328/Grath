@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ltiSystemsExpression } from "@my-project/client-sdk";
+import { DiagramLibrary } from "../../features/lti-systems/DiagramLibrary";
 import { DiagramEditor } from "../../features/lti-systems/DiagramEditor";
 import {
   compile,
@@ -110,6 +111,7 @@ function transferLabel(system: Settings) {
 export default function FrequencyPage() {
   const [settings, setSettings] = useState<Settings>(initial);
   const [diagram, setDiagram] = useState(initialDiagram);
+  const [revision, setRevision] = useState(0);
   const [diagramMode, setDiagramMode] = useState(false);
   const [transfer, setTransfer] = useState("");
   const [timeView, setTimeView] = useState(false);
@@ -144,12 +146,12 @@ export default function FrequencyPage() {
     setPoints(undefined);
     setError("");
   }
-  function run(next: Settings, useDiagram = diagramMode) {
+  function run(next: Settings, useDiagram = diagramMode, root = diagram.root) {
     setApplied(undefined);
     setPoints(undefined);
     setTransfer("");
     try {
-      const system = useDiagram ? { ...next, ...compile(diagram.root) } : next;
+      const system = useDiagram ? { ...next, ...compile(root) } : next;
       if (!useDiagram) setSettings(next);
       setTransfer(transferLabel(system));
       setApplied(system);
@@ -193,6 +195,7 @@ export default function FrequencyPage() {
         </View>
         {diagramMode ? (
           <DiagramEditor
+            key={revision}
             diagram={diagram}
             change={(next) => {
               setDiagram(next);
@@ -244,6 +247,17 @@ export default function FrequencyPage() {
               </Stack>
             </View>
           </>
+        )}
+        {!busy && (
+          <DiagramLibrary
+            root={diagramMode ? diagram.root : undefined}
+            load={(root) => {
+              setRevision((r) => r + 1);
+              setDiagram({ root, selection: "" });
+              setDiagramMode(true);
+              run(settings, true, root);
+            }}
+          />
         )}
         <View className="flex flex-wrap gap-4 items-end">
           <View className="grid grid-cols-2 gap-3">

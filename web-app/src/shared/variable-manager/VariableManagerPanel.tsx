@@ -16,6 +16,7 @@ import type { VariableEntry, VariableKind } from "../../stores/variableManager/t
 
 import { algebraicKindLabelMap } from "../../features/algebraic/config/kindLabels";
 import { statisticsKindLabelMap } from "../../features/statistics/config/kindLabels";
+import { diagramKind } from "../../features/lti-systems/savedDiagram";
 import { VariableValuePreview } from "./VariableValuePreview";
 import { algebraicErrorToDisplayMessage } from "../../features/algebraic/config/errorCodeMessages";
 import { formatKindLabelEn, formatKindLabelPlain, type KindLabelMap } from "../kinds/kindLabels";
@@ -45,6 +46,7 @@ type ViewMode = "byKind" | "flat";
 const variableManagerKindLabelMap: KindLabelMap = {
 	...algebraicKindLabelMap,
 	...statisticsKindLabelMap,
+	[diagramKind]: { symbol: "G", en: "Block diagram", ja: "ブロック線図" },
 	"signalProcessing.signal": {
 		symbol: "s",
 		en: "Signal",
