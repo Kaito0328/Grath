@@ -159,7 +159,7 @@ function Lab({ digits }: { digits: boolean }) {
         </Text>
         <Text>隠れ層 {model.h} ユニット · tanh · 確率的勾配降下法</Text>
         <Text>
-          {model.epoch} / {limit} 周 
+          {model.epoch} / {limit} 周
           {running
             ? "学習中"
             : model.epoch === limit
@@ -182,7 +182,7 @@ function Lab({ digits }: { digits: boolean }) {
         </View>
         {error && <Text>{error}</Text>}
         <Text>
-          {digits ? "テスト" : "学習データの"}正解率 
+          {digits ? "テスト" : "学習データの"}正解率
           {history[0].accuracy.toFixed(1)}% → {current.accuracy.toFixed(1)}%
         </Text>
         <Text>
@@ -225,7 +225,7 @@ function Lab({ digits }: { digits: boolean }) {
         </svg>
         {digits && (
           <Text>
-            2 を 8 と誤分類 {current.twoAsEight} 件 ／ 8 を 2 と誤分類 
+            2 を 8 と誤分類 {current.twoAsEight} 件 ／ 8 を 2 と誤分類
             {current.eightAsTwo} 件
           </Text>
         )}
