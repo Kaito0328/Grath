@@ -21,6 +21,14 @@ function getWasm(): LtiSystemsModule {
     return wasm;
 }
 
+export function timeResponse(expression: string, definitions: string, duration: number, count: number): Float64Array {
+    return getWasm().WasmLtiSystemsApi.time_response(expression, definitions, duration, count);
+}
+
+export function poleZeroMap(expression: string, definitions: string): Float64Array {
+    return getWasm().WasmLtiSystemsApi.pole_zero_map(expression, definitions);
+}
+
 export function evaluateTransferExpression(expression: string, definitions: string): string {
     return getWasm().WasmLtiSystemsApi.evaluate_transfer_expression(expression, definitions);
 }

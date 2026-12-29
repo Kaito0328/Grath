@@ -60,4 +60,51 @@ describe('lti-systems wasm integration', () => {
     });
   });
 
+  describe('LtiSystemsApi::pole_zero_map', () => {
+    it('case 1', () => {
+      const arg0 = "G";
+      const arg1 = "G=0,1|2,1";
+      const result = ltiSystems.poleZeroMap(arg0, arg1);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("1,-2,0,0,0");
+    });
+    it('case 2', () => {
+      const arg0 = "feedback(G,1)";
+      const arg1 = "G=1|1,1";
+      const result = ltiSystems.poleZeroMap(arg0, arg1);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("1,-2,0");
+    });
+  });
+
+  describe('LtiSystemsApi::time_response', () => {
+    it('case 1', () => {
+      const arg0 = "G";
+      const arg1 = "G=1|0,2";
+      const arg2 = 2;
+      const arg3 = 3;
+      const result = ltiSystems.timeResponse(arg0, arg1, arg2, arg3);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("0,0,0.5,0.5,0.5,1,0.5");
+    });
+    it('case 2', () => {
+      const arg0 = "G";
+      const arg1 = "G=1,2|0,1";
+      const arg2 = 1;
+      const arg3 = 3;
+      const result = ltiSystems.timeResponse(arg0, arg1, arg2, arg3);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("2,2,1,2.5,1,3,1");
+    });
+    it('case 3', () => {
+      const arg0 = "2";
+      const arg1 = "";
+      const arg2 = 1;
+      const arg3 = 2;
+      const result = ltiSystems.timeResponse(arg0, arg1, arg2, arg3);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("2,2,0,2,0");
+    });
+  });
+
 });

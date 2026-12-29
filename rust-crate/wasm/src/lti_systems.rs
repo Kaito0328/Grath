@@ -85,6 +85,22 @@ impl WasmLtiSystemsApi {
 
 #[wasm_bindgen]
 impl WasmLtiSystemsApi {
+    pub fn time_response(
+        expression: String,
+        definitions: String,
+        duration: f64,
+        count: usize,
+    ) -> std::result::Result<Vec<f64>, JsError> {
+        LtiSystemsApi::time_response(expression, definitions, duration, count)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn pole_zero_map(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<Vec<f64>, JsError> {
+        LtiSystemsApi::pole_zero_map(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn evaluate_transfer_expression(
         expression: String,
         definitions: String,

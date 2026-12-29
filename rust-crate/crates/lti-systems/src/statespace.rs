@@ -77,7 +77,8 @@ impl ContinuousStateSpace {
         assert!(n >= 1, "denominator degree must be >= 1");
 
         // 分子次数を調整（真にプロパー前提: deg(num) <= deg(den)）
-        let mut b_num = num.clone();
+        // Scale both polynomials to preserve gain when the denominator is not monic.
+        let mut b_num = num * (1.0 / den.coeffs[n]);
         if b_num.deg() > a_den.deg() {
             // 余剰は無視（厳密には除算してDへ回すべきだが、SISOの典型では真にプロパー）
             let (_q, r) = b_num.div_rem(&a_den);
