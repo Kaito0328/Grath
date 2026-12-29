@@ -12,9 +12,10 @@ import { type Node } from "./diagram";
 type Props = {
   root?: Node;
   load: (root: Node) => void;
+  compare: (root: Node, name: string) => void;
 };
 
-export function DiagramLibrary({ root, load }: Props) {
+export function DiagramLibrary({ root, load, compare }: Props) {
   const entries = useVariableManagerStore((s) => s.entries).filter(
     (e) => e.kind === diagramKind,
   );
@@ -43,14 +44,17 @@ export function DiagramLibrary({ root, load }: Props) {
     }
   }
 
-  function restore() {
+  function restore(asReference: boolean) {
     if (!selected) return;
     try {
       const saved = decodeDiagram(selected.value);
-      load(saved);
+      if (asReference) compare(saved, selected.name);
+      else load(saved);
       touch(selected.id);
-      setName("");
-      setStatus("「" + selected.name + "」を読み込みました。");
+      if (!asReference) setName("");
+      setStatus(
+        asReference ? "" : "「" + selected.name + "」を読み込みました。",
+      );
     } catch (e) {
       setStatus(String(e));
     }
@@ -92,8 +96,19 @@ export function DiagramLibrary({ root, load }: Props) {
               setStatus("");
             }}
           />
-          <Button variant="outline" disabled={!selected} onClick={restore}>
+          <Button
+            variant="outline"
+            disabled={!selected}
+            onClick={() => restore(false)}
+          >
             線図を読み込む
+          </Button>
+          <Button
+            variant="outline"
+            disabled={!selected}
+            onClick={() => restore(true)}
+          >
+            保存した線図と比較
           </Button>
         </View>
       )}

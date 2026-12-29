@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { ltiSystemsExpression } from "@my-project/client-sdk";
+import { Comparison } from "./Comparison";
 import { DiagramLibrary } from "../../features/lti-systems/DiagramLibrary";
 import { DiagramEditor } from "../../features/lti-systems/DiagramEditor";
 import {
@@ -28,11 +29,18 @@ import { analyze, presets, type Settings } from "./response";
 const initial = { ...presets[0], low: "0.01", high: "100" };
 const angles = Array.from({ length: 321 }, (_, i) => (4 * Math.PI * i) / 320);
 
-function Results({ points }: { points: ReturnType<typeof analyze> }) {
+function Results({
+  points,
+  baseline,
+}: {
+  points: ReturnType<typeof analyze>;
+  baseline?: ReturnType<typeof analyze>;
+}) {
   const [index, setIndex] = useState(200);
   const p = points[index];
+  const b = baseline?.[index];
   const ticks = [0, 100, 200, 300, 400].map((i) => format(points[i].w));
-  const shared = { ticks, cursor: index, select: setIndex };
+  const shared = { ticks, cursor: index, select: setIndex, comparison: !!b };
   return (
     <Stack gap="lg">
       <View
@@ -51,6 +59,15 @@ function Results({ points }: { points: ReturnType<typeof analyze> }) {
           </Stack>
         ))}
       </View>
+      {b && (
+        <Comparison
+          rows={[
+            ["振幅比", p.amplitude, b.amplitude, ""],
+            ["ゲイン", p.gain, b.gain, "[dB]"],
+            ["位相", p.phase, b.phase, "[°]"],
+          ]}
+        />
+      )}
       <Slider
         label="角周波数 ω を選択（対数目盛）"
         aria-label="角周波数を選択"
@@ -65,12 +82,18 @@ function Results({ points }: { points: ReturnType<typeof analyze> }) {
       <View className="grid gap-4 xl:grid-cols-2">
         <ResponsePlot
           title="ゲイン [dB] · ω [rad/s]"
-          series={[points.map((p) => p.gain)]}
+          series={[
+            points.map((p) => p.gain),
+            ...(baseline ? [baseline.map((p) => p.gain)] : []),
+          ]}
           {...shared}
         />
         <ResponsePlot
           title="位相 [°] · ω [rad/s]"
-          series={[points.map((p) => p.phase)]}
+          series={[
+            points.map((p) => p.phase),
+            ...(baseline ? [baseline.map((p) => p.phase)] : []),
+          ]}
           {...shared}
         />
       </View>
@@ -82,14 +105,23 @@ function Results({ points }: { points: ReturnType<typeof analyze> }) {
         <ResponsePlot
           title="正弦波の入出力 · 時間 [周期]"
           ticks={["0", "0.5", "1", "1.5", "2"]}
+          comparison={!!b}
           series={[
             angles.map(Math.sin),
             angles.map((t) => p.re * Math.sin(t) + p.im * Math.cos(t)),
+            ...(b
+              ? [angles.map((t) => b.re * Math.sin(t) + b.im * Math.cos(t))]
+              : []),
           ]}
         />
         <View className="flex flex-wrap gap-5">
-          <Text className="text-teal-600">● 入力 sin(ωt)</Text>
-          <Text className="text-orange-600">● 出力の正弦波成分</Text>
+          <Text className={b ? "text-slate-500" : "text-teal-600"}>
+            ● 入力 sin(ωt)
+          </Text>
+          <Text className={b ? "text-teal-600" : "text-orange-600"}>
+            ● 出力の正弦波成分
+          </Text>
+          {b && <Text className="text-orange-600">┄ 基準の出力</Text>}
           <Text>1周期 {format((2 * Math.PI) / p.w)} 秒</Text>
         </View>
         <Text>
@@ -117,6 +149,23 @@ export default function FrequencyPage() {
   const [timeView, setTimeView] = useState(false);
   const [applied, setApplied] = useState<Settings>();
   const [points, setPoints] = useState<ReturnType<typeof analyze>>();
+  const [reference, setReference] = useState<{
+    name: string;
+    system: Settings;
+    label: string;
+  }>();
+  const baseline = useMemo(() => {
+    if (!reference || !applied || !points) return;
+    try {
+      return analyze({
+        ...reference.system,
+        low: applied.low,
+        high: applied.high,
+      });
+    } catch (e) {
+      return String(e);
+    }
+  }, [reference, applied, points]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(true);
   useEffect(() => {
@@ -250,6 +299,10 @@ export default function FrequencyPage() {
         )}
         {!busy && (
           <DiagramLibrary
+            compare={(root, name) => {
+              const system = { ...settings, ...compile(root) };
+              setReference({ name, system, label: transferLabel(system) });
+            }}
             root={diagramMode ? diagram.root : undefined}
             load={(root) => {
               setRevision((r) => r + 1);
@@ -298,6 +351,37 @@ export default function FrequencyPage() {
             {transfer}
           </Text>
         )}
+        <View className="flex gap-3 flex-wrap items-center">
+          <Button
+            variant="outline"
+            disabled={!applied}
+            onClick={() => {
+              if (applied)
+                setReference({
+                  system: applied,
+                  name: applied.expression,
+                  label: transfer,
+                });
+            }}
+          >
+            {reference ? "現在の応答で基準を更新" : "現在の応答を基準に固定"}
+          </Button>
+          {reference && (
+            <Button variant="ghost" onClick={() => setReference(undefined)}>
+              比較を解除
+            </Button>
+          )}
+        </View>
+        {reference && (
+          <Stack gap="sm" className="border-l-4 border-orange-400 pl-3">
+            <Text className="break-all">
+              比較基準「{reference.name}」 {reference.label}
+            </Text>
+            <Text>
+              緑の実線が現在、橙の破線が基準です。差は現在値から基準値を引いた値です。
+            </Text>
+          </Stack>
+        )}
         {busy && <Text>読み込み中…</Text>}
         <View className="flex flex-wrap gap-2">
           <Button
@@ -323,10 +407,20 @@ export default function FrequencyPage() {
         {error && (!timeView || !applied) && (
           <Text role="alert">計算できませんでした {error}</Text>
         )}
-        {!timeView && points && <Results points={points} />}
+        {!timeView && typeof baseline === "string" && (
+          <Text role="alert">
+            基準の周波数応答を計算できませんでした {baseline}
+          </Text>
+        )}
+        {!timeView && points && (
+          <Results
+            points={points}
+            baseline={typeof baseline === "string" ? undefined : baseline}
+          />
+        )}
         {timeView && applied && (
           <>
-            <TimeDomain {...applied} />
+            <TimeDomain {...applied} reference={reference?.system} />
             <PoleZeroMap {...applied} />
           </>
         )}

@@ -10,10 +10,18 @@ type Props = {
   series: number[][];
   ticks: string[];
   cursor?: number;
+  comparison?: boolean;
   select?: (index: number) => void;
 };
 
-export function ResponsePlot({ title, series, ticks, cursor, select }: Props) {
+export function ResponsePlot({
+  title,
+  series,
+  ticks,
+  cursor,
+  select,
+  comparison,
+}: Props) {
   const valid = series.flat().filter(Number.isFinite);
   const lower = Math.min(...valid, 0),
     upper = Math.max(...valid, 0);
@@ -23,7 +31,10 @@ export function ResponsePlot({ title, series, ticks, cursor, select }: Props) {
   const last = series[0].length - 1;
   const x = (i: number) => 76 + (584 * i) / last;
   const y = (v: number) => 14 + 144 * (1 - (v - min) / (max - min));
-  const colors = ["#0d9488", "#f97316"];
+  const colors =
+    series.length === 3
+      ? ["#94a3b8", "#0d9488", "#f97316"]
+      : ["#0d9488", "#f97316"];
   return (
     <Stack gap="sm">
       <Text className="font-semibold">{title}</Text>
@@ -88,6 +99,9 @@ export function ResponsePlot({ title, series, ticks, cursor, select }: Props) {
             key={k}
             fill="none"
             stroke={colors[k]}
+            strokeDasharray={
+              comparison && k === series.length - 1 ? "7 5" : undefined
+            }
             strokeWidth="2.8"
             d={values
               .map((v, i) =>
@@ -108,14 +122,18 @@ export function ResponsePlot({ title, series, ticks, cursor, select }: Props) {
               stroke="currentColor"
               strokeDasharray="5 4"
             />
-            {Number.isFinite(series[0][cursor]) && (
-              <circle
-                cx={x(cursor)}
-                cy={y(series[0][cursor])}
-                r="5"
-                fill={colors[0]}
-                stroke="white"
-              />
+            {series.map(
+              (values, k) =>
+                Number.isFinite(values[cursor]) && (
+                  <circle
+                    key={k}
+                    cx={x(cursor)}
+                    cy={y(values[cursor])}
+                    r={k === 0 ? 6 : 4}
+                    fill={colors[k]}
+                    stroke="white"
+                  />
+                ),
             )}
           </g>
         )}

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ltiPoleZeroMap, ltiTimeResponse } from "@my-project/client-sdk";
 import { Stack } from "../../design/primitives/Stack";
 import { View } from "../../design/primitives/View";
+import { Comparison } from "./Comparison";
 import { Text } from "../../design/baseComponents/Text";
 import { Input } from "../../design/baseComponents/Input";
 import { Slider } from "../../design/baseComponents/Slider";
@@ -31,7 +32,11 @@ function sample({ expression, definitions }: System, duration: number) {
   }
 }
 
-export function TimeDomain({ expression, definitions }: System) {
+export function TimeDomain({
+  expression,
+  definitions,
+  reference,
+}: System & { reference?: System }) {
   const [seconds, setSeconds] = useState("10");
   const [index, setIndex] = useState(40);
   const duration = Number(seconds);
@@ -40,7 +45,12 @@ export function TimeDomain({ expression, definitions }: System) {
     [expression, definitions, duration],
   );
   const ticks = [0, 1, 2, 3, 4].map((i) => format((duration * i) / 4));
-  const shared = { ticks, cursor: index, select: setIndex };
+  const compared = useMemo(
+    () => (reference ? sample(reference, duration) : undefined),
+    [reference, duration],
+  );
+  const base = typeof compared === "string" ? undefined : compared;
+  const shared = { ticks, cursor: index, select: setIndex, comparison: !!base };
   return (
     <Stack gap="md">
       <View className="flex items-center gap-3 flex-wrap">
@@ -64,15 +74,20 @@ export function TimeDomain({ expression, definitions }: System) {
             初期状態をゼロとし、入力を 0 から 1 に切り替えたときと、面積 1
             のインパルスを加えたときの出力を比較します。
           </Text>
+          {typeof compared === "string" && (
+            <Text role="alert">
+              基準の時間応答を計算できませんでした {compared}
+            </Text>
+          )}
           <View className="grid gap-4 xl:grid-cols-2">
             <ResponsePlot
               title="単位ステップ応答 · t [秒]"
-              series={[result.step]}
+              series={base ? [result.step, base.step] : [result.step]}
               {...shared}
             />
             <ResponsePlot
               title="インパルス応答の連続成分 · t [秒]"
-              series={[result.impulse]}
+              series={base ? [result.impulse, base.impulse] : [result.impulse]}
               {...shared}
             />
           </View>
@@ -90,6 +105,15 @@ export function TimeDomain({ expression, definitions }: System) {
             <Text>ステップ {format(result.step[index])}</Text>
             <Text>インパルス {format(result.impulse[index])}</Text>
           </View>
+          {base && (
+            <Comparison
+              rows={[
+                ["ステップ", result.step[index], base.step[index], ""],
+                ["インパルス", result.impulse[index], base.impulse[index], ""],
+                ["直接項", result.direct, base.direct, "δ(t)"],
+              ]}
+            />
+          )}
           <Slider
             label="時刻を選択"
             aria-label="時刻を選択"
