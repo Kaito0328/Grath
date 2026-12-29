@@ -267,8 +267,15 @@ function Plots({
   );
 }
 
-export function Discrete({ system }: { system: Settings }) {
-  const [seconds, setSeconds] = useState("0.5");
+export function Discrete({
+  system,
+  seconds,
+  setSeconds,
+}: {
+  system: Settings;
+  seconds: string;
+  setSeconds: (value: string) => void;
+}) {
   const period = Number(seconds);
   const data = useMemo(() => {
     try {

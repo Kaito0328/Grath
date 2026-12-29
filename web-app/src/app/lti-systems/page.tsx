@@ -144,6 +144,8 @@ function transferLabel(system: Settings) {
 
 export default function FrequencyPage() {
   const [settings, setSettings] = useState<Settings>(initial);
+  const [duration, setDuration] = useState("10");
+  const [period, setPeriod] = useState("0.5");
   const [diagram, setDiagram] = useState(initialDiagram);
   const [revision, setRevision] = useState(0);
   const [diagramMode, setDiagramMode] = useState(false);
@@ -425,13 +427,20 @@ export default function FrequencyPage() {
             baseline={typeof baseline === "string" ? undefined : baseline}
           />
         )}
-        {view === "discrete" && applied && <Discrete system={applied} />}
+        {view === "discrete" && applied && (
+          <Discrete system={applied} seconds={period} setSeconds={setPeriod} />
+        )}
         {view === "margins" && applied && (
           <Margins system={applied} reference={reference?.system} />
         )}
         {view === "time" && applied && (
           <>
-            <TimeDomain {...applied} reference={reference?.system} />
+            <TimeDomain
+              {...applied}
+              reference={reference?.system}
+              seconds={duration}
+              setSeconds={setDuration}
+            />
             <PoleZeroMap {...applied} />
           </>
         )}

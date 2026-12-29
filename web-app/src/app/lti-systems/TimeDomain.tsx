@@ -36,8 +36,13 @@ export function TimeDomain({
   expression,
   definitions,
   reference,
-}: System & { reference?: System }) {
-  const [seconds, setSeconds] = useState("10");
+  seconds,
+  setSeconds,
+}: System & {
+  reference?: System;
+  seconds: string;
+  setSeconds: (value: string) => void;
+}) {
   const [index, setIndex] = useState(40);
   const duration = Number(seconds);
   const result = useMemo(
