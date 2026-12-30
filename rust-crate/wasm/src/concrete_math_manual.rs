@@ -147,9 +147,11 @@ pub fn solve_recurrence_symbolic(
     let initials_dto: Vec<SymbolicExprDto> =
         serde_wasm_bindgen::from_value(initials_value).map_err(|e| JsError::new(&e.to_string()))?;
 
+    // UI and numeric solver use a_n = sum(c_i a_{n-i}) + f(n).
+    // The symbolic solver takes the lag terms on the left, leaving f(n) unchanged.
     let coeffs: Vec<Rational> = coeffs_dto
         .iter()
-        .map(|d| rational_from_dto(d))
+        .map(|d| rational_from_dto(d).map(|c| -c))
         .collect::<Result<Vec<_>, _>>()?;
     let initials: Vec<SymbolicExpr> = initials_dto
         .iter()

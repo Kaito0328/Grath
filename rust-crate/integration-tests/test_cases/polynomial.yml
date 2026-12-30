@@ -1,11 +1,9 @@
-- function: PolynomialSolver::solve_rational
-  inputs:
-    - "[1, -2, 1]"
-  expected: "1,1"
-- function: PolynomialSolver::solve_rational
-  inputs:
-    - "[6, -5, 1]"
-  expected: "2,3"
+- function: PolynomialApi::solve_rational
+  inputs: ["1,-2,1"]
+  expected: '[{"latex":"1","text":"1"},{"latex":"1","text":"1"}]'
+- function: PolynomialApi::solve_rational
+  inputs: ["6,-5,1"]
+  expected: '[{"latex":"2","text":"2"},{"latex":"3","text":"3"}]'
 - function: PolynomialApi::find_roots_symbolic_expr
   inputs:
     - "[c, b, a]"

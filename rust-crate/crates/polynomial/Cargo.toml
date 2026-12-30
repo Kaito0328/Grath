@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+serde_json = "1"
 num-traits = "0.2"
 algebraic = { path = "../algebraic" }
 serde = { version = "1", features = ["derive"], optional = true }

@@ -138,6 +138,16 @@ export class ConcreteMathHelper {
 
 	static async arithGeomSum(a0: SymbolicExprDto, d: SymbolicExprDto, r: SymbolicExprDto, n: SymbolicExprDto): Promise<SymbolicExprDto> {
 		return await withReady(async () => {
+			// Use the generated integer API without rounding fractions or large literals.
+			const values = [a0, d, r, n].map(expr =>
+				expr.kind === "Rational" && expr.denom === "1" && /^[+-]?\d+$/.test(expr.numer)
+					? Number(expr.numer) : NaN
+			);
+			const [first, step, ratio, end] = values;
+			if (values.every(v => Number.isInteger(v) && v >= -2147483648 && v <= 2147483647) && end >= 0) {
+				const numer = CW.arithmeticGeometricSum(first, step, ratio, end);
+				return { kind: "Rational", numer, denom: "1" };
+			}
 			const wasm = await getWasm();
 			if (typeof wasm.arith_geom_sum !== "function") {
 				throw new Error("arith_geom_sum is not exported by wasm_lib");

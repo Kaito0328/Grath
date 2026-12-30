@@ -164,6 +164,50 @@
       "target_struct": "PolynomialApi",
       "functions": [
         {
+          "name": "solve_rational",
+          "visibility": "pub",
+          "args": [
+            "coeffs : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "Coefficients in ascending order. Preserve multiplicity and exact root formatting.",
+          "source_code": "# [doc = \" Coefficients in ascending order. Preserve multiplicity and exact root formatting.\"] pub fn solve_rational (coeffs : String) -> std :: result :: Result < String , String > { let values = coeffs . split (',') . map (| s | s . trim () . parse :: < algebraic :: rational :: Rational > ()) . collect :: < Result < Vec < _ > , _ > > () . map_err (| e | e . to_string ()) ? ; let roots = crate :: solver :: PolynomialSolver :: solve_rational (values) ; let output : Vec < _ > = roots . iter () . map (| root | serde_json :: json ! ({ \"text\" : root . to_string () , \"latex\" : root . to_latex () })) . collect () ; serde_json :: to_string (& output) . map_err (| e | e . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "coeffs",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "evaluate_expression",
           "visibility": "pub",
           "args": [
@@ -382,6 +426,50 @@
       "api_struct": "PolynomialApi",
       "api_crate_name": "polynomial",
       "functions": [
+        {
+          "name": "solve_rational",
+          "visibility": "pub",
+          "args": [
+            "coeffs : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "Coefficients in ascending order. Preserve multiplicity and exact root formatting.",
+          "source_code": "# [doc = \" Coefficients in ascending order. Preserve multiplicity and exact root formatting.\"] pub fn solve_rational (coeffs : String) -> std :: result :: Result < String , String > { let values = coeffs . split (',') . map (| s | s . trim () . parse :: < algebraic :: rational :: Rational > ()) . collect :: < Result < Vec < _ > , _ > > () . map_err (| e | e . to_string ()) ? ; let roots = crate :: solver :: PolynomialSolver :: solve_rational (values) ; let output : Vec < _ > = roots . iter () . map (| root | serde_json :: json ! ({ \"text\" : root . to_string () , \"latex\" : root . to_latex () })) . collect () ; serde_json :: to_string (& output) . map_err (| e | e . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "coeffs",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
         {
           "name": "evaluate_expression",
           "visibility": "pub",

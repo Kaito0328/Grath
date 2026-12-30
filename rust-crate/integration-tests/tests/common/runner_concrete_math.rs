@@ -113,6 +113,52 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 ConcreteMathApi::evaluate_expression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "ConcreteMathApi::sf_gamma" => {
+            let arg0 = inputs[0]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+
+            let result = ConcreteMathApi::sf_gamma(arg0);
+            Ok(result.to_string())
+        }
+        "ConcreteMathApi::sf_log_gamma" => {
+            let arg0 = inputs[0]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+
+            let result = ConcreteMathApi::sf_log_gamma(arg0);
+            Ok(result.to_string())
+        }
+        "ConcreteMathApi::sf_beta" => {
+            let arg0 = inputs[0]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+
+            let result = ConcreteMathApi::sf_beta(arg0, arg1);
+            Ok(result.to_string())
+        }
+        "ConcreteMathApi::sf_erf" => {
+            let arg0 = inputs[0]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+
+            let result = ConcreteMathApi::sf_erf(arg0);
+            Ok(result.to_string())
+        }
+        "ConcreteMathApi::sf_regularized_gamma" => {
+            let arg0 = inputs[0]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+
+            let result = ConcreteMathApi::sf_regularized_gamma(arg0, arg1);
+            Ok(result.to_string())
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

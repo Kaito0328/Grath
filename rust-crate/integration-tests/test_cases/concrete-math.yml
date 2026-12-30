@@ -47,3 +47,31 @@
 - function: ConcreteMathApi::evaluate_expression
   inputs: ["gcd(12,18)", ""]
   expected: "6"
+
+- function: ConcreteMathApi::arithmetic_geometric_sum
+  inputs: ["2", "3", "2", "3"]
+  expected: "132"
+
+- function: ConcreteMathApi::arithmetic_geometric_sum
+  inputs: ["2", "3", "-1", "3"]
+  expected: "-6"
+
+- function: ConcreteMathApi::sf_gamma
+  inputs: ["5"]
+  expected: "24"
+
+- function: ConcreteMathApi::sf_log_gamma
+  inputs: ["3"]
+  expected: "0.6931471805599453"
+
+- function: ConcreteMathApi::sf_beta
+  inputs: ["2", "3"]
+  expected: "0.08333333333333333"
+
+- function: ConcreteMathApi::sf_erf
+  inputs: ["0"]
+  expected: "0"
+
+- function: ConcreteMathApi::sf_regularized_gamma
+  inputs: ["1", "1"]
+  expected: "0.6321205588285577"

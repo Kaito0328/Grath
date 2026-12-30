@@ -224,7 +224,10 @@ pub fn generate_ts_test_with_boundary_types(
 
         // Api wrapper style: only generate tests for *Api structs.
         if !struct_name.ends_with("Api") {
-            continue;
+            anyhow::bail!(
+                "{yaml_path}: cannot generate TypeScript tests for {func_key}: \
+                 expose the method on an *Api struct or register a type API"
+            );
         }
 
         let wrapper_func = method_name.to_case(Case::Camel);
@@ -258,6 +261,14 @@ pub fn generate_ts_test_with_boundary_types(
 
             if func_info.return_type.trim() == "()" {
                 code.push_str("      // Void return type\n");
+            } else if func_info.return_type.trim() == "f64"
+                && case.expected.parse::<f64>().is_ok_and(f64::is_finite)
+            {
+                // Match the Rust YAML runner's relative and absolute tolerances.
+                let expected = escape_ts_literal(&case.expected);
+                code.push_str(&format!("      const expected = Number(\"{expected}\");\n"));
+                code.push_str("      expect(Number.isFinite(result)).toBe(true);\n");
+                code.push_str("      expect(Math.abs(result - expected)).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(result), Math.abs(expected)));\n");
             } else if is_vec_like_return(&func_info.return_type) {
                 let escaped_expected = escape_ts_literal(&case.expected);
                 code.push_str("      const out = Array.from(result as any).join(',');\n");

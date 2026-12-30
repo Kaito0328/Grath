@@ -140,13 +140,7 @@ export const PolynomialSolverOperation = ({ mode, coeffType, startIndex = 1 }: P
                     setRoots(rootsWithLatex);
                     await verifyRoots(rootsWithLatex);
                 } else if (coeffType === "rational" || (coeffType === "numeric" && numericSolveMethod === "exact")) {
-                    const res = await PolynomialSolverHelper.solveRationalCsv(toCsv(coeffsA));
-                    const rootsWithLatex = await Promise.all(
-                        res.map(async (r) => ({
-                            text: r.toString(),
-                            latex: await r.toLatex(),
-                        }))
-                    );
+                    const rootsWithLatex = await PolynomialSolverHelper.solveRationalFormatted(toCsv(coeffsA));
                     setRoots(rootsWithLatex);
                     await verifyRoots(rootsWithLatex);
                 } else {

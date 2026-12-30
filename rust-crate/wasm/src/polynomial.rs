@@ -102,6 +102,9 @@ impl WasmPolynomialSolver {
 
 #[wasm_bindgen]
 impl WasmPolynomialApi {
+    pub fn solve_rational(coeffs: String) -> std::result::Result<String, JsError> {
+        PolynomialApi::solve_rational(coeffs).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
     pub fn evaluate_expression(
         expression: String,
         definitions: String,

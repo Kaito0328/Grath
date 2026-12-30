@@ -19,20 +19,11 @@ fn vec_to_csv<T: ToString>(v: &[T]) -> String {
 
 pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Result<String, String> {
     match func_key {
-        "PolynomialSolver::solve_rational" => {
-            let raw = inputs[0].trim();
-            let raw = raw.trim_start_matches('[').trim_end_matches(']');
-            let arg0 = if raw.is_empty() {
-                Vec::new()
-            } else {
-                raw.split(',')
-                    .map(|s| s.trim().parse())
-                    .collect::<std::result::Result<Vec<_>, _>>()
-                    .map_err(|e| format!("Parse arg0 Vec error: {}", e))?
-            };
+        "PolynomialApi::solve_rational" => {
+            let arg0 = inputs[0].to_string();
 
-            let result = PolynomialSolver::solve_rational(arg0);
-            Ok(vec_to_csv(&result))
+            let result = PolynomialApi::solve_rational(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(result.to_string())
         }
         "PolynomialApi::find_roots_symbolic_expr" => {
             let arg0 = inputs[0].to_string();

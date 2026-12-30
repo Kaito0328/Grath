@@ -21,6 +21,10 @@ function getWasm(): PolynomialModule {
     return wasm;
 }
 
+export function solveRational(coeffs: string): string {
+    return getWasm().WasmPolynomialApi.solve_rational(coeffs);
+}
+
 export function evaluateExpression(expression: string, definitions: string): string {
     return getWasm().WasmPolynomialApi.evaluate_expression(expression, definitions);
 }

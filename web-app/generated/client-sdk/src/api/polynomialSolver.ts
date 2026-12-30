@@ -1,4 +1,5 @@
 import { SymbolicComplex } from "./algebraicApi";
+import * as Polynomial from "../wrappers/polynomial";
 import { withReady } from "./runtime";
 
 const getWasm = async () => {
@@ -6,6 +7,10 @@ const getWasm = async () => {
 };
 
 export class PolynomialSolverHelper {
+	static async solveRationalFormatted(coeffsCsv: string): Promise<{ text: string; latex: string }[]> {
+		return withReady(() => JSON.parse(Polynomial.solveRational(coeffsCsv)));
+	}
+
 	static async solveRationalCsv(coeffsCsv: string): Promise<SymbolicComplex[]> {
 		return await withReady(async () => {
 			const wasm = await getWasm();

@@ -46,4 +46,17 @@ describe('polynomial wasm integration', () => {
     });
   });
 
+  describe('PolynomialApi::solve_rational', () => {
+    it('case 1', () => {
+      const arg0 = "1,-2,1";
+      const result = polynomial.solveRational(arg0);
+      expect(String(result)).toBe("[{\"latex\":\"1\",\"text\":\"1\"},{\"latex\":\"1\",\"text\":\"1\"}]");
+    });
+    it('case 2', () => {
+      const arg0 = "6,-5,1";
+      const result = polynomial.solveRational(arg0);
+      expect(String(result)).toBe("[{\"latex\":\"2\",\"text\":\"2\"},{\"latex\":\"3\",\"text\":\"3\"}]");
+    });
+  });
+
 });

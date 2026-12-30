@@ -362,6 +362,7 @@ export class WasmPolynomialApi {
     [Symbol.dispose](): void;
     static evaluate_expression(expression: string, definitions: string): string;
     static find_roots_symbolic_expr(coeffs: string): string;
+    static solve_rational(coeffs: string): string;
     toString(): string;
 }
 

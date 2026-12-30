@@ -10,6 +10,21 @@ impl GrathCrateApi for PolynomialApi {
 }
 
 impl PolynomialApi {
+    /// Coefficients in ascending order. Preserve multiplicity and exact root formatting.
+    pub fn solve_rational(coeffs: String) -> std::result::Result<String, String> {
+        let values = coeffs
+            .split(',')
+            .map(|s| s.trim().parse::<algebraic::rational::Rational>())
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+        let roots = crate::solver::PolynomialSolver::solve_rational(values);
+        let output: Vec<_> = roots
+            .iter()
+            .map(|root| serde_json::json!({"text": root.to_string(), "latex": root.to_latex()}))
+            .collect();
+        serde_json::to_string(&output).map_err(|e| e.to_string())
+    }
+
     pub fn evaluate_expression(
         expression: String,
         definitions: String,

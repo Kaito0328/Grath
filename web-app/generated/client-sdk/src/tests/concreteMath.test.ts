@@ -33,6 +33,22 @@ describe('concrete-math wasm integration', () => {
       const result = concreteMath.arithmeticGeometricSum(arg0, arg1, arg2, arg3);
       expect(String(result)).toBe("26");
     });
+    it('case 2', () => {
+      const arg0 = 2;
+      const arg1 = 3;
+      const arg2 = 2;
+      const arg3 = 3;
+      const result = concreteMath.arithmeticGeometricSum(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("132");
+    });
+    it('case 3', () => {
+      const arg0 = 2;
+      const arg1 = 3;
+      const arg2 = -1;
+      const arg3 = 3;
+      const result = concreteMath.arithmeticGeometricSum(arg0, arg1, arg2, arg3);
+      expect(String(result)).toBe("-6");
+    });
   });
 
   describe('ConcreteMathApi::evaluate_expression', () => {
@@ -102,6 +118,58 @@ describe('concrete-math wasm integration', () => {
       const arg0 = 36;
       const result = concreteMath.ntPhi(arg0);
       expect(String(result)).toBe("12");
+    });
+  });
+
+  describe('ConcreteMathApi::sf_beta', () => {
+    it('case 1', () => {
+      const arg0 = 2;
+      const arg1 = 3;
+      const result = concreteMath.sfBeta(arg0, arg1);
+      const expected = Number("0.08333333333333333");
+      expect(Number.isFinite(result)).toBe(true);
+      expect(Math.abs(result - expected)).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(result), Math.abs(expected)));
+    });
+  });
+
+  describe('ConcreteMathApi::sf_erf', () => {
+    it('case 1', () => {
+      const arg0 = 0;
+      const result = concreteMath.sfErf(arg0);
+      const expected = Number("0");
+      expect(Number.isFinite(result)).toBe(true);
+      expect(Math.abs(result - expected)).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(result), Math.abs(expected)));
+    });
+  });
+
+  describe('ConcreteMathApi::sf_gamma', () => {
+    it('case 1', () => {
+      const arg0 = 5;
+      const result = concreteMath.sfGamma(arg0);
+      const expected = Number("24");
+      expect(Number.isFinite(result)).toBe(true);
+      expect(Math.abs(result - expected)).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(result), Math.abs(expected)));
+    });
+  });
+
+  describe('ConcreteMathApi::sf_log_gamma', () => {
+    it('case 1', () => {
+      const arg0 = 3;
+      const result = concreteMath.sfLogGamma(arg0);
+      const expected = Number("0.6931471805599453");
+      expect(Number.isFinite(result)).toBe(true);
+      expect(Math.abs(result - expected)).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(result), Math.abs(expected)));
+    });
+  });
+
+  describe('ConcreteMathApi::sf_regularized_gamma', () => {
+    it('case 1', () => {
+      const arg0 = 1;
+      const arg1 = 1;
+      const result = concreteMath.sfRegularizedGamma(arg0, arg1);
+      const expected = Number("0.6321205588285577");
+      expect(Number.isFinite(result)).toBe(true);
+      expect(Math.abs(result - expected)).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(result), Math.abs(expected)));
     });
   });
 

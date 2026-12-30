@@ -1470,6 +1470,7 @@ dependencies = [
  "num-complex",
  "num-traits",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
