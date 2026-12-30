@@ -6,6 +6,8 @@
 mod macros;
 
 pub mod api;
+pub mod decomposition;
+pub use decomposition::*;
 pub mod error;
 pub mod matrix;
 pub mod traits;

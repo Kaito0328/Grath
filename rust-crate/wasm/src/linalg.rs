@@ -66,23 +66,6 @@ where
 }
 
 #[wasm_bindgen]
-pub struct WasmLinalgApi(pub(crate) LinalgApi);
-
-impl WasmLinalgApi {
-    pub fn inner(&self) -> &LinalgApi {
-        &self.0
-    }
-}
-
-#[wasm_bindgen]
-impl WasmLinalgApi {
-    #[wasm_bindgen(js_name = toString)]
-    pub fn to_string(&self) -> String {
-        stringify!(LinalgApi).to_string()
-    }
-}
-
-#[wasm_bindgen]
 pub struct WasmRationalMatrixApi(pub(crate) RationalMatrixApi);
 
 impl WasmRationalMatrixApi {
@@ -113,6 +96,57 @@ impl WasmRationalMatrixDtoApi {
     #[wasm_bindgen(js_name = toString)]
     pub fn to_string(&self) -> String {
         stringify!(RationalMatrixDtoApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmLinalgApi(pub(crate) LinalgApi);
+
+impl WasmLinalgApi {
+    pub fn inner(&self) -> &LinalgApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmLinalgApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(LinalgApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmExactMatrixApi(pub(crate) ExactMatrixApi);
+
+impl WasmExactMatrixApi {
+    pub fn inner(&self) -> &ExactMatrixApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmExactMatrixApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(ExactMatrixApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmNumericMatrixApi(pub(crate) NumericMatrixApi);
+
+impl WasmNumericMatrixApi {
+    pub fn inner(&self) -> &NumericMatrixApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmNumericMatrixApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(NumericMatrixApi).to_string()
     }
 }
 
@@ -403,5 +437,84 @@ pub fn rational_matrix_dto_transpose(
         serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
     let out =
         RationalMatrixDtoApi::transpose(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn exact_matrix_lu_rational(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: ExactMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out =
+        ExactMatrixApi::lu_rational(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn exact_matrix_lu_symbolic(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: ExactMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out =
+        ExactMatrixApi::lu_symbolic(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn exact_matrix_qr_symbolic(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: ExactMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out =
+        ExactMatrixApi::qr_symbolic(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn exact_matrix_svd_symbolic(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: ExactMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out =
+        ExactMatrixApi::svd_symbolic(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn exact_matrix_eigenvalues_rational(
+    value_value: JsValue,
+) -> std::result::Result<JsValue, JsError> {
+    let value: ExactMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = ExactMatrixApi::eigenvalues_rational(value)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn numeric_matrix_lu(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: NumericMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = NumericMatrixApi::lu(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn numeric_matrix_qr(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: NumericMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = NumericMatrixApi::qr(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn numeric_matrix_svd(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: NumericMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = NumericMatrixApi::svd(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn numeric_matrix_eigen(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: NumericMatrixValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = NumericMatrixApi::eigen(value).map_err(|e| js_error_from_to_app_error(e, None))?;
     serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
 }

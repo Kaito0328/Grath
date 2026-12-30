@@ -24,6 +24,46 @@ describe('linalg wasm integration', () => {
     linalg.setWasmFromWasmLib(wasm);
   });
 
+  describe('ExactMatrixApi::eigenvalues_rational', () => {
+    it('case 1', () => {
+      const receiver = linalg.ExactMatrix.fromDto({"values":[["1/2"]]});
+      const result = receiver.eigenvaluesRational();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"values\":[\"1/2\"]}")));
+    });
+  });
+
+  describe('ExactMatrixApi::lu_rational', () => {
+    it('case 1', () => {
+      const receiver = linalg.ExactMatrix.fromDto({"values":[["2","1"],["1","3"]]});
+      const result = receiver.luRational();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"lower\":[[\"1\",\"0\"],[\"1/2\",\"1\"]],\"upper\":[[\"2\",\"1\"],[\"0\",\"5/2\"]]}")));
+    });
+  });
+
+  describe('ExactMatrixApi::lu_symbolic', () => {
+    it('case 1', () => {
+      const receiver = linalg.ExactMatrix.fromDto({"values":[["1","x"],["0","1"]]});
+      const result = receiver.luSymbolic();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"lower\":[[\"1\",\"0\"],[\"0\",\"1\"]],\"upper\":[[\"1\",\"x\"],[\"0\",\"1\"]]}")));
+    });
+  });
+
+  describe('ExactMatrixApi::qr_symbolic', () => {
+    it('case 1', () => {
+      const receiver = linalg.ExactMatrix.fromDto({"values":[["1"]]});
+      const result = receiver.qrSymbolic();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"q\":[[\"1\"]],\"r\":[[\"1\"]]}")));
+    });
+  });
+
+  describe('ExactMatrixApi::svd_symbolic', () => {
+    it('case 1', () => {
+      const receiver = linalg.ExactMatrix.fromDto({"values":[["1"]]});
+      const result = receiver.svdSymbolic();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"u\":[[\"1\"]],\"s\":[[\"1\"]],\"v\":[[\"1\"]]}")));
+    });
+  });
+
   describe('LinalgApi::add_rational', () => {
     it('case 1', () => {
       const arg0 = "1/2,1/2;1/2,1/2";
@@ -98,6 +138,38 @@ describe('linalg wasm integration', () => {
       const arg1 = "x,y;z,w";
       const result = linalg.mulSymbolic(arg0, arg1);
       expect(String(result)).toBe("ax + bz,ay + bw;cx + dz,cy + dw");
+    });
+  });
+
+  describe('NumericMatrixApi::eigen', () => {
+    it('case 1', () => {
+      const receiver = linalg.NumericMatrix.fromDto({"values":[[2.5]]});
+      const result = receiver.eigen();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"values\":[2.5],\"vectors\":[[1]]}")));
+    });
+  });
+
+  describe('NumericMatrixApi::lu', () => {
+    it('case 1', () => {
+      const receiver = linalg.NumericMatrix.fromDto({"values":[[2,1],[1,3]]});
+      const result = receiver.lu();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"lower\":[[1,0],[0.5,1]],\"upper\":[[2,1],[0,2.5]]}")));
+    });
+  });
+
+  describe('NumericMatrixApi::qr', () => {
+    it('case 1', () => {
+      const receiver = linalg.NumericMatrix.fromDto({"values":[[2,1],[0,3]]});
+      const result = receiver.qr();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"q\":[[1,0],[0,1]],\"r\":[[2,1],[0,3]]}")));
+    });
+  });
+
+  describe('NumericMatrixApi::svd', () => {
+    it('case 1', () => {
+      const receiver = linalg.NumericMatrix.fromDto({"values":[[3,0],[0,2]]});
+      const result = receiver.svd();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"u\":[[1,0],[0,1]],\"s\":[[3,0],[0,2]],\"v\":[[1,0],[0,1]]}")));
     });
   });
 

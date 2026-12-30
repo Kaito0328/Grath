@@ -148,6 +148,13 @@ export class WasmDtoFixtureApi {
     toString(): string;
 }
 
+export class WasmExactMatrixApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
 export class WasmExponential {
     private constructor();
     free(): void;
@@ -345,6 +352,13 @@ export class WasmNormal {
     free(): void;
     [Symbol.dispose](): void;
     static new(mu: number, sigma: number): WasmNormal;
+    toString(): string;
+}
+
+export class WasmNumericMatrixApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
     toString(): string;
 }
 
@@ -660,9 +674,27 @@ export function eval_closed_form(dto_value: any, n: number): any;
 
 export function eval_recurrence_iterative(coeffs: Float64Array, initials: Float64Array, non_homogeneous_value: any, n: number): any;
 
+export function exact_matrix_eigenvalues_rational(value_value: any): any;
+
+export function exact_matrix_lu_rational(value_value: any): any;
+
+export function exact_matrix_lu_symbolic(value_value: any): any;
+
+export function exact_matrix_qr_symbolic(value_value: any): any;
+
+export function exact_matrix_svd_symbolic(value_value: any): any;
+
 export function format_closed_form(dto_value: any): string;
 
 export function geometric_sum(r_value: any, n_value: any): any;
+
+export function numeric_matrix_eigen(value_value: any): any;
+
+export function numeric_matrix_lu(value_value: any): any;
+
+export function numeric_matrix_qr(value_value: any): any;
+
+export function numeric_matrix_svd(value_value: any): any;
 
 export function partial_sum(dto_value: any): any;
 

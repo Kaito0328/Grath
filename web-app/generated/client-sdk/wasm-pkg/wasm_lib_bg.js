@@ -1184,6 +1184,35 @@ export class WasmDtoFixtureApi {
 }
 if (Symbol.dispose) WasmDtoFixtureApi.prototype[Symbol.dispose] = WasmDtoFixtureApi.prototype.free;
 
+export class WasmExactMatrixApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmExactMatrixApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmexactmatrixapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmexactmatrixapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmExactMatrixApi.prototype[Symbol.dispose] = WasmExactMatrixApi.prototype.free;
+
 export class WasmExponential {
     static __wrap(ptr) {
         ptr = ptr >>> 0;
@@ -3121,6 +3150,35 @@ export class WasmNormal {
     }
 }
 if (Symbol.dispose) WasmNormal.prototype[Symbol.dispose] = WasmNormal.prototype.free;
+
+export class WasmNumericMatrixApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmNumericMatrixApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmnumericmatrixapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmnumericmatrixapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmNumericMatrixApi.prototype[Symbol.dispose] = WasmNumericMatrixApi.prototype.free;
 
 export class WasmPoisson {
     static __wrap(ptr) {
@@ -6451,6 +6509,66 @@ export function eval_recurrence_iterative(coeffs, initials, non_homogeneous_valu
 }
 
 /**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function exact_matrix_eigenvalues_rational(value_value) {
+    const ret = wasm.exact_matrix_eigenvalues_rational(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function exact_matrix_lu_rational(value_value) {
+    const ret = wasm.exact_matrix_lu_rational(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function exact_matrix_lu_symbolic(value_value) {
+    const ret = wasm.exact_matrix_lu_symbolic(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function exact_matrix_qr_symbolic(value_value) {
+    const ret = wasm.exact_matrix_qr_symbolic(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function exact_matrix_svd_symbolic(value_value) {
+    const ret = wasm.exact_matrix_svd_symbolic(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * @param {any} dto_value
  * @returns {string}
  */
@@ -6480,6 +6598,54 @@ export function format_closed_form(dto_value) {
  */
 export function geometric_sum(r_value, n_value) {
     const ret = wasm.geometric_sum(r_value, n_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function numeric_matrix_eigen(value_value) {
+    const ret = wasm.numeric_matrix_eigen(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function numeric_matrix_lu(value_value) {
+    const ret = wasm.numeric_matrix_lu(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function numeric_matrix_qr(value_value) {
+    const ret = wasm.numeric_matrix_qr(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function numeric_matrix_svd(value_value) {
+    const ret = wasm.numeric_matrix_svd(value_value);
     if (ret[2]) {
         throw takeFromExternrefTable0(ret[1]);
     }
@@ -8357,6 +8523,9 @@ const WasmDirichletFinalization = (typeof FinalizationRegistry === 'undefined')
 const WasmDtoFixtureApiFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmdtofixtureapi_free(ptr >>> 0, 1));
+const WasmExactMatrixApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmexactmatrixapi_free(ptr >>> 0, 1));
 const WasmExponentialFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmexponential_free(ptr >>> 0, 1));
@@ -8417,6 +8586,9 @@ const WasmMultivariateTFinalization = (typeof FinalizationRegistry === 'undefine
 const WasmNormalFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmnormal_free(ptr >>> 0, 1));
+const WasmNumericMatrixApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmnumericmatrixapi_free(ptr >>> 0, 1));
 const WasmPoissonFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmpoisson_free(ptr >>> 0, 1));

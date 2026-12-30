@@ -32,6 +32,65 @@ export type RationalMatrixValueDto =
     values: RationalValueDto[][];
   };
 
+export type ExactMatrixValueDto =
+  {
+    values: string[][];
+  };
+
+export type ExactLuDto =
+  {
+    lower: string[][];
+    upper: string[][];
+  };
+
+export type ExactQrDto =
+  {
+    q: string[][];
+    r: string[][];
+  };
+
+export type ExactSvdDto =
+  {
+    u: string[][];
+    s: string[][];
+    v: string[][];
+  };
+
+export type ExactEigenDto =
+  {
+    values: string[];
+  };
+
+export type NumericMatrixValueDto =
+  {
+    values: number[][];
+  };
+
+export type NumericLuDto =
+  {
+    lower: number[][];
+    upper: number[][];
+  };
+
+export type NumericQrDto =
+  {
+    q: number[][];
+    r: number[][];
+  };
+
+export type NumericSvdDto =
+  {
+    u: number[][];
+    s: number[][];
+    v: number[][];
+  };
+
+export type NumericEigenDto =
+  {
+    values: number[];
+    vectors: number[][];
+  };
+
 type TypeApiWasmBindings = {
     rational_matrix_zeros(rows: number, cols: number): string;
     rational_matrix_rows(value: string): number;
@@ -46,6 +105,15 @@ type TypeApiWasmBindings = {
     rational_matrix_dto_add(value: unknown, b: RationalMatrixValueDto): unknown;
     rational_matrix_dto_mul(value: unknown, b: RationalMatrixValueDto): unknown;
     rational_matrix_dto_transpose(value: unknown): unknown;
+    exact_matrix_lu_rational(value: unknown): ExactLuDto;
+    exact_matrix_lu_symbolic(value: unknown): ExactLuDto;
+    exact_matrix_qr_symbolic(value: unknown): ExactQrDto;
+    exact_matrix_svd_symbolic(value: unknown): ExactSvdDto;
+    exact_matrix_eigenvalues_rational(value: unknown): ExactEigenDto;
+    numeric_matrix_lu(value: unknown): NumericLuDto;
+    numeric_matrix_qr(value: unknown): NumericQrDto;
+    numeric_matrix_svd(value: unknown): NumericSvdDto;
+    numeric_matrix_eigen(value: unknown): NumericEigenDto;
 };
 
 function getTypeApiWasm(): LinalgModule & TypeApiWasmBindings {
@@ -139,6 +207,68 @@ export class RationalMatrixDto {
 
     transpose(): RationalMatrixDto {
         return RationalMatrixDto.fromDto(normalizeDtoValue(getTypeApiWasm().rational_matrix_dto_transpose(this.raw)));
+    }
+
+}
+
+export class ExactMatrix {
+    private constructor(private readonly raw: ExactMatrixValueDto) {}
+
+    static fromDto(value: ExactMatrixValueDto): ExactMatrix {
+        return new ExactMatrix(value);
+    }
+
+    toDto(): ExactMatrixValueDto {
+        return this.raw;
+    }
+
+    luRational(): ExactLuDto {
+        return normalizeDtoValue(getTypeApiWasm().exact_matrix_lu_rational(this.raw));
+    }
+
+    luSymbolic(): ExactLuDto {
+        return normalizeDtoValue(getTypeApiWasm().exact_matrix_lu_symbolic(this.raw));
+    }
+
+    qrSymbolic(): ExactQrDto {
+        return normalizeDtoValue(getTypeApiWasm().exact_matrix_qr_symbolic(this.raw));
+    }
+
+    svdSymbolic(): ExactSvdDto {
+        return normalizeDtoValue(getTypeApiWasm().exact_matrix_svd_symbolic(this.raw));
+    }
+
+    eigenvaluesRational(): ExactEigenDto {
+        return normalizeDtoValue(getTypeApiWasm().exact_matrix_eigenvalues_rational(this.raw));
+    }
+
+}
+
+export class NumericMatrix {
+    private constructor(private readonly raw: NumericMatrixValueDto) {}
+
+    static fromDto(value: NumericMatrixValueDto): NumericMatrix {
+        return new NumericMatrix(value);
+    }
+
+    toDto(): NumericMatrixValueDto {
+        return this.raw;
+    }
+
+    lu(): NumericLuDto {
+        return normalizeDtoValue(getTypeApiWasm().numeric_matrix_lu(this.raw));
+    }
+
+    qr(): NumericQrDto {
+        return normalizeDtoValue(getTypeApiWasm().numeric_matrix_qr(this.raw));
+    }
+
+    svd(): NumericSvdDto {
+        return normalizeDtoValue(getTypeApiWasm().numeric_matrix_svd(this.raw));
+    }
+
+    eigen(): NumericEigenDto {
+        return normalizeDtoValue(getTypeApiWasm().numeric_matrix_eigen(this.raw));
     }
 
 }

@@ -1,5 +1,7 @@
 # Grath WASM API Pipeline Refactor Plan
 
+> **Phase 4 更新**　線形代数の LU・QR・SVD・固有値に型付き API を追加し、演算画面を移行しました。[対応する係数型と制約](linalg-decomposition.md) を参照してください。以下は移行前の記録です。
+
 > **2026-08-01 時点の状態**: この文書の前半は設計・履歴です。codec registry、marker API、DTO export、SDK binding、YAML からの Rust/TS テスト生成、全 crate の generated SDK 検証は実装済みです。`web-app/generated/client-sdk` は唯一の SDK 正本です。残る主な作業は、LU/QR/SVD/固有値のような複数・複合結果を返す linalg API の DTO 設計と、対応 UI の段階的な移行です。
 
 > 実装状況（2026-08）: この文書の「現状の実装」節は計画開始時の記録です。現在は

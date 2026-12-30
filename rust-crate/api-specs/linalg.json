@@ -1,15 +1,6 @@
 {
   "structs": [
     {
-      "name": "LinalgApi",
-      "crate_name": "linalg",
-      "doc": "Compatibility crate-level API for the current string-boundary Web UI.\n\nNew WASM-facing APIs should prefer typed marker APIs such as\n[`RationalMatrixApi`] so the inspector can generate type-aware wrappers and\ntests. Keep this facade available while existing screens and generated SDK\ncallers still depend on string inputs/outputs.",
-      "fields": [],
-      "enum_variants": [],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
       "name": "RationalMatrixApi",
       "crate_name": "linalg",
       "doc": "",
@@ -49,6 +40,152 @@
       "enum_variants": [],
       "dto_candidate": true,
       "dto_enabled": true
+    },
+    {
+      "name": "LinalgApi",
+      "crate_name": "linalg",
+      "doc": "Compatibility crate-level API for the current string-boundary Web UI.\n\nNew WASM-facing APIs should prefer typed marker APIs such as\n[`RationalMatrixApi`] so the inspector can generate type-aware wrappers and\ntests. Keep this facade available while existing screens and generated SDK\ncallers still depend on string inputs/outputs.",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "ExactMatrixValue",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "values: Vec < Vec < String > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "ExactLu",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "lower: Vec < Vec < String > >",
+        "upper: Vec < Vec < String > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "ExactQr",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "q: Vec < Vec < String > >",
+        "r: Vec < Vec < String > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "ExactSvd",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "u: Vec < Vec < String > >",
+        "s: Vec < Vec < String > >",
+        "v: Vec < Vec < String > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "ExactEigen",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "values: Vec < String >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "ExactMatrixApi",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "NumericMatrixValue",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "values: Vec < Vec < f64 > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "NumericLu",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "lower: Vec < Vec < f64 > >",
+        "upper: Vec < Vec < f64 > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "NumericQr",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "q: Vec < Vec < f64 > >",
+        "r: Vec < Vec < f64 > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "NumericSvd",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "u: Vec < Vec < f64 > >",
+        "s: Vec < Vec < f64 > >",
+        "v: Vec < Vec < f64 > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "NumericEigen",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [
+        "values: Vec < f64 >",
+        "vectors: Vec < Vec < f64 > >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "NumericMatrixApi",
+      "crate_name": "linalg",
+      "doc": "",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
     },
     {
       "name": "LinalgError",
@@ -1660,7 +1797,7 @@
           ],
           "return_type": "std :: result :: Result < String , String >",
           "doc": "",
-          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { use algebraic :: expr :: { finite , Evaluator } ; # [derive (Clone)] enum Value { Scalar (f64) , Mat (Matrix < f64 >) , } use Value :: * ; fn scale (mut a : Matrix < f64 > , k : f64) -> Value { for v in & mut a . data { * v *= k ; } Mat (a) } let mut e = Evaluator { literal : | s | finite (s) . map (Scalar) , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match (op , a , b) { (op , Scalar (x) , Scalar (y)) => { (algebraic :: expr :: scalar_evaluator () . binary) (op , x , y) . map (Scalar) } ('*' , Scalar (k) , Mat (m)) | ('*' , Mat (m) , Scalar (k)) => Ok (scale (m , k)) , ('/' , Mat (m) , Scalar (k)) if k != 0. => Ok (scale (m , 1. / k)) , ('^' , Mat (m) , Scalar (k)) if m . rows == m . cols && k . fract () == 0. && k . abs () <= 1024. => { let mut base = if k < 0. { m . inverse () . ok_or (\"Singular matrix\") ? } else { m } ; let mut out = Matrix :: identity (base . rows) ; let mut n = k . abs () as usize ; while n > 0 { if n % 2 == 1 { out = & out * & base ; } n /= 2 ; if n > 0 { base = & base * & base ; } } Ok (Mat (out)) } (op , Mat (a) , Mat (b)) => match op { '+' => a . checked_add (& b) , '-' => a . checked_sub (& b) , '*' => a . checked_mul (& b) , _ => return Err (\"Invalid matrix operator\" . into ()) , } . map (Mat) . map_err (| e | e . to_string ()) , _ => Err (\"Invalid operand or exponent\" . into ()) , } , } ; e . define (& definitions , | s | { parse_matrix :: < f64 > (s) . map (Mat) . map_err (| e | e . to_string ()) }) ? ; for name in [\"inv\" , \"det\" , \"transpose\" , \"trace\"] { e . functions . insert (name . into () , Box :: new (move | args | match args { [Mat (m)] if name == \"transpose\" => Ok (Mat (m . transpose ())) , [Mat (m)] if m . rows == m . cols => match name { \"inv\" => m . inverse () . map (Mat) . ok_or_else (| | \"Singular matrix\" . into ()) , \"det\" => m . determinant () . map (Scalar) . map_err (| e | e . to_string ()) , _ => Ok (Scalar ((0 .. m . rows) . map (| i | m [(i , i)]) . sum ())) , } , _ => Err (format ! (\"Invalid argument to {name}\")) , }) ,) ; } Ok (match e . evaluate (& expression) ? { Scalar (x) => x . to_string () , Mat (m) => format_matrix (& m) , }) }",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { expression :: evaluate_expression (expression , definitions) }",
           "typed_args": [
             {
               "name": "expression",
@@ -2896,7 +3033,7 @@
           ],
           "return_type": "std :: result :: Result < String , LinalgError >",
           "doc": "",
-          "source_code": "pub fn svd_numeric (a : String) -> std :: result :: Result < String , LinalgError > { let a = parse_matrix :: < f64 > (& a) ? ; let svd = a . svd () ? ; let mut s = Matrix :: zeros (a . rows , a . cols) ; let d = a . rows . min (a . cols) . min (svd . sigma . dim ()) ; for i in 0 .. d { s [(i , i)] = svd . sigma [i] ; } Ok (format ! (\"{}|{}|{}\" , format_matrix (& svd . u) , format_matrix (& s) , format_matrix (& svd . v))) }",
+          "source_code": "pub fn svd_numeric (a : String) -> std :: result :: Result < String , LinalgError > { let a = parse_matrix :: < f64 > (& a) ? ; let (u , s , v) = crate :: decomposition :: svd_factors (& a) ? ; Ok (format ! (\"{}|{}|{}\" , format_matrix (& u) , format_matrix (& s) , format_matrix (& v))) }",
           "typed_args": [
             {
               "name": "a",
@@ -3795,6 +3932,802 @@
     },
     {
       "crate_name": "linalg",
+      "target_struct": "ExactMatrixValue",
+      "functions": []
+    },
+    {
+      "crate_name": "linalg",
+      "target_struct": "ExactMatrixApi",
+      "functions": [
+        {
+          "name": "lu_rational",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactLu , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn lu_rational (value : ExactMatrixValue) -> std :: result :: Result < ExactLu , LinalgError > { let lu = value . parse :: < Rational > () ? . lu_exact () ? ; Ok (ExactLu { lower : text_rows (& lu . l) , upper : text_rows (& lu . u) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactLu"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactLu"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "lu_symbolic",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactLu , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn lu_symbolic (value : ExactMatrixValue) -> std :: result :: Result < ExactLu , LinalgError > { let lu = value . parse :: < SymbolicExpr > () ? . lu_exact () ? ; Ok (ExactLu { lower : text_rows (& lu . l) , upper : text_rows (& lu . u) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactLu"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactLu"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "qr_symbolic",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactQr , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn qr_symbolic (value : ExactMatrixValue) -> std :: result :: Result < ExactQr , LinalgError > { let qr = value . parse :: < SymbolicExpr > () ? . qr_exact () ? ; Ok (ExactQr { q : text_rows (& qr . q) , r : text_rows (& qr . r) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactQr"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactQr"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "svd_symbolic",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactSvd , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn svd_symbolic (value : ExactMatrixValue) -> std :: result :: Result < ExactSvd , LinalgError > { let a = value . parse :: < SymbolicExpr > () ? . map (| x | SymbolicComplex :: from_real (x . clone ())) ; let svd = a . svd_exact () ? ; Ok (ExactSvd { u : text_rows (& svd . u) , s : text_rows (& svd . s) , v : text_rows (& svd . v) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactSvd"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactSvd"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "eigenvalues_rational",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactEigen , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn eigenvalues_rational (value : ExactMatrixValue ,) -> std :: result :: Result < ExactEigen , LinalgError > { let values = value . parse :: < Rational > () ? . eigenvalues_exact () ? ; Ok (ExactEigen { values : values . iter () . map (ToString :: to_string) . collect () , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactEigen"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactEigen"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "linalg",
+      "target_struct": "NumericMatrixValue",
+      "functions": []
+    },
+    {
+      "crate_name": "linalg",
+      "target_struct": "NumericMatrixApi",
+      "functions": [
+        {
+          "name": "lu",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericLu , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn lu (value : NumericMatrixValue) -> std :: result :: Result < NumericLu , LinalgError > { let lu = value . into_matrix () ? . lu_decompose_basic () ? ; Ok (NumericLu { lower : numeric_rows (& lu . l) , upper : numeric_rows (& lu . u) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericLu"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericLu"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "qr",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericQr , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn qr (value : NumericMatrixValue) -> std :: result :: Result < NumericQr , LinalgError > { let qr = value . into_matrix () ? . qr_decomposition () ? ; Ok (NumericQr { q : numeric_rows (& qr . q) , r : numeric_rows (& qr . r) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericQr"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericQr"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "svd",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericSvd , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn svd (value : NumericMatrixValue) -> std :: result :: Result < NumericSvd , LinalgError > { let (u , s , v) = svd_factors (& value . into_matrix () ?) ? ; Ok (NumericSvd { u : numeric_rows (& u) , s : numeric_rows (& s) , v : numeric_rows (& v) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericSvd"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericSvd"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "eigen",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericEigen , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn eigen (value : NumericMatrixValue) -> std :: result :: Result < NumericEigen , LinalgError > { let eigen = value . into_matrix () ? . eigen_decomposition () ? ; Ok (NumericEigen { values : eigen . eigen_values , vectors : numeric_rows (& eigen . eigen_vectors) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericEigen"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericEigen"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "linalg",
       "target_struct": "Svd",
       "functions": [
         {
@@ -3858,7 +4791,7 @@
           ],
           "return_type": "std :: result :: Result < String , String >",
           "doc": "",
-          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { use algebraic :: expr :: { finite , Evaluator } ; # [derive (Clone)] enum Value { Scalar (f64) , Mat (Matrix < f64 >) , } use Value :: * ; fn scale (mut a : Matrix < f64 > , k : f64) -> Value { for v in & mut a . data { * v *= k ; } Mat (a) } let mut e = Evaluator { literal : | s | finite (s) . map (Scalar) , variables : Default :: default () , functions : Default :: default () , binary : | op , a , b | match (op , a , b) { (op , Scalar (x) , Scalar (y)) => { (algebraic :: expr :: scalar_evaluator () . binary) (op , x , y) . map (Scalar) } ('*' , Scalar (k) , Mat (m)) | ('*' , Mat (m) , Scalar (k)) => Ok (scale (m , k)) , ('/' , Mat (m) , Scalar (k)) if k != 0. => Ok (scale (m , 1. / k)) , ('^' , Mat (m) , Scalar (k)) if m . rows == m . cols && k . fract () == 0. && k . abs () <= 1024. => { let mut base = if k < 0. { m . inverse () . ok_or (\"Singular matrix\") ? } else { m } ; let mut out = Matrix :: identity (base . rows) ; let mut n = k . abs () as usize ; while n > 0 { if n % 2 == 1 { out = & out * & base ; } n /= 2 ; if n > 0 { base = & base * & base ; } } Ok (Mat (out)) } (op , Mat (a) , Mat (b)) => match op { '+' => a . checked_add (& b) , '-' => a . checked_sub (& b) , '*' => a . checked_mul (& b) , _ => return Err (\"Invalid matrix operator\" . into ()) , } . map (Mat) . map_err (| e | e . to_string ()) , _ => Err (\"Invalid operand or exponent\" . into ()) , } , } ; e . define (& definitions , | s | { parse_matrix :: < f64 > (s) . map (Mat) . map_err (| e | e . to_string ()) }) ? ; for name in [\"inv\" , \"det\" , \"transpose\" , \"trace\"] { e . functions . insert (name . into () , Box :: new (move | args | match args { [Mat (m)] if name == \"transpose\" => Ok (Mat (m . transpose ())) , [Mat (m)] if m . rows == m . cols => match name { \"inv\" => m . inverse () . map (Mat) . ok_or_else (| | \"Singular matrix\" . into ()) , \"det\" => m . determinant () . map (Scalar) . map_err (| e | e . to_string ()) , _ => Ok (Scalar ((0 .. m . rows) . map (| i | m [(i , i)]) . sum ())) , } , _ => Err (format ! (\"Invalid argument to {name}\")) , }) ,) ; } Ok (match e . evaluate (& expression) ? { Scalar (x) => x . to_string () , Mat (m) => format_matrix (& m) , }) }",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { expression :: evaluate_expression (expression , definitions) }",
           "typed_args": [
             {
               "name": "expression",
@@ -5094,7 +6027,7 @@
           ],
           "return_type": "std :: result :: Result < String , LinalgError >",
           "doc": "",
-          "source_code": "pub fn svd_numeric (a : String) -> std :: result :: Result < String , LinalgError > { let a = parse_matrix :: < f64 > (& a) ? ; let svd = a . svd () ? ; let mut s = Matrix :: zeros (a . rows , a . cols) ; let d = a . rows . min (a . cols) . min (svd . sigma . dim ()) ; for i in 0 .. d { s [(i , i)] = svd . sigma [i] ; } Ok (format ! (\"{}|{}|{}\" , format_matrix (& svd . u) , format_matrix (& s) , format_matrix (& svd . v))) }",
+          "source_code": "pub fn svd_numeric (a : String) -> std :: result :: Result < String , LinalgError > { let a = parse_matrix :: < f64 > (& a) ? ; let (u , s , v) = crate :: decomposition :: svd_factors (& a) ? ; Ok (format ! (\"{}|{}|{}\" , format_matrix (& u) , format_matrix (& s) , format_matrix (& v))) }",
           "typed_args": [
             {
               "name": "a",
@@ -7320,6 +8253,810 @@
                   "Path": {
                     "segments": [
                       "RationalMatrixValue"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "linalg",
+      "api_struct": "ExactMatrixApi",
+      "target_type": {
+        "Path": {
+          "segments": [
+            "ExactMatrixValue"
+          ],
+          "args": []
+        }
+      },
+      "ts_name": "ExactMatrix",
+      "functions": [
+        {
+          "name": "lu_rational",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactLu , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn lu_rational (value : ExactMatrixValue) -> std :: result :: Result < ExactLu , LinalgError > { let lu = value . parse :: < Rational > () ? . lu_exact () ? ; Ok (ExactLu { lower : text_rows (& lu . l) , upper : text_rows (& lu . u) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactLu"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactLu"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "lu_symbolic",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactLu , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn lu_symbolic (value : ExactMatrixValue) -> std :: result :: Result < ExactLu , LinalgError > { let lu = value . parse :: < SymbolicExpr > () ? . lu_exact () ? ; Ok (ExactLu { lower : text_rows (& lu . l) , upper : text_rows (& lu . u) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactLu"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactLu"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "qr_symbolic",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactQr , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn qr_symbolic (value : ExactMatrixValue) -> std :: result :: Result < ExactQr , LinalgError > { let qr = value . parse :: < SymbolicExpr > () ? . qr_exact () ? ; Ok (ExactQr { q : text_rows (& qr . q) , r : text_rows (& qr . r) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactQr"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactQr"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "svd_symbolic",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactSvd , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn svd_symbolic (value : ExactMatrixValue) -> std :: result :: Result < ExactSvd , LinalgError > { let a = value . parse :: < SymbolicExpr > () ? . map (| x | SymbolicComplex :: from_real (x . clone ())) ; let svd = a . svd_exact () ? ; Ok (ExactSvd { u : text_rows (& svd . u) , s : text_rows (& svd . s) , v : text_rows (& svd . v) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactSvd"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactSvd"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "eigenvalues_rational",
+          "visibility": "pub",
+          "args": [
+            "value : ExactMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < ExactEigen , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn eigenvalues_rational (value : ExactMatrixValue ,) -> std :: result :: Result < ExactEigen , LinalgError > { let values = value . parse :: < Rational > () ? . eigenvalues_exact () ? ; Ok (ExactEigen { values : values . iter () . map (ToString :: to_string) . collect () , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "ExactEigen"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "ExactEigen"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "linalg",
+      "api_struct": "NumericMatrixApi",
+      "target_type": {
+        "Path": {
+          "segments": [
+            "NumericMatrixValue"
+          ],
+          "args": []
+        }
+      },
+      "ts_name": "NumericMatrix",
+      "functions": [
+        {
+          "name": "lu",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericLu , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn lu (value : NumericMatrixValue) -> std :: result :: Result < NumericLu , LinalgError > { let lu = value . into_matrix () ? . lu_decompose_basic () ? ; Ok (NumericLu { lower : numeric_rows (& lu . l) , upper : numeric_rows (& lu . u) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericLu"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericLu"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "qr",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericQr , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn qr (value : NumericMatrixValue) -> std :: result :: Result < NumericQr , LinalgError > { let qr = value . into_matrix () ? . qr_decomposition () ? ; Ok (NumericQr { q : numeric_rows (& qr . q) , r : numeric_rows (& qr . r) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericQr"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericQr"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "svd",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericSvd , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn svd (value : NumericMatrixValue) -> std :: result :: Result < NumericSvd , LinalgError > { let (u , s , v) = svd_factors (& value . into_matrix () ?) ? ; Ok (NumericSvd { u : numeric_rows (& u) , s : numeric_rows (& s) , v : numeric_rows (& v) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericSvd"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericSvd"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": {
+                  "Path": {
+                    "segments": [
+                      "LinalgError"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "eigen",
+          "visibility": "pub",
+          "args": [
+            "value : NumericMatrixValue"
+          ],
+          "return_type": "std :: result :: Result < NumericEigen , LinalgError >",
+          "doc": "",
+          "source_code": "pub fn eigen (value : NumericMatrixValue) -> std :: result :: Result < NumericEigen , LinalgError > { let eigen = value . into_matrix () ? . eigen_decomposition () ? ; Ok (NumericEigen { values : eigen . eigen_values , vectors : numeric_rows (& eigen . eigen_vectors) , }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "NumericEigen"
+                  ],
+                  "args": []
+                }
+              },
+              "err": {
+                "Path": {
+                  "segments": [
+                    "LinalgError"
+                  ],
+                  "args": []
+                }
+              }
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "NumericMatrixValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "NumericEigen"
                     ],
                     "args": []
                   }

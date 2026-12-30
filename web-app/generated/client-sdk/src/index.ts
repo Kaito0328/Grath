@@ -59,8 +59,8 @@ export function bindWasmFromWasmLib(wasmLib: unknown) {
 // <inspector:type-api-exports>
 export { DtoPoint } from "./wrappers/coding";
 export type { DtoPointDto, DtoLabelDto } from "./wrappers/coding";
-export { RationalMatrix, RationalMatrixDto } from "./wrappers/linalg";
-export type { RationalValueDto, RationalMatrixValueDto } from "./wrappers/linalg";
+export { RationalMatrix, RationalMatrixDto, ExactMatrix, NumericMatrix } from "./wrappers/linalg";
+export type { RationalValueDto, RationalMatrixValueDto, ExactMatrixValueDto, ExactLuDto, ExactQrDto, ExactSvdDto, ExactEigenDto, NumericMatrixValueDto, NumericLuDto, NumericQrDto, NumericSvdDto, NumericEigenDto } from "./wrappers/linalg";
 // </inspector:type-api-exports>
 
 // <inspector:generated-api-exports>

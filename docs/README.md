@@ -5,6 +5,7 @@
 | [設計規約](architecture.md) | 依存方向、ファイルの分割、UI と計算の境界 |
 | [検証手順](testing.md) | テスト選択、生成物の確認、CI の再現 |
 | [新クレート追加手順](adding-a-crate-e2e.md) | Rust API から WASM、SDK、テストまでを生成する手順 |
+| [行列分解の DTO](linalg-decomposition.md) | 数値と厳密計算の入力、結果の読み方、対応範囲 |
 | [Inspector](../rust-crate/tools/inspector/Readme.md) | コマンドと生成器の担当モジュール |
 | [SDK の責務境界](client-sdk-boundary.md) | generated SDK と static scaffold の所有範囲 |
 | [WASM API パイプライン計画](wasm-api-pipeline-refactor-plan.md) | アーキテクチャ、実装済み事項、残る DTO 移行 |

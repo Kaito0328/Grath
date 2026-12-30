@@ -178,6 +178,70 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 LinalgApi::evaluate_expression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "NumericMatrixApi::lu" => {
+            let arg0: NumericMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = NumericMatrixApi::lu(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "NumericMatrixApi::qr" => {
+            let arg0: NumericMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = NumericMatrixApi::qr(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "NumericMatrixApi::svd" => {
+            let arg0: NumericMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = NumericMatrixApi::svd(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "NumericMatrixApi::eigen" => {
+            let arg0: NumericMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = NumericMatrixApi::eigen(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "ExactMatrixApi::lu_rational" => {
+            let arg0: ExactMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = ExactMatrixApi::lu_rational(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "ExactMatrixApi::lu_symbolic" => {
+            let arg0: ExactMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = ExactMatrixApi::lu_symbolic(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "ExactMatrixApi::qr_symbolic" => {
+            let arg0: ExactMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = ExactMatrixApi::qr_symbolic(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "ExactMatrixApi::svd_symbolic" => {
+            let arg0: ExactMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = ExactMatrixApi::svd_symbolic(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "ExactMatrixApi::eigenvalues_rational" => {
+            let arg0: ExactMatrixValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result =
+                ExactMatrixApi::eigenvalues_rational(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }
