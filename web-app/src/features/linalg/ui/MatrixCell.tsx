@@ -47,7 +47,7 @@ export const MatrixCell = ({ value, onChange, coeffType }: MatrixCellProps) => {
 
     if (coeffType === "numeric") {
         return (
-            <View className="min-w-[120px]">
+            <View className="w-[30vw] sm:w-auto sm:min-w-[120px]">
                 <NumberInput
                     value={parseFloat(value) || 0}
                     onChangeNumber={(val) => onChange(val?.toString() || "0")}
@@ -60,7 +60,7 @@ export const MatrixCell = ({ value, onChange, coeffType }: MatrixCellProps) => {
 
     if (coeffType === "rational") {
         return (
-            <View className="min-w-[120px]">
+            <View className="w-[30vw] sm:w-auto sm:min-w-[120px]">
                 <Stack gap="xs" className="p-1 bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 shadow-inner">
                     <NumberInput
                         value={parseInt(numer) || 0}
@@ -84,7 +84,7 @@ export const MatrixCell = ({ value, onChange, coeffType }: MatrixCellProps) => {
 
     // symbolic
     return (
-        <View className="min-w-[120px]">
+        <View className="w-[30vw] sm:w-auto sm:min-w-[120px]">
             <Input
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
