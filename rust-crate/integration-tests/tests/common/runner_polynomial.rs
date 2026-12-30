@@ -40,6 +40,13 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                 PolynomialApi::evaluate_expression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "ExactPolynomialApi::solve" => {
+            let arg0: ExactPolynomialValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = ExactPolynomialApi::solve(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

@@ -297,6 +297,132 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
                     .map_err(|e| format!("{:?}", e))?;
             Ok(result.to_string())
         }
+        "StatSampleApi::describe" => {
+            let arg0: StatSampleValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = StatSampleApi::describe(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "SamplePairApi::simple_linear_regression" => {
+            let arg0: SamplePairValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result =
+                SamplePairApi::simple_linear_regression(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "LinearSystemApi::ols_solve_linear_system" => {
+            let arg0: LinearSystemValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result =
+                LinearSystemApi::ols_solve_linear_system(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "RegressionDataApi::ridge_regression" => {
+            let arg0: RegressionDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+
+            let result =
+                RegressionDataApi::ridge_regression(arg0, arg1).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "RegressionDataApi::lasso_regression" => {
+            let arg0: RegressionDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let arg2 = inputs[2]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg2 error: {}", e))?;
+            let arg3 = inputs[3]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg3 error: {}", e))?;
+
+            let result = RegressionDataApi::lasso_regression(arg0, arg1, arg2, arg3)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "RegressionDataApi::logistic_regression" => {
+            let arg0: RegressionDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let arg2 = inputs[2]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg2 error: {}", e))?;
+
+            let result = RegressionDataApi::logistic_regression(arg0, arg1, arg2)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "KalmanSeriesApi::kalman_filter" => {
+            let arg0: KalmanSeriesValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = KalmanSeriesApi::kalman_filter(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "MixtureDataApi::gmm_fit" => {
+            let arg0: MixtureDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let arg2 = inputs[2]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg2 error: {}", e))?;
+            let arg3 = inputs[3]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg3 error: {}", e))?;
+
+            let result =
+                MixtureDataApi::gmm_fit(arg0, arg1, arg2, arg3).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "BayesianDataApi::bayesian_estimation" => {
+            let arg0: BayesianDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result =
+                BayesianDataApi::bayesian_estimation(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "BayesianPrecisionDataApi::bayesian_estimation_with_precision" => {
+            let arg0: BayesianPrecisionDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = BayesianPrecisionDataApi::bayesian_estimation_with_precision(arg0)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "BayesianEmDataApi::bayesian_em" => {
+            let arg0: BayesianEmDataValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let arg2 = inputs[2]
+                .parse::<f64>()
+                .map_err(|e| format!("Parse arg2 error: {}", e))?;
+
+            let result =
+                BayesianEmDataApi::bayesian_em(arg0, arg1, arg2).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
+        "KalmanStepApi::advance" => {
+            let arg0: KalmanStepValue = serde_json::from_str(&inputs[0])
+                .map_err(|e| format!("Parse DTO arg0 error: {}", e))?;
+
+            let result = KalmanStepApi::advance(arg0).map_err(|e| format!("{:?}", e))?;
+            Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

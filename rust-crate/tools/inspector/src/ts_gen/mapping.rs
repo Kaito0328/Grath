@@ -116,8 +116,7 @@ pub(super) fn dto_ts_type(ty: &RustType) -> String {
         RustType::Primitive(_) => "number".to_string(),
         RustType::String | RustType::Str => "string".to_string(),
         RustType::Option(inner) => format!("{} | null", dto_ts_type(inner)),
-        RustType::Vec(inner) => format!("{}[]", dto_ts_type(inner)),
-        RustType::Array { inner, .. } => format!("{}[]", dto_ts_type(inner)),
+        RustType::Vec(inner) | RustType::Array { inner, .. } => array_type(dto_ts_type(inner)),
         RustType::Tuple(items) => format!(
             "[{}]",
             items.iter().map(dto_ts_type).collect::<Vec<_>>().join(", ")
@@ -138,5 +137,13 @@ pub(super) fn dto_ts_type(ty: &RustType) -> String {
             .map(dto_ts_name)
             .unwrap_or_else(|| "unknown".to_string()),
         _ => "unknown".to_string(),
+    }
+}
+
+pub(super) fn array_type(element: String) -> String {
+    if element.contains(" | ") {
+        format!("Array<{element}>")
+    } else {
+        format!("{element}[]")
     }
 }

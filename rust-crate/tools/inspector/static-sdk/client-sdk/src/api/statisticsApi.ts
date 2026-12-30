@@ -1,33 +1,13 @@
-// @ts-nocheck
-/* eslint-disable */
-/* tslint:disable */
-
 import * as W from "../wrappers/statistics";
 import { withReady } from "./runtime";
 
-export type DescriptiveStats = Record<string, number>;
-
-export type TestResult = {
-    stat: number;
-    p_value: number;
-    df1?: number;
-    df2?: number;
-    ci_lower?: number;
-    ci_upper?: number;
-    effect?: number;
-    n1?: number;
-    n2?: number;
-    method: string;
-    tail?: string;
-};
-
-export type RegressionResultDTO = {
-    intercept: number;
-    slope: number;
+export type DescriptiveStats = Record<keyof W.DescriptiveStatsDto, number>;
+export type TestResult = Pick<W.TestResultDto, "stat" | "p_value" | "method"> &
+    Partial<Omit<W.TestResultDto, "stat" | "p_value" | "method" | "n1" | "n2">> &
+    { n1?: number; n2?: number };
+export type RegressionResultDTO = Omit<W.RegressionResultDto, "r_squared"> & {
     rSquared: number;
     r_squared?: number;
-    coefficients: number[];
-    residuals: number[];
 };
 
 export class RegressionResult {
@@ -75,55 +55,34 @@ function toCsv(data: Float64Array | number[]): string {
     return asArray(data).join(",");
 }
 
-function groupsToCsv(groups: number[][]): string {
-    return groups.map((g) => g.join(",")).join(";");
+function optionalNumber(value: number | string) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : undefined;
 }
 
-function tableToCsv(table: number[][]): string {
-    return table.map((row) => row.map((v) => Math.trunc(v)).join(",")).join(";");
-}
-
-function ensureFn<T extends (...args: any[]) => any>(
-    fn: T | undefined,
-    name: string,
-): T {
-    if (!fn) {
-        throw new Error(`statistics wrapper function is missing: ${name}`);
-    }
-    return fn;
-}
-
-function normalizeTestResult(raw: any): TestResult {
+function normalizeTestResult(raw: W.TestResultDto): TestResult {
     return {
-        stat: Number(raw?.stat ?? NaN),
-        p_value: Number(raw?.p_value ?? NaN),
-        df1: raw?.df1 != null && Number.isFinite(Number(raw.df1)) ? Number(raw.df1) : undefined,
-        df2: raw?.df2 != null && Number.isFinite(Number(raw.df2)) ? Number(raw.df2) : undefined,
-        ci_lower: raw?.ci_lower != null && Number.isFinite(Number(raw.ci_lower)) ? Number(raw.ci_lower) : undefined,
-        ci_upper: raw?.ci_upper != null && Number.isFinite(Number(raw.ci_upper)) ? Number(raw.ci_upper) : undefined,
-        effect: raw?.effect != null && Number.isFinite(Number(raw.effect)) ? Number(raw.effect) : undefined,
-        n1: raw?.n1 != null && Number.isFinite(Number(raw.n1)) ? Number(raw.n1) : undefined,
-        n2: raw?.n2 != null && Number.isFinite(Number(raw.n2)) ? Number(raw.n2) : undefined,
-        method: String(raw?.method ?? ""),
-        tail: raw?.tail ? String(raw.tail) : undefined,
+        ...raw,
+        df1: optionalNumber(raw.df1),
+        df2: optionalNumber(raw.df2),
+        ci_lower: optionalNumber(raw.ci_lower),
+        ci_upper: optionalNumber(raw.ci_upper),
+        effect: optionalNumber(raw.effect),
+        n1: optionalNumber(raw.n1),
+        n2: optionalNumber(raw.n2),
     };
 }
 
-function normalizeRegressionResult(raw: any): RegressionResultDTO {
-    const r2 = Number(raw?.r_squared ?? raw?.rSquared ?? NaN);
-    return {
-        intercept: Number(raw?.intercept ?? NaN),
-        slope: Number(raw?.slope ?? NaN),
-        rSquared: r2,
-        r_squared: r2,
-        coefficients: Array.isArray(raw?.coefficients) ? raw.coefficients.map(Number) : [],
-        residuals: Array.isArray(raw?.residuals) ? raw.residuals.map(Number) : [],
-    };
+function regressionResult(raw: W.RegressionResultDto): RegressionResult {
+    return new RegressionResult({ ...raw, rSquared: raw.r_squared });
 }
 
 export class StatisticsApi {
     static async getDescriptiveStats(data: Float64Array | number[]): Promise<DescriptiveStats> {
-        return await withReady(() => parseJson<DescriptiveStats>(W.getDescriptiveStats(toCsv(data))));
+        return withReady(() => {
+            const stats = W.StatSample.fromDto({ data: asArray(data) }).describe();
+            return { ...stats, n: Number(stats.n) };
+        });
     }
 
     static async runOneSampleTTest(
@@ -132,9 +91,7 @@ export class StatisticsApi {
         tail = "two-sided",
         alpha = 0.05,
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runOneSampleTTest(toCsv(data), mu0, tail, alpha))),
-        );
+        return withReady(() => normalizeTestResult(W.StatSample.fromDto({ data: asArray(data) }).oneSampleTTest(mu0, tail, alpha)));
     }
 
     static async runTwoSampleTTest(
@@ -144,21 +101,15 @@ export class StatisticsApi {
         tail = "two-sided",
         alpha = 0.05,
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runTwoSampleTTest(toCsv(x), toCsv(y), pooled, tail, alpha))),
-        );
+        return withReady(() => normalizeTestResult(W.SamplePair.fromDto({ x: asArray(x), y: asArray(y) }).twoSampleTTest(pooled, tail, alpha)));
     }
 
     static async runOneWayAnova(groups: number[][], tail = "greater"): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runOneWayAnova(groupsToCsv(groups), tail))),
-        );
+        return withReady(() => normalizeTestResult(W.SampleGroups.fromDto({ groups }).oneWayAnova(tail)));
     }
 
     static async runChisqIndependence(table: number[][], tail = "greater"): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runChisqIndependence(tableToCsv(table), tail))),
-        );
+        return withReady(() => normalizeTestResult(W.CountTable.fromDto({ table: table.map(row => row.map(Math.trunc)) }).chisqIndependence(tail)));
     }
 
     static async runChisqGof(
@@ -166,9 +117,7 @@ export class StatisticsApi {
         expected: Float64Array | number[],
         tail = "greater",
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runChisqGof(toCsv(observed), toCsv(expected), tail))),
-        );
+        return withReady(() => normalizeTestResult(W.GoodnessOfFit.fromDto({ obs: asArray(observed), exp: asArray(expected) }).chisqGof(tail)));
     }
 
     static async runFTest(
@@ -177,9 +126,7 @@ export class StatisticsApi {
         tail = "two-sided",
         alpha = 0.05,
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runFTest(toCsv(x), toCsv(y), tail, alpha))),
-        );
+        return withReady(() => normalizeTestResult(W.SamplePair.fromDto({ x: asArray(x), y: asArray(y) }).fTest(tail, alpha)));
     }
 
     static async runPearsonCorrelation(
@@ -188,9 +135,7 @@ export class StatisticsApi {
         tail = "two-sided",
         alpha = 0.05,
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runPearsonCorrelation(toCsv(x), toCsv(y), tail, alpha))),
-        );
+        return withReady(() => normalizeTestResult(W.SamplePair.fromDto({ x: asArray(x), y: asArray(y) }).pearsonCorrelation(tail, alpha)));
     }
 
     static async runMannWhitneyU(
@@ -199,15 +144,11 @@ export class StatisticsApi {
         tail = "two-sided",
         continuity = true,
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runMannWhitneyU(toCsv(x), toCsv(y), tail, continuity))),
-        );
+        return withReady(() => normalizeTestResult(W.SamplePair.fromDto({ x: asArray(x), y: asArray(y) }).mannWhitneyU(tail, continuity)));
     }
 
     static async runKruskalWallis(groups: number[][], tail = "two-sided"): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runKruskalWallis(groupsToCsv(groups), tail))),
-        );
+        return withReady(() => normalizeTestResult(W.SampleGroups.fromDto({ groups }).kruskalWallis(tail)));
     }
 
     static async runWilcoxonSignedRank(
@@ -216,20 +157,14 @@ export class StatisticsApi {
         tail = "two-sided",
         continuity = true,
     ): Promise<TestResult> {
-        return await withReady(() =>
-            normalizeTestResult(parseJson(W.runWilcoxonSignedRank(toCsv(x), toCsv(y), tail, continuity))),
-        );
+        return withReady(() => normalizeTestResult(W.SamplePair.fromDto({ x: asArray(x), y: asArray(y) }).wilcoxonSignedRank(tail, continuity)));
     }
 
     static async runSimpleLinearRegression(
         x: Float64Array | number[],
         y: Float64Array | number[],
     ): Promise<RegressionResult> {
-        return await withReady(() =>
-            new RegressionResult(
-                normalizeRegressionResult(parseJson(W.runSimpleLinearRegression(toCsv(x), toCsv(y)))),
-            ),
-        );
+        return withReady(() => regressionResult(W.SamplePair.fromDto({ x: asArray(x), y: asArray(y) }).simpleLinearRegression()));
     }
 
     static async runZTestProportion(
@@ -239,10 +174,7 @@ export class StatisticsApi {
         tail = "two-sided",
         alpha = 0.05,
     ): Promise<TestResult> {
-        return await withReady(() => {
-            const fn = ensureFn((W as any).runZTestProportion, "runZTestProportion");
-            return normalizeTestResult(parseJson(fn(successes, n, p0, tail, alpha)));
-        });
+        return withReady(() => normalizeTestResult(W.Proportion.fromDto({ successes, n }).zTestProportion(p0, tail, alpha)));
     }
 
     static async runZTestTwoProportions(
@@ -252,10 +184,7 @@ export class StatisticsApi {
         n2: number,
         tail = "two-sided",
     ): Promise<TestResult> {
-        return await withReady(() => {
-            const fn = ensureFn((W as any).runZTestTwoProportions, "runZTestTwoProportions");
-            return normalizeTestResult(parseJson(fn(x1, n1, x2, n2, tail)));
-        });
+        return withReady(() => normalizeTestResult(W.ProportionPair.fromDto({ x1, n1, x2, n2 }).zTestTwoProportions(tail)));
     }
 
     static async sampleNormal(mean: number, std: number, n: number): Promise<number[]> {
@@ -276,8 +205,7 @@ export class StatisticsApi {
 
     static async sampleBinomial(nTrials: number, p: number, nSamples: number): Promise<number[]> {
         return await withReady(() => {
-            const fn = ensureFn((W as any).sampleBinomial, "sampleBinomial");
-            return parseJson<number[]>(fn(nTrials, p, nSamples));
+            return parseJson<number[]>(W.sampleBinomial(nTrials, p, nSamples));
         });
     }
 
@@ -318,8 +246,7 @@ export class StatisticsApi {
 
     static async getBinomialPmfSvg(n: number, p: number, width = 640, height = 320): Promise<string> {
         return await withReady(() => {
-            const fn = ensureFn((W as any).getBinomialPmfSvg, "getBinomialPmfSvg");
-            return fn(n, p, width, height);
+            return W.getBinomialPmfSvg(n, p, width, height);
         });
     }
 

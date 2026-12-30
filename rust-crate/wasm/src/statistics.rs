@@ -66,6 +66,261 @@ where
 }
 
 #[wasm_bindgen]
+pub struct WasmKalmanStepApi(pub(crate) KalmanStepApi);
+
+impl WasmKalmanStepApi {
+    pub fn inner(&self) -> &KalmanStepApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmKalmanStepApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(KalmanStepApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmLinearSystemApi(pub(crate) LinearSystemApi);
+
+impl WasmLinearSystemApi {
+    pub fn inner(&self) -> &LinearSystemApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmLinearSystemApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(LinearSystemApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmRegressionDataApi(pub(crate) RegressionDataApi);
+
+impl WasmRegressionDataApi {
+    pub fn inner(&self) -> &RegressionDataApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmRegressionDataApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(RegressionDataApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmKalmanSeriesApi(pub(crate) KalmanSeriesApi);
+
+impl WasmKalmanSeriesApi {
+    pub fn inner(&self) -> &KalmanSeriesApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmKalmanSeriesApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(KalmanSeriesApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmMixtureDataApi(pub(crate) MixtureDataApi);
+
+impl WasmMixtureDataApi {
+    pub fn inner(&self) -> &MixtureDataApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmMixtureDataApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(MixtureDataApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmBayesianDataApi(pub(crate) BayesianDataApi);
+
+impl WasmBayesianDataApi {
+    pub fn inner(&self) -> &BayesianDataApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmBayesianDataApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(BayesianDataApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmBayesianPrecisionDataApi(pub(crate) BayesianPrecisionDataApi);
+
+impl WasmBayesianPrecisionDataApi {
+    pub fn inner(&self) -> &BayesianPrecisionDataApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmBayesianPrecisionDataApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(BayesianPrecisionDataApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmBayesianEmDataApi(pub(crate) BayesianEmDataApi);
+
+impl WasmBayesianEmDataApi {
+    pub fn inner(&self) -> &BayesianEmDataApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmBayesianEmDataApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(BayesianEmDataApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmStatSampleApi(pub(crate) StatSampleApi);
+
+impl WasmStatSampleApi {
+    pub fn inner(&self) -> &StatSampleApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmStatSampleApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(StatSampleApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmSamplePairApi(pub(crate) SamplePairApi);
+
+impl WasmSamplePairApi {
+    pub fn inner(&self) -> &SamplePairApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmSamplePairApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(SamplePairApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmSampleGroupsApi(pub(crate) SampleGroupsApi);
+
+impl WasmSampleGroupsApi {
+    pub fn inner(&self) -> &SampleGroupsApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmSampleGroupsApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(SampleGroupsApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmCountTableApi(pub(crate) CountTableApi);
+
+impl WasmCountTableApi {
+    pub fn inner(&self) -> &CountTableApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmCountTableApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(CountTableApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmGoodnessOfFitApi(pub(crate) GoodnessOfFitApi);
+
+impl WasmGoodnessOfFitApi {
+    pub fn inner(&self) -> &GoodnessOfFitApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmGoodnessOfFitApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(GoodnessOfFitApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmProportionApi(pub(crate) ProportionApi);
+
+impl WasmProportionApi {
+    pub fn inner(&self) -> &ProportionApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmProportionApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(ProportionApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmProportionPairApi(pub(crate) ProportionPairApi);
+
+impl WasmProportionPairApi {
+    pub fn inner(&self) -> &ProportionPairApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmProportionPairApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(ProportionPairApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
 pub struct WasmStatisticsApi(pub(crate) StatisticsApi);
 
 impl WasmStatisticsApi {
@@ -356,13 +611,93 @@ impl WasmKalmanFilter {
 
 #[wasm_bindgen]
 impl WasmStatisticsApi {
-    pub fn evaluate_expression(
-        expression: String,
-        definitions: String,
+    pub fn sample_normal(mean: f64, std: f64, n: usize) -> std::result::Result<String, JsError> {
+        StatisticsApi::sample_normal(mean, std, n).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn sample_t(df: f64, n: usize) -> std::result::Result<String, JsError> {
+        StatisticsApi::sample_t(df, n).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn sample_chisq(df: f64, n: usize) -> std::result::Result<String, JsError> {
+        StatisticsApi::sample_chisq(df, n).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn sample_f(df1: f64, df2: f64, n: usize) -> std::result::Result<String, JsError> {
+        StatisticsApi::sample_f(df1, df2, n).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn sample_binomial(
+        n_trials: u64,
+        p: f64,
+        n_samples: usize,
     ) -> std::result::Result<String, JsError> {
-        StatisticsApi::evaluate_expression(expression, definitions)
+        StatisticsApi::sample_binomial(n_trials, p, n_samples)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
+    pub fn sample_poisson(lambda: f64, n: usize) -> std::result::Result<String, JsError> {
+        StatisticsApi::sample_poisson(lambda, n).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn add_gaussian_noise(data_csv: String, std: f64) -> std::result::Result<String, JsError> {
+        StatisticsApi::add_gaussian_noise(data_csv, std)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn add_outliers(
+        data_csv: String,
+        count: usize,
+        min_val: f64,
+        max_val: f64,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::add_outliers(data_csv, count, min_val, max_val)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn get_normal_pdf_svg(
+        mean: f64,
+        std: f64,
+        width: u32,
+        height: u32,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::get_normal_pdf_svg(mean, std, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn get_t_pdf_svg(df: f64, width: u32, height: u32) -> std::result::Result<String, JsError> {
+        StatisticsApi::get_t_pdf_svg(df, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn get_chisq_pdf_svg(
+        df: f64,
+        width: u32,
+        height: u32,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::get_chisq_pdf_svg(df, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn get_f_pdf_svg(
+        df1: f64,
+        df2: f64,
+        width: u32,
+        height: u32,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::get_f_pdf_svg(df1, df2, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn get_binomial_pmf_svg(
+        n: u64,
+        p: f64,
+        width: u32,
+        height: u32,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::get_binomial_pmf_svg(n, p, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn get_poisson_pmf_svg(
+        lambda: f64,
+        width: u32,
+        height: u32,
+    ) -> std::result::Result<String, JsError> {
+        StatisticsApi::get_poisson_pmf_svg(lambda, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+}
+
+#[wasm_bindgen]
+impl WasmStatisticsApi {
     pub fn get_descriptive_stats(data_csv: String) -> std::result::Result<String, JsError> {
         StatisticsApi::get_descriptive_stats(data_csv)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
@@ -478,6 +813,10 @@ impl WasmStatisticsApi {
         StatisticsApi::run_simple_linear_regression(x_csv, y_csv)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
+}
+
+#[wasm_bindgen]
+impl WasmStatisticsApi {
     pub fn run_ols_solve_linear_system(
         a_matrix_csv: String,
         b_csv: String,
@@ -656,87 +995,15 @@ impl WasmStatisticsApi {
         StatisticsApi::run_bayesian_em(y_csv, h_matrix_csv, max_iter, tol)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
-    pub fn sample_normal(mean: f64, std: f64, n: usize) -> std::result::Result<String, JsError> {
-        StatisticsApi::sample_normal(mean, std, n).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn sample_t(df: f64, n: usize) -> std::result::Result<String, JsError> {
-        StatisticsApi::sample_t(df, n).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn sample_chisq(df: f64, n: usize) -> std::result::Result<String, JsError> {
-        StatisticsApi::sample_chisq(df, n).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn sample_f(df1: f64, df2: f64, n: usize) -> std::result::Result<String, JsError> {
-        StatisticsApi::sample_f(df1, df2, n).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn sample_binomial(
-        n_trials: u64,
-        p: f64,
-        n_samples: usize,
+}
+
+#[wasm_bindgen]
+impl WasmStatisticsApi {
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
     ) -> std::result::Result<String, JsError> {
-        StatisticsApi::sample_binomial(n_trials, p, n_samples)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn sample_poisson(lambda: f64, n: usize) -> std::result::Result<String, JsError> {
-        StatisticsApi::sample_poisson(lambda, n).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn add_gaussian_noise(data_csv: String, std: f64) -> std::result::Result<String, JsError> {
-        StatisticsApi::add_gaussian_noise(data_csv, std)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn add_outliers(
-        data_csv: String,
-        count: usize,
-        min_val: f64,
-        max_val: f64,
-    ) -> std::result::Result<String, JsError> {
-        StatisticsApi::add_outliers(data_csv, count, min_val, max_val)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn get_normal_pdf_svg(
-        mean: f64,
-        std: f64,
-        width: u32,
-        height: u32,
-    ) -> std::result::Result<String, JsError> {
-        StatisticsApi::get_normal_pdf_svg(mean, std, width, height)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn get_t_pdf_svg(df: f64, width: u32, height: u32) -> std::result::Result<String, JsError> {
-        StatisticsApi::get_t_pdf_svg(df, width, height)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn get_chisq_pdf_svg(
-        df: f64,
-        width: u32,
-        height: u32,
-    ) -> std::result::Result<String, JsError> {
-        StatisticsApi::get_chisq_pdf_svg(df, width, height)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn get_f_pdf_svg(
-        df1: f64,
-        df2: f64,
-        width: u32,
-        height: u32,
-    ) -> std::result::Result<String, JsError> {
-        StatisticsApi::get_f_pdf_svg(df1, df2, width, height)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn get_binomial_pmf_svg(
-        n: u64,
-        p: f64,
-        width: u32,
-        height: u32,
-    ) -> std::result::Result<String, JsError> {
-        StatisticsApi::get_binomial_pmf_svg(n, p, width, height)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn get_poisson_pmf_svg(
-        lambda: f64,
-        width: u32,
-        height: u32,
-    ) -> std::result::Result<String, JsError> {
-        StatisticsApi::get_poisson_pmf_svg(lambda, width, height)
+        StatisticsApi::evaluate_expression(expression, definitions)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
 }
@@ -845,4 +1112,294 @@ impl WasmKalmanFilter {
     pub fn predict(&mut self) -> () {
         self.0.predict()
     }
+}
+
+// --- Type API boundary functions ---
+#[wasm_bindgen]
+pub fn kalman_step_advance(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: KalmanStepValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = KalmanStepApi::advance(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn linear_system_ols_solve_linear_system(
+    value_value: JsValue,
+) -> std::result::Result<JsValue, JsError> {
+    let value: LinearSystemValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = LinearSystemApi::ols_solve_linear_system(value)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn regression_data_ridge_regression(
+    value_value: JsValue,
+    alpha: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: RegressionDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = RegressionDataApi::ridge_regression(value, alpha)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn regression_data_lasso_regression(
+    value_value: JsValue,
+    alpha: f64,
+    max_iter: usize,
+    tol: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: RegressionDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = RegressionDataApi::lasso_regression(value, alpha, max_iter, tol)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn regression_data_logistic_regression(
+    value_value: JsValue,
+    alpha: f64,
+    max_iter: usize,
+) -> std::result::Result<JsValue, JsError> {
+    let value: RegressionDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = RegressionDataApi::logistic_regression(value, alpha, max_iter)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn kalman_series_kalman_filter(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: KalmanSeriesValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out =
+        KalmanSeriesApi::kalman_filter(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn mixture_data_gmm_fit(
+    value_value: JsValue,
+    k: usize,
+    max_iter: usize,
+    tol: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: MixtureDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = MixtureDataApi::gmm_fit(value, k, max_iter, tol)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn bayesian_data_bayesian_estimation(
+    value_value: JsValue,
+) -> std::result::Result<JsValue, JsError> {
+    let value: BayesianDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = BayesianDataApi::bayesian_estimation(value)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn bayesian_precision_data_bayesian_estimation_with_precision(
+    value_value: JsValue,
+) -> std::result::Result<JsValue, JsError> {
+    let value: BayesianPrecisionDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = BayesianPrecisionDataApi::bayesian_estimation_with_precision(value)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn bayesian_em_data_bayesian_em(
+    value_value: JsValue,
+    max_iter: usize,
+    tol: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: BayesianEmDataValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = BayesianEmDataApi::bayesian_em(value, max_iter, tol)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn stat_sample_describe(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: StatSampleValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = StatSampleApi::describe(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn stat_sample_one_sample_t_test(
+    value_value: JsValue,
+    mu0: f64,
+    tail: String,
+    alpha: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: StatSampleValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = StatSampleApi::one_sample_t_test(value, mu0, tail, alpha)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_pair_two_sample_t_test(
+    value_value: JsValue,
+    pooled: bool,
+    tail: String,
+    alpha: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SamplePairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SamplePairApi::two_sample_t_test(value, pooled, tail, alpha)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_pair_f_test(
+    value_value: JsValue,
+    tail: String,
+    alpha: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SamplePairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SamplePairApi::f_test(value, tail, alpha)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_pair_pearson_correlation(
+    value_value: JsValue,
+    tail: String,
+    alpha: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SamplePairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SamplePairApi::pearson_correlation(value, tail, alpha)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_pair_mann_whitney_u(
+    value_value: JsValue,
+    tail: String,
+    continuity: bool,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SamplePairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SamplePairApi::mann_whitney_u(value, tail, continuity)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_pair_wilcoxon_signed_rank(
+    value_value: JsValue,
+    tail: String,
+    continuity: bool,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SamplePairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SamplePairApi::wilcoxon_signed_rank(value, tail, continuity)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_pair_simple_linear_regression(
+    value_value: JsValue,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SamplePairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SamplePairApi::simple_linear_regression(value)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_groups_one_way_anova(
+    value_value: JsValue,
+    tail: String,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SampleGroupsValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SampleGroupsApi::one_way_anova(value, tail)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn sample_groups_kruskal_wallis(
+    value_value: JsValue,
+    tail: String,
+) -> std::result::Result<JsValue, JsError> {
+    let value: SampleGroupsValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = SampleGroupsApi::kruskal_wallis(value, tail)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn count_table_chisq_independence(
+    value_value: JsValue,
+    tail: String,
+) -> std::result::Result<JsValue, JsError> {
+    let value: CountTableValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = CountTableApi::chisq_independence(value, tail)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn goodness_of_fit_chisq_gof(
+    value_value: JsValue,
+    tail: String,
+) -> std::result::Result<JsValue, JsError> {
+    let value: GoodnessOfFitValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = GoodnessOfFitApi::chisq_gof(value, tail)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn proportion_z_test_proportion(
+    value_value: JsValue,
+    p0: f64,
+    tail: String,
+    alpha: f64,
+) -> std::result::Result<JsValue, JsError> {
+    let value: ProportionValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = ProportionApi::z_test_proportion(value, p0, tail, alpha)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn proportion_pair_z_test_two_proportions(
+    value_value: JsValue,
+    tail: String,
+) -> std::result::Result<JsValue, JsError> {
+    let value: ProportionPairValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = ProportionPairApi::z_test_two_proportions(value, tail)
+        .map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
 }

@@ -152,23 +152,6 @@ impl WasmIIRFilter {
 }
 
 #[wasm_bindgen]
-pub struct WasmSignal(pub(crate) Signal);
-
-impl WasmSignal {
-    pub fn inner(&self) -> &Signal {
-        &self.0
-    }
-}
-
-#[wasm_bindgen]
-impl WasmSignal {
-    #[wasm_bindgen(js_name = toString)]
-    pub fn to_string(&self) -> String {
-        stringify!(Signal).to_string()
-    }
-}
-
-#[wasm_bindgen]
 pub struct WasmSpectrum(pub(crate) Spectrum);
 
 impl WasmSpectrum {
@@ -182,6 +165,23 @@ impl WasmSpectrum {
     #[wasm_bindgen(js_name = toString)]
     pub fn to_string(&self) -> String {
         stringify!(Spectrum).to_string()
+    }
+}
+
+#[wasm_bindgen]
+pub struct WasmSignal(pub(crate) Signal);
+
+impl WasmSignal {
+    pub fn inner(&self) -> &Signal {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmSignal {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(Signal).to_string()
     }
 }
 
@@ -204,36 +204,6 @@ impl WasmAdaptiveFilterNLMS {
 
 #[wasm_bindgen]
 impl WasmSignalProcessingApi {
-    pub fn pitch_hz(signal: Vec<f64>, sample_rate: f64) -> std::result::Result<f64, JsError> {
-        SignalProcessingApi::pitch_hz(signal, sample_rate)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn evaluate_expression(
-        expression: String,
-        definitions: String,
-    ) -> std::result::Result<String, JsError> {
-        SignalProcessingApi::evaluate_expression(expression, definitions)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn conv_simple_f64(x: Vec<f64>, h: Vec<f64>) -> Vec<f64> {
-        SignalProcessingApi::conv_simple_f64(x, h)
-    }
-    pub fn conv_auto_f64(x: Vec<f64>, h: Vec<f64>) -> Vec<f64> {
-        SignalProcessingApi::conv_auto_f64(x, h)
-    }
-    pub fn decimate(signal: Vec<f64>, factor: usize) -> Vec<f64> {
-        SignalProcessingApi::decimate(signal, factor)
-    }
-    pub fn expand(signal: Vec<f64>, factor: usize) -> Vec<f64> {
-        SignalProcessingApi::expand(signal, factor)
-    }
-    pub fn dft_magnitudes(
-        signal: Vec<f64>,
-        sample_rate: f64,
-    ) -> std::result::Result<Vec<f64>, JsError> {
-        SignalProcessingApi::dft_magnitudes(signal, sample_rate)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
     pub fn design_fir_lowpass_taps(
         num_taps: usize,
         normalized_cutoff: f64,
@@ -336,6 +306,40 @@ impl WasmSignalProcessingApi {
             f2_hz,
         )
         .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+}
+
+#[wasm_bindgen]
+impl WasmSignalProcessingApi {
+    pub fn pitch_hz(signal: Vec<f64>, sample_rate: f64) -> std::result::Result<f64, JsError> {
+        SignalProcessingApi::pitch_hz(signal, sample_rate)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn evaluate_expression(
+        expression: String,
+        definitions: String,
+    ) -> std::result::Result<String, JsError> {
+        SignalProcessingApi::evaluate_expression(expression, definitions)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn conv_simple_f64(x: Vec<f64>, h: Vec<f64>) -> Vec<f64> {
+        SignalProcessingApi::conv_simple_f64(x, h)
+    }
+    pub fn conv_auto_f64(x: Vec<f64>, h: Vec<f64>) -> Vec<f64> {
+        SignalProcessingApi::conv_auto_f64(x, h)
+    }
+    pub fn decimate(signal: Vec<f64>, factor: usize) -> Vec<f64> {
+        SignalProcessingApi::decimate(signal, factor)
+    }
+    pub fn expand(signal: Vec<f64>, factor: usize) -> Vec<f64> {
+        SignalProcessingApi::expand(signal, factor)
+    }
+    pub fn dft_magnitudes(
+        signal: Vec<f64>,
+        sample_rate: f64,
+    ) -> std::result::Result<Vec<f64>, JsError> {
+        SignalProcessingApi::dft_magnitudes(signal, sample_rate)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
     pub fn image_convolve2d_simple_f32(
         data: Vec<f32>,
@@ -489,46 +493,6 @@ impl WasmSignal {
 }
 
 #[wasm_bindgen]
-impl WasmSignal {
-    pub fn new(data: Vec<f64>, sample_rate: f64) -> WasmSignal {
-        WasmSignal(Signal::new(data, sample_rate))
-    }
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
-    pub fn sample_rate(&self) -> f64 {
-        self.0.sample_rate()
-    }
-    pub fn duration(&self) -> f64 {
-        self.0.duration()
-    }
-    pub fn save_svg(
-        &self,
-        path: &str,
-        width: u32,
-        height: u32,
-    ) -> std::result::Result<(), JsError> {
-        self.0
-            .save_svg(path, width, height)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn save_svg_with_axes(
-        &self,
-        path: &str,
-        width: u32,
-        height: u32,
-        label: &str,
-    ) -> std::result::Result<(), JsError> {
-        self.0
-            .save_svg_with_axes(path, width, height, label)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn apply_fir_filter(&self, filter: &WasmFIRFilter) -> WasmSignal {
-        WasmSignal(self.0.apply_fir_filter(filter.inner()))
-    }
-}
-
-#[wasm_bindgen]
 impl WasmSpectrum {
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
@@ -565,5 +529,45 @@ impl WasmSpectrum {
         self.0
             .save_svg_magnitude_db_with_axes(path, width, height, label)
             .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+}
+
+#[wasm_bindgen]
+impl WasmSignal {
+    pub fn new(data: Vec<f64>, sample_rate: f64) -> WasmSignal {
+        WasmSignal(Signal::new(data, sample_rate))
+    }
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+    pub fn sample_rate(&self) -> f64 {
+        self.0.sample_rate()
+    }
+    pub fn duration(&self) -> f64 {
+        self.0.duration()
+    }
+    pub fn save_svg(
+        &self,
+        path: &str,
+        width: u32,
+        height: u32,
+    ) -> std::result::Result<(), JsError> {
+        self.0
+            .save_svg(path, width, height)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn save_svg_with_axes(
+        &self,
+        path: &str,
+        width: u32,
+        height: u32,
+        label: &str,
+    ) -> std::result::Result<(), JsError> {
+        self.0
+            .save_svg_with_axes(path, width, height, label)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn apply_fir_filter(&self, filter: &WasmFIRFilter) -> WasmSignal {
+        WasmSignal(self.0.apply_fir_filter(filter.inner()))
     }
 }

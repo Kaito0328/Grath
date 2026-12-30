@@ -11,7 +11,8 @@ use crate::codec::{
 use crate::types::{ApiReport, EnumVariantFields, FunctionInfo, StructInfo, TypeApiInfo};
 use anyhow::Result;
 use convert_case::{Case, Casing};
-use dto::{dto_ts_name, generate_enabled_dto_type_defs, generate_ts_type_def};
+pub(crate) use dto::dto_ts_name;
+use dto::{generate_enabled_dto_type_defs, generate_ts_type_def};
 use legacy::generate_legacy;
 use mapping::{is_i64_u64_like, rust_type_to_ts_wasm, type_api_public_ts_type};
 use regex::Regex;

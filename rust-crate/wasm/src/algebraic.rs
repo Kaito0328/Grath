@@ -177,6 +177,27 @@ impl WasmSymbolicComplex {
 
 #[wasm_bindgen]
 impl WasmSymbolicExpr {
+    pub fn add(terms: &str) -> std::result::Result<WasmSymbolicExpr, JsError> {
+        let terms_vec: Vec<SymbolicExpr> = parse_csv_to_vec::<SymbolicExpr>(terms)?;
+        Ok(WasmSymbolicExpr(SymbolicExpr::add(terms_vec)))
+    }
+    pub fn mul(factors: &str) -> std::result::Result<WasmSymbolicExpr, JsError> {
+        let factors_vec: Vec<SymbolicExpr> = parse_csv_to_vec::<SymbolicExpr>(factors)?;
+        Ok(WasmSymbolicExpr(SymbolicExpr::mul(factors_vec)))
+    }
+    pub fn pow(base: WasmSymbolicExpr, exp: WasmSymbolicExpr) -> WasmSymbolicExpr {
+        WasmSymbolicExpr(SymbolicExpr::pow(base.inner().clone(), exp.inner().clone()))
+    }
+    pub fn sqrt(self) -> WasmSymbolicExpr {
+        WasmSymbolicExpr(self.0.sqrt())
+    }
+    pub fn sqrt2() -> WasmSymbolicExpr {
+        WasmSymbolicExpr(SymbolicExpr::sqrt2())
+    }
+}
+
+#[wasm_bindgen]
+impl WasmSymbolicExpr {
     pub fn to_latex(&self) -> String {
         self.0.to_latex()
     }
@@ -195,23 +216,6 @@ impl WasmSymbolicExpr {
     pub fn int(n: i64) -> WasmSymbolicExpr {
         WasmSymbolicExpr(SymbolicExpr::int(n))
     }
-    pub fn add(terms: &str) -> std::result::Result<WasmSymbolicExpr, JsError> {
-        let terms_vec: Vec<SymbolicExpr> = parse_csv_to_vec::<SymbolicExpr>(terms)?;
-        Ok(WasmSymbolicExpr(SymbolicExpr::add(terms_vec)))
-    }
-    pub fn mul(factors: &str) -> std::result::Result<WasmSymbolicExpr, JsError> {
-        let factors_vec: Vec<SymbolicExpr> = parse_csv_to_vec::<SymbolicExpr>(factors)?;
-        Ok(WasmSymbolicExpr(SymbolicExpr::mul(factors_vec)))
-    }
-    pub fn pow(base: WasmSymbolicExpr, exp: WasmSymbolicExpr) -> WasmSymbolicExpr {
-        WasmSymbolicExpr(SymbolicExpr::pow(base.inner().clone(), exp.inner().clone()))
-    }
-    pub fn sqrt(self) -> WasmSymbolicExpr {
-        WasmSymbolicExpr(self.0.sqrt())
-    }
-    pub fn sqrt2() -> WasmSymbolicExpr {
-        WasmSymbolicExpr(SymbolicExpr::sqrt2())
-    }
     pub fn expand(self) -> WasmSymbolicExpr {
         WasmSymbolicExpr(self.0.expand())
     }
@@ -220,6 +224,28 @@ impl WasmSymbolicExpr {
     }
     pub fn substitute(self, sym: &str, val: &WasmSymbolicExpr) -> WasmSymbolicExpr {
         WasmSymbolicExpr(self.0.substitute(sym, val.inner()))
+    }
+}
+
+#[wasm_bindgen]
+impl WasmRational {
+    pub fn checked_add(self, rhs: WasmRational) -> std::result::Result<WasmRational, JsError> {
+        self.0
+            .checked_add(rhs.0)
+            .map(WasmRational)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn checked_mul(self, rhs: WasmRational) -> std::result::Result<WasmRational, JsError> {
+        self.0
+            .checked_mul(rhs.0)
+            .map(WasmRational)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn checked_div(self, rhs: WasmRational) -> std::result::Result<WasmRational, JsError> {
+        self.0
+            .checked_div(rhs.0)
+            .map(WasmRational)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
 }
 
@@ -267,23 +293,5 @@ impl WasmRational {
     }
     pub fn simplified(self) -> WasmRational {
         WasmRational(self.0.simplified())
-    }
-    pub fn checked_add(self, rhs: WasmRational) -> std::result::Result<WasmRational, JsError> {
-        self.0
-            .checked_add(rhs.0)
-            .map(WasmRational)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn checked_mul(self, rhs: WasmRational) -> std::result::Result<WasmRational, JsError> {
-        self.0
-            .checked_mul(rhs.0)
-            .map(WasmRational)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn checked_div(self, rhs: WasmRational) -> std::result::Result<WasmRational, JsError> {
-        self.0
-            .checked_div(rhs.0)
-            .map(WasmRational)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
 }

@@ -115,26 +115,6 @@ export class DtoPoint {
 
 }
 
-export function hamming74Encode(bits4: string): string {
-    return getWasm().WasmCodingApi.hamming74_encode(bits4);
-}
-
-export function hamming74EncodeLen(bits4: string): number {
-    return getWasm().WasmCodingApi.hamming74_encode_len(bits4);
-}
-
-export function linearCodeGf5Third(u0: string, u1: string): string {
-    return getWasm().WasmCodingApi.linear_code_gf5_third(u0, u1);
-}
-
-export function reedSolomonEncode(k: number, n: number, msg: Uint8Array, primitive_px: Uint8Array): Uint8Array {
-    return getWasm().WasmCodingApi.reed_solomon_encode(k, n, msg, primitive_px);
-}
-
-export function reedSolomonDecodeBm(k: number, n: number, recv: Uint8Array, primitive_px: Uint8Array): Uint8Array {
-    return getWasm().WasmCodingApi.reed_solomon_decode_bm(k, n, recv, primitive_px);
-}
-
 export function bchNewAutoJson(m: number, t: number): string {
     return getWasm().WasmCodingApi.bch_new_auto_json(m, t);
 }
@@ -185,5 +165,25 @@ export function gf2ParityCheckFromGeneratorMatrix(g_csv: string): string {
 
 export function gf2Syndrome(h_csv: string, r_bits: string): string {
     return getWasm().WasmCodingApi.gf2_syndrome(h_csv, r_bits);
+}
+
+export function hamming74Encode(bits4: string): string {
+    return getWasm().WasmCodingApi.hamming74_encode(bits4);
+}
+
+export function hamming74EncodeLen(bits4: string): number {
+    return getWasm().WasmCodingApi.hamming74_encode_len(bits4);
+}
+
+export function linearCodeGf5Third(u0: string, u1: string): string {
+    return getWasm().WasmCodingApi.linear_code_gf5_third(u0, u1);
+}
+
+export function reedSolomonEncode(k: number, n: number, msg: Uint8Array, primitive_px: Uint8Array): Uint8Array {
+    return getWasm().WasmCodingApi.reed_solomon_encode(k, n, msg, primitive_px);
+}
+
+export function reedSolomonDecodeBm(k: number, n: number, recv: Uint8Array, primitive_px: Uint8Array): Uint8Array {
+    return getWasm().WasmCodingApi.reed_solomon_decode_bm(k, n, recv, primitive_px);
 }
 

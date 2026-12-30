@@ -172,6 +172,93 @@ export class WasmBCHCode {
 }
 if (Symbol.dispose) WasmBCHCode.prototype[Symbol.dispose] = WasmBCHCode.prototype.free;
 
+export class WasmBayesianDataApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmBayesianDataApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmbayesiandataapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmbayesiandataapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmBayesianDataApi.prototype[Symbol.dispose] = WasmBayesianDataApi.prototype.free;
+
+export class WasmBayesianEmDataApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmBayesianEmDataApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmbayesianemdataapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmbayesianemdataapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmBayesianEmDataApi.prototype[Symbol.dispose] = WasmBayesianEmDataApi.prototype.free;
+
+export class WasmBayesianPrecisionDataApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmBayesianPrecisionDataApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmbayesianprecisiondataapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmbayesianprecisiondataapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmBayesianPrecisionDataApi.prototype[Symbol.dispose] = WasmBayesianPrecisionDataApi.prototype.free;
+
 export class WasmBernoulli {
     static __wrap(ptr) {
         ptr = ptr >>> 0;
@@ -1126,6 +1213,35 @@ export class WasmConcreteMathApi {
 }
 if (Symbol.dispose) WasmConcreteMathApi.prototype[Symbol.dispose] = WasmConcreteMathApi.prototype.free;
 
+export class WasmCountTableApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmCountTableApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmcounttableapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmcounttableapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmCountTableApi.prototype[Symbol.dispose] = WasmCountTableApi.prototype.free;
+
 export class WasmDirichlet {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -1212,6 +1328,35 @@ export class WasmExactMatrixApi {
     }
 }
 if (Symbol.dispose) WasmExactMatrixApi.prototype[Symbol.dispose] = WasmExactMatrixApi.prototype.free;
+
+export class WasmExactPolynomialApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmExactPolynomialApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmexactpolynomialapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmexactpolynomialapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmExactPolynomialApi.prototype[Symbol.dispose] = WasmExactPolynomialApi.prototype.free;
 
 export class WasmExponential {
     static __wrap(ptr) {
@@ -1663,6 +1808,35 @@ export class WasmGamma {
 }
 if (Symbol.dispose) WasmGamma.prototype[Symbol.dispose] = WasmGamma.prototype.free;
 
+export class WasmGoodnessOfFitApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmGoodnessOfFitApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmgoodnessoffitapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmgoodnessoffitapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmGoodnessOfFitApi.prototype[Symbol.dispose] = WasmGoodnessOfFitApi.prototype.free;
+
 export class WasmHamming74 {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -1819,6 +1993,64 @@ export class WasmKalmanFilter {
     }
 }
 if (Symbol.dispose) WasmKalmanFilter.prototype[Symbol.dispose] = WasmKalmanFilter.prototype.free;
+
+export class WasmKalmanSeriesApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmKalmanSeriesApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmkalmanseriesapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmkalmanseriesapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmKalmanSeriesApi.prototype[Symbol.dispose] = WasmKalmanSeriesApi.prototype.free;
+
+export class WasmKalmanStepApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmKalmanStepApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmkalmanstepapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmkalmanstepapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmKalmanStepApi.prototype[Symbol.dispose] = WasmKalmanStepApi.prototype.free;
 
 export class WasmLinalgApi {
     __destroy_into_raw() {
@@ -2707,6 +2939,35 @@ export class WasmLinalgApi {
 }
 if (Symbol.dispose) WasmLinalgApi.prototype[Symbol.dispose] = WasmLinalgApi.prototype.free;
 
+export class WasmLinearSystemApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmLinearSystemApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmlinearsystemapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmlinearsystemapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmLinearSystemApi.prototype[Symbol.dispose] = WasmLinearSystemApi.prototype.free;
+
 export class WasmLtiSystemsApi {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -3015,6 +3276,35 @@ export class WasmMarkov {
     }
 }
 if (Symbol.dispose) WasmMarkov.prototype[Symbol.dispose] = WasmMarkov.prototype.free;
+
+export class WasmMixtureDataApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmMixtureDataApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmmixturedataapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmmixturedataapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmMixtureDataApi.prototype[Symbol.dispose] = WasmMixtureDataApi.prototype.free;
 
 export class WasmMultinomial {
     __destroy_into_raw() {
@@ -3360,6 +3650,64 @@ export class WasmPolynomialSolver {
 }
 if (Symbol.dispose) WasmPolynomialSolver.prototype[Symbol.dispose] = WasmPolynomialSolver.prototype.free;
 
+export class WasmProportionApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmProportionApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmproportionapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmproportionapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmProportionApi.prototype[Symbol.dispose] = WasmProportionApi.prototype.free;
+
+export class WasmProportionPairApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmProportionPairApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmproportionpairapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmproportionpairapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmProportionPairApi.prototype[Symbol.dispose] = WasmProportionPairApi.prototype.free;
+
 export class WasmRational {
     static __wrap(ptr) {
         ptr = ptr >>> 0;
@@ -3670,6 +4018,93 @@ export class WasmReedSolomon {
     }
 }
 if (Symbol.dispose) WasmReedSolomon.prototype[Symbol.dispose] = WasmReedSolomon.prototype.free;
+
+export class WasmRegressionDataApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmRegressionDataApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmregressiondataapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmregressiondataapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmRegressionDataApi.prototype[Symbol.dispose] = WasmRegressionDataApi.prototype.free;
+
+export class WasmSampleGroupsApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmSampleGroupsApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmsamplegroupsapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmsamplegroupsapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmSampleGroupsApi.prototype[Symbol.dispose] = WasmSampleGroupsApi.prototype.free;
+
+export class WasmSamplePairApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmSamplePairApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmsamplepairapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmsamplepairapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmSamplePairApi.prototype[Symbol.dispose] = WasmSamplePairApi.prototype.free;
 
 export class WasmSignal {
     static __wrap(ptr) {
@@ -4551,6 +4986,35 @@ export class WasmSpectrum {
     }
 }
 if (Symbol.dispose) WasmSpectrum.prototype[Symbol.dispose] = WasmSpectrum.prototype.free;
+
+export class WasmStatSampleApi {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WasmStatSampleApiFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_wasmstatsampleapi_free(ptr, 0);
+    }
+    /**
+     * @returns {string}
+     */
+    toString() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.wasmstatsampleapi_toString(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) WasmStatSampleApi.prototype[Symbol.dispose] = WasmStatSampleApi.prototype.free;
 
 export class WasmStatisticsApi {
     __destroy_into_raw() {
@@ -6299,6 +6763,44 @@ export function arithmetic_sum(a0_value, d_value, n_value) {
 }
 
 /**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function bayesian_data_bayesian_estimation(value_value) {
+    const ret = wasm.bayesian_data_bayesian_estimation(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {number} max_iter
+ * @param {number} tol
+ * @returns {any}
+ */
+export function bayesian_em_data_bayesian_em(value_value, max_iter, tol) {
+    const ret = wasm.bayesian_em_data_bayesian_em(value_value, max_iter, tol);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function bayesian_precision_data_bayesian_estimation_with_precision(value_value) {
+    const ret = wasm.bayesian_precision_data_bayesian_estimation_with_precision(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * @param {number} k
  * @returns {any}
  */
@@ -6323,6 +6825,21 @@ export function cm_falling_factorial_poly(m) {
 export function cm_rising_factorial_poly(m) {
     const ret = wasm.cm_rising_factorial_poly(m);
     return ret;
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @returns {any}
+ */
+export function count_table_chisq_independence(value_value, tail) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.count_table_chisq_independence(value_value, ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
 }
 
 /**
@@ -6569,6 +7086,18 @@ export function exact_matrix_svd_symbolic(value_value) {
 }
 
 /**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function exact_polynomial_solve(value_value) {
+    const ret = wasm.exact_polynomial_solve(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * @param {any} dto_value
  * @returns {string}
  */
@@ -6598,6 +7127,72 @@ export function format_closed_form(dto_value) {
  */
 export function geometric_sum(r_value, n_value) {
     const ret = wasm.geometric_sum(r_value, n_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @returns {any}
+ */
+export function goodness_of_fit_chisq_gof(value_value, tail) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.goodness_of_fit_chisq_gof(value_value, ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function kalman_series_kalman_filter(value_value) {
+    const ret = wasm.kalman_series_kalman_filter(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function kalman_step_advance(value_value) {
+    const ret = wasm.kalman_step_advance(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function linear_system_ols_solve_linear_system(value_value) {
+    const ret = wasm.linear_system_ols_solve_linear_system(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {number} k
+ * @param {number} max_iter
+ * @param {number} tol
+ * @returns {any}
+ */
+export function mixture_data_gmm_fit(value_value, k, max_iter, tol) {
+    const ret = wasm.mixture_data_gmm_fit(value_value, k, max_iter, tol);
     if (ret[2]) {
         throw takeFromExternrefTable0(ret[1]);
     }
@@ -6950,6 +7545,38 @@ export function poly_sub_symbolic(a_csv, b_csv) {
     } finally {
         wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
     }
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @returns {any}
+ */
+export function proportion_pair_z_test_two_proportions(value_value, tail) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.proportion_pair_z_test_two_proportions(value_value, ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {number} p0
+ * @param {string} tail
+ * @param {number} alpha
+ * @returns {any}
+ */
+export function proportion_z_test_proportion(value_value, p0, tail, alpha) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.proportion_z_test_proportion(value_value, p0, ptr0, len0, alpha);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
 }
 
 /**
@@ -7546,6 +8173,171 @@ export function rational_matrix_zeros(rows, cols) {
 }
 
 /**
+ * @param {any} value_value
+ * @param {number} alpha
+ * @param {number} max_iter
+ * @param {number} tol
+ * @returns {any}
+ */
+export function regression_data_lasso_regression(value_value, alpha, max_iter, tol) {
+    const ret = wasm.regression_data_lasso_regression(value_value, alpha, max_iter, tol);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {number} alpha
+ * @param {number} max_iter
+ * @returns {any}
+ */
+export function regression_data_logistic_regression(value_value, alpha, max_iter) {
+    const ret = wasm.regression_data_logistic_regression(value_value, alpha, max_iter);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {number} alpha
+ * @returns {any}
+ */
+export function regression_data_ridge_regression(value_value, alpha) {
+    const ret = wasm.regression_data_ridge_regression(value_value, alpha);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @returns {any}
+ */
+export function sample_groups_kruskal_wallis(value_value, tail) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_groups_kruskal_wallis(value_value, ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @returns {any}
+ */
+export function sample_groups_one_way_anova(value_value, tail) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_groups_one_way_anova(value_value, ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @param {number} alpha
+ * @returns {any}
+ */
+export function sample_pair_f_test(value_value, tail, alpha) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_pair_f_test(value_value, ptr0, len0, alpha);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @param {boolean} continuity
+ * @returns {any}
+ */
+export function sample_pair_mann_whitney_u(value_value, tail, continuity) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_pair_mann_whitney_u(value_value, ptr0, len0, continuity);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @param {number} alpha
+ * @returns {any}
+ */
+export function sample_pair_pearson_correlation(value_value, tail, alpha) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_pair_pearson_correlation(value_value, ptr0, len0, alpha);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function sample_pair_simple_linear_regression(value_value) {
+    const ret = wasm.sample_pair_simple_linear_regression(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {boolean} pooled
+ * @param {string} tail
+ * @param {number} alpha
+ * @returns {any}
+ */
+export function sample_pair_two_sample_t_test(value_value, pooled, tail, alpha) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_pair_two_sample_t_test(value_value, pooled, ptr0, len0, alpha);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {string} tail
+ * @param {boolean} continuity
+ * @returns {any}
+ */
+export function sample_pair_wilcoxon_signed_rank(value_value, tail, continuity) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sample_pair_wilcoxon_signed_rank(value_value, ptr0, len0, continuity);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * @param {number} x
  * @param {number} y
  * @returns {number}
@@ -7660,6 +8452,35 @@ export function solve_recurrence(coeffs, initials, non_homogeneous_value) {
  */
 export function solve_recurrence_symbolic(coeffs_value, initials_value, non_homogeneous_value) {
     const ret = wasm.solve_recurrence_symbolic(coeffs_value, initials_value, non_homogeneous_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @returns {any}
+ */
+export function stat_sample_describe(value_value) {
+    const ret = wasm.stat_sample_describe(value_value);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * @param {any} value_value
+ * @param {number} mu0
+ * @param {string} tail
+ * @param {number} alpha
+ * @returns {any}
+ */
+export function stat_sample_one_sample_t_test(value_value, mu0, tail, alpha) {
+    const ptr0 = passStringToWasm0(tail, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.stat_sample_one_sample_t_test(value_value, mu0, ptr0, len0, alpha);
     if (ret[2]) {
         throw takeFromExternrefTable0(ret[1]);
     }
@@ -8493,6 +9314,15 @@ const WasmArithmeticCodeFinalization = (typeof FinalizationRegistry === 'undefin
 const WasmBCHCodeFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmbchcode_free(ptr >>> 0, 1));
+const WasmBayesianDataApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmbayesiandataapi_free(ptr >>> 0, 1));
+const WasmBayesianEmDataApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmbayesianemdataapi_free(ptr >>> 0, 1));
+const WasmBayesianPrecisionDataApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmbayesianprecisiondataapi_free(ptr >>> 0, 1));
 const WasmBernoulliFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmbernoulli_free(ptr >>> 0, 1));
@@ -8517,6 +9347,9 @@ const WasmCodingApiFinalization = (typeof FinalizationRegistry === 'undefined')
 const WasmConcreteMathApiFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmconcretemathapi_free(ptr >>> 0, 1));
+const WasmCountTableApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmcounttableapi_free(ptr >>> 0, 1));
 const WasmDirichletFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmdirichlet_free(ptr >>> 0, 1));
@@ -8526,6 +9359,9 @@ const WasmDtoFixtureApiFinalization = (typeof FinalizationRegistry === 'undefine
 const WasmExactMatrixApiFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmexactmatrixapi_free(ptr >>> 0, 1));
+const WasmExactPolynomialApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmexactpolynomialapi_free(ptr >>> 0, 1));
 const WasmExponentialFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmexponential_free(ptr >>> 0, 1));
@@ -8544,6 +9380,9 @@ const WasmFiniteFieldApiFinalization = (typeof FinalizationRegistry === 'undefin
 const WasmGammaFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmgamma_free(ptr >>> 0, 1));
+const WasmGoodnessOfFitApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmgoodnessoffitapi_free(ptr >>> 0, 1));
 const WasmHamming74Finalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmhamming74_free(ptr >>> 0, 1));
@@ -8559,9 +9398,18 @@ const WasmJonesCodeFinalization = (typeof FinalizationRegistry === 'undefined')
 const WasmKalmanFilterFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmkalmanfilter_free(ptr >>> 0, 1));
+const WasmKalmanSeriesApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmkalmanseriesapi_free(ptr >>> 0, 1));
+const WasmKalmanStepApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmkalmanstepapi_free(ptr >>> 0, 1));
 const WasmLinalgApiFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmlinalgapi_free(ptr >>> 0, 1));
+const WasmLinearSystemApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmlinearsystemapi_free(ptr >>> 0, 1));
 const WasmLtiSystemsApiFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmltisystemsapi_free(ptr >>> 0, 1));
@@ -8574,6 +9422,9 @@ const WasmMachineLearningApiFinalization = (typeof FinalizationRegistry === 'und
 const WasmMarkovFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmmarkov_free(ptr >>> 0, 1));
+const WasmMixtureDataApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmmixturedataapi_free(ptr >>> 0, 1));
 const WasmMultinomialFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmmultinomial_free(ptr >>> 0, 1));
@@ -8598,6 +9449,12 @@ const WasmPolynomialApiFinalization = (typeof FinalizationRegistry === 'undefine
 const WasmPolynomialSolverFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmpolynomialsolver_free(ptr >>> 0, 1));
+const WasmProportionApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmproportionapi_free(ptr >>> 0, 1));
+const WasmProportionPairApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmproportionpairapi_free(ptr >>> 0, 1));
 const WasmRationalFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmrational_free(ptr >>> 0, 1));
@@ -8613,6 +9470,15 @@ const WasmRecurrenceRelationFinalization = (typeof FinalizationRegistry === 'und
 const WasmReedSolomonFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmreedsolomon_free(ptr >>> 0, 1));
+const WasmRegressionDataApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmregressiondataapi_free(ptr >>> 0, 1));
+const WasmSampleGroupsApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmsamplegroupsapi_free(ptr >>> 0, 1));
+const WasmSamplePairApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmsamplepairapi_free(ptr >>> 0, 1));
 const WasmSignalFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmsignal_free(ptr >>> 0, 1));
@@ -8625,6 +9491,9 @@ const WasmSourceCodingApiFinalization = (typeof FinalizationRegistry === 'undefi
 const WasmSpectrumFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmspectrum_free(ptr >>> 0, 1));
+const WasmStatSampleApiFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_wasmstatsampleapi_free(ptr >>> 0, 1));
 const WasmStatisticsApiFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmstatisticsapi_free(ptr >>> 0, 1));

@@ -16,3 +16,9 @@
 - function: PolynomialApi::evaluate_expression
   inputs: ["diff(P)", "P=1,2,3"]
   expected: "2,6"
+- function: ExactPolynomialApi::solve
+  inputs: ['{"coefficients": ["1", "-2", "1"]}']
+  expected: '{"roots":[{"latex":"1","text":"1"},{"latex":"1","text":"1"}]}'
+- function: ExactPolynomialApi::solve
+  inputs: ['{"coefficients": ["6", "-5", "1"]}']
+  expected: '{"roots":[{"latex":"2","text":"2"},{"latex":"3","text":"3"}]}'

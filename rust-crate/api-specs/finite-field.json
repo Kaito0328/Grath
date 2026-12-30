@@ -94,18 +94,6 @@
       "dto_enabled": false
     },
     {
-      "name": "GFExt",
-      "crate_name": "finite-field",
-      "doc": "",
-      "fields": [
-        "px: Arc < Vec < F > >",
-        "coeffs: Vec < F >"
-      ],
-      "enum_variants": [],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
       "name": "GFExtStyle",
       "crate_name": "finite-field",
       "doc": "",
@@ -124,6 +112,18 @@
         "elem: & 'a GFExt < F >",
         "var: & 'static str",
         "style: GFExtStyle"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "GFExt",
+      "crate_name": "finite-field",
+      "doc": "",
+      "fields": [
+        "px: Arc < Vec < F > >",
+        "coeffs: Vec < F >"
       ],
       "enum_variants": [],
       "dto_candidate": false,

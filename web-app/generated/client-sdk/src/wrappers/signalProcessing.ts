@@ -21,34 +21,6 @@ function getWasm(): SignalProcessingModule {
     return wasm;
 }
 
-export function pitchHz(signal: Float64Array, sample_rate: number): number {
-    return getWasm().WasmSignalProcessingApi.pitch_hz(signal, sample_rate);
-}
-
-export function evaluateExpression(expression: string, definitions: string): string {
-    return getWasm().WasmSignalProcessingApi.evaluate_expression(expression, definitions);
-}
-
-export function convSimpleF64(x: Float64Array, h: Float64Array): Float64Array {
-    return getWasm().WasmSignalProcessingApi.conv_simple_f64(x, h);
-}
-
-export function convAutoF64(x: Float64Array, h: Float64Array): Float64Array {
-    return getWasm().WasmSignalProcessingApi.conv_auto_f64(x, h);
-}
-
-export function decimate(signal: Float64Array, factor: number): Float64Array {
-    return getWasm().WasmSignalProcessingApi.decimate(signal, factor);
-}
-
-export function expand(signal: Float64Array, factor: number): Float64Array {
-    return getWasm().WasmSignalProcessingApi.expand(signal, factor);
-}
-
-export function dftMagnitudes(signal: Float64Array, sample_rate: number): Float64Array {
-    return getWasm().WasmSignalProcessingApi.dft_magnitudes(signal, sample_rate);
-}
-
 export function designFirLowpassTaps(num_taps: number, normalized_cutoff: number, window_type: string, kaiser_beta: number): Float64Array {
     return getWasm().WasmSignalProcessingApi.design_fir_lowpass_taps(num_taps, normalized_cutoff, window_type, kaiser_beta);
 }
@@ -75,6 +47,34 @@ export function iirChebyshev1ApplyF64(x: Float64Array, fs: number, order: number
 
 export function iirChebyshev2ApplyF64(x: Float64Array, fs: number, order: number, stopband_atten_db: number, spec: string, f1_hz: number, f2_hz: number): Float64Array {
     return getWasm().WasmSignalProcessingApi.iir_chebyshev2_apply_f64(x, fs, order, stopband_atten_db, spec, f1_hz, f2_hz);
+}
+
+export function pitchHz(signal: Float64Array, sample_rate: number): number {
+    return getWasm().WasmSignalProcessingApi.pitch_hz(signal, sample_rate);
+}
+
+export function evaluateExpression(expression: string, definitions: string): string {
+    return getWasm().WasmSignalProcessingApi.evaluate_expression(expression, definitions);
+}
+
+export function convSimpleF64(x: Float64Array, h: Float64Array): Float64Array {
+    return getWasm().WasmSignalProcessingApi.conv_simple_f64(x, h);
+}
+
+export function convAutoF64(x: Float64Array, h: Float64Array): Float64Array {
+    return getWasm().WasmSignalProcessingApi.conv_auto_f64(x, h);
+}
+
+export function decimate(signal: Float64Array, factor: number): Float64Array {
+    return getWasm().WasmSignalProcessingApi.decimate(signal, factor);
+}
+
+export function expand(signal: Float64Array, factor: number): Float64Array {
+    return getWasm().WasmSignalProcessingApi.expand(signal, factor);
+}
+
+export function dftMagnitudes(signal: Float64Array, sample_rate: number): Float64Array {
+    return getWasm().WasmSignalProcessingApi.dft_magnitudes(signal, sample_rate);
 }
 
 export function imageConvolve2DSimpleF32(data: Float32Array, width: number, height: number, kernel: Float32Array, kernel_width: number, kernel_height: number, border_mode: string, border_constant: number): Float32Array {

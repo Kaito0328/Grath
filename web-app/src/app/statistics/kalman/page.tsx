@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { runKalmanFilterStep } from "@my-project/client-sdk";
-import { ensureClientSdkReady } from "../../../shared/wasm/ensureClientSdkReady";
+import { advanceKalman, parseRow, type Step } from "../../../features/statistics/services/kalman";
+import { statisticsErrorToDisplayMessage } from "../../../features/statistics/config/errorCodeMessages";
+import { tryParseAppErrorMessage } from "../../../shared/errors/appError";
 import { Page } from "../../../design/layouts/Page";
 import { AppMenu } from "../../../shared/nav/AppMenu";
 import { ThemeSwitcher } from "../../../design/features/ThemeSwitcher";
@@ -14,16 +15,6 @@ import { Input } from "../../../design/baseComponents/Input";
 import { Select } from "../../../design/baseComponents/Select";
 
 type Matrix = number[][];
-type Step = {
-  predicted_state: number[];
-  predicted_covariance: Matrix;
-  innovation: number[];
-  innovation_covariance: Matrix;
-  kalman_gain: Matrix;
-  filtered_state: number[];
-  filtered_covariance: Matrix;
-  z: number[];
-};
 
 const labels = [
   "初期状態 x",
@@ -35,18 +26,9 @@ const labels = [
   "観測列 z",
 ];
 const defaults = ["0", "4", "1", "1", "0.15", "1", "0.8;2.2;1.4;3.1;2.6;4.2"];
-const csv = (a: Matrix) => a.map((row) => row.join(",")).join(";");
 const format = (v: number[]) => v.map((x) => x.toFixed(3)).join(", ");
 const dot = (a: number[], b: number[]) =>
   a.reduce((sum, x, i) => sum + x * b[i], 0);
-function parse(row: string) {
-  return row.split(",").map((x) => {
-    if (!x.trim() || !Number.isFinite(Number(x)))
-      throw Error("数値を入力してください");
-    return Number(x);
-  });
-}
-
 function History({ steps, h }: { steps: Step[]; h: Matrix }) {
   const [axis, setAxis] = useState(0);
   const n = steps[0].filtered_state.length;
@@ -218,33 +200,11 @@ export default function KalmanPage() {
   async function advance(all: boolean) {
     setBusy(true);
     try {
-      if (rows.length > 1000)
-        throw Error("観測列は1000行以内で指定してください");
-      inputs.forEach((value) => value.split(";").forEach(parse));
-      await ensureClientSdkReady();
-      const [x, p, f, h, q, r] = inputs;
-      const next = [...steps];
-      for (const row of rows.slice(
-        steps.length,
-        all ? undefined : steps.length + 1,
-      )) {
-        const prev = next.at(-1);
-        const raw = runKalmanFilterStep(
-          prev ? prev.filtered_state.join(",") : x,
-          prev ? csv(prev.filtered_covariance) : p,
-          f,
-          h,
-          q,
-          r,
-          row,
-        );
-        if (raw.includes("null")) throw Error("数値が発散しました");
-        next.push({ ...JSON.parse(raw), z: parse(row) });
-      }
-      setSteps(next);
+      setSteps(await advanceKalman(inputs, steps, all));
       setError("");
     } catch (e) {
-      setError(String(e));
+      const message = e instanceof Error ? e.message : String(e);
+      setError(tryParseAppErrorMessage(message) ? statisticsErrorToDisplayMessage(e) : message);
     } finally {
       setBusy(false);
     }
@@ -307,7 +267,7 @@ export default function KalmanPage() {
         </View>
         {error && <Text>{error}</Text>}
         {steps.length > 0 && (
-          <History steps={steps} h={inputs[3].split(";").map(parse)} />
+          <History steps={steps} h={inputs[3].split(";").map(parseRow)} />
         )}
       </Stack>
     </Page>

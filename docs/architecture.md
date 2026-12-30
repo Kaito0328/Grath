@@ -41,3 +41,12 @@ Rust API → Inspector の spec → WASM と SDK → 画面の順に確認する
 生成済み SDK は直接編集しない。手書き互換 API の編集元は [SDK の管理範囲](client-sdk-boundary.md) を参照する。
 
 実装の手順は [新クレート追加手順](adding-a-crate-e2e.md)、検証の選び方は [テストと CI](testing.md) にまとめている。
+
+## 計算ライブラリ内の分割
+
+- 統計では `statistics/src/api` が入力、結果 DTO、従来の文字列 API を扱う。検定は `hypothesis`、回帰・推定・フィルタは `modeling` に置く。結果を追加するときは `api/results.rs` の変換を確認する。
+- 多項式では `polynomial/src/solver` が有理係数の解法、`solver_numeric` が数値解法を担当する。有理根の探索は `rational_root.rs` を部分分数分解と共有する。
+- 線形代数の数値計算は `linalg/src/matrix/numerical` 以下で固有値分解と特異値分解に分かれる。Schur 分解や二重対角化などの中間処理は各分解の配下に置く。
+- 制御系では `lti-systems/src/plot` が軸、表示設定、Bode 線図、Nyquist 線図などを担当する。ブロック図の配置は `diagram/layout.rs`、共通する XML エスケープは `svg.rs` に置く。
+
+既存のモジュールから公開している関数や型は分割後も同じパスで利用できるようにする。子モジュールにだけ必要な関数は非公開にし、親や兄弟から必要な場合は `pub(super)` を使う。

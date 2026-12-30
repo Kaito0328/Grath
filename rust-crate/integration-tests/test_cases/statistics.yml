@@ -158,3 +158,39 @@
 - function: StatisticsApi::run_kalman_filter_step
   inputs: ["0","1","1","1","0","1","2"]
   expected: '{"filtered_covariance":[[0.5]],"filtered_state":[1.0],"innovation":[2.0],"innovation_covariance":[[2.0]],"kalman_gain":[[0.5]],"predicted_covariance":[[1.0]],"predicted_state":[0.0]}'
+- function: StatSampleApi::describe
+  inputs: ['{"data": [1.0, 2.0, 3.0]}']
+  expected: '{"mean":2.0,"median":2.0,"variance":1.0,"std_dev":1.0,"skewness":0.0,"kurtosis":-1.5,"range":2.0,"q1":1.5,"q3":2.5,"iqr":1.0,"n":3}'
+- function: SamplePairApi::simple_linear_regression
+  inputs: ['{"x": [1.0, 2.0, 3.0], "y": [2.0, 4.0, 6.0]}']
+  expected: '{"intercept":-8.881784197001252e-16,"slope":2.000000000000001,"r_squared":1.0,"coefficients":[-8.881784197001252e-16,2.000000000000001],"residuals":[0.0,-8.881784197001252e-16,-1.7763568394002505e-15]}'
+- function: LinearSystemApi::ols_solve_linear_system
+  inputs: ['{"a": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]], "b": [1.0, 2.0, 3.0]}']
+  expected: '{"coefficients":[1.0000000000000007,0.9999999999999993],"residuals":[-6.661338147750939e-16,0.0,8.881784197001252e-16]}'
+- function: RegressionDataApi::ridge_regression
+  inputs: ['{"x": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0], [1.0, 3.0]], "y": [1.0, 3.0, 5.0, 7.0]}', "0.1"]
+  expected: '{"coefficients":[0.9990039692568391,1.998999013880011],"residuals":[0.0009960307431609028,0.001997016863149792,0.0029980029831389032,0.00399898910312757]}'
+- function: RegressionDataApi::lasso_regression
+  inputs: ['{"x": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0], [1.0, 3.0]], "y": [1.0, 3.0, 5.0, 7.0]}', "0.1", "1000", "0.000001"]
+  expected: '{"coefficients":[0.9600014030235171,2.009999398704207],"residuals":[0.03999859697648289,0.02999919827227604,0.019999799568068966,0.010000400863861891]}'
+- function: RegressionDataApi::logistic_regression
+  inputs: ['{"x": [[0.0], [1.0], [2.0], [3.0]], "y": [0.0, 0.0, 1.0, 1.0]}', "0.1", "5000"]
+  expected: '{"coefficients":[-12.84006769362724,8.718844289334482],"probabilities":[2.6523345435182076e-6,0.015965616399251096,0.9900247299259899,0.9999983528545878],"predictions":[0.0,0.0,1.0,1.0]}'
+- function: KalmanSeriesApi::kalman_filter
+  inputs: ['{"initial_x": [0.0, 1.0], "initial_p": [[1.0, 0.0], [0.0, 1.0]], "f": [[1.0, 1.0], [0.0, 1.0]], "h": [[1.0, 0.0]], "q": [[0.001, 0.0], [0.0, 0.001]], "r": [[0.1]], "observations": [[1.0], [2.0], [3.0]]}']
+  expected: '{"states":[[1.0,1.0],[2.0,1.0],[3.0,1.0]],"covariance_diagonals":[[0.09524036173250833,0.5250361732508328],[0.087752142063493,0.12441905920594712],[0.07794644557547738,0.04194333808749254]]}'
+- function: MixtureDataApi::gmm_fit
+  inputs: ['{"data": [[-0.1], [0.0], [0.2], [9.8], [10.0], [10.2]]}', "2", "100", "0.000001"]
+  expected: '{"weights":[0.5,0.5],"means":[[0.03333333333333333],[10.0]],"covariance_diagonals":[[0.015556555555555558],[0.026667666666666482]],"assignments":[0,0,0,1,1,1],"log_likelihood":-0.9909967367134296}'
+- function: BayesianDataApi::bayesian_estimation
+  inputs: ['{"y": [1.0, 2.0, 3.0], "h": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]], "prior_mean": [0.0, 0.0], "prior_cov": [[1.0, 0.0], [0.0, 1.0]], "noise_cov": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}']
+  expected: '{"posterior_mean":[0.8,0.9333333333333333],"posterior_covariance":[[0.4,-0.2],[-0.2,0.26666666666666666]]}'
+- function: BayesianPrecisionDataApi::bayesian_estimation_with_precision
+  inputs: ['{"y": [1.0, 2.0, 3.0], "h": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]], "prior_mean": [0.0, 0.0], "prior_precision": [[1.0, 0.0], [0.0, 1.0]], "noise_cov": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}']
+  expected: '{"posterior_mean":[0.8,0.9333333333333333],"posterior_covariance":[[0.4,-0.2],[-0.2,0.26666666666666666]]}'
+- function: BayesianEmDataApi::bayesian_em
+  inputs: ['{"y": [1.0, 2.0, 3.0], "h": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]]}', "100", "0.000001"]
+  expected: '{"prior_mean":[0.9999999999996314,0.999999999999996],"prior_covariance":[[9.312953289333948e-11,-5.580526706529417e-11],[-5.580526706529417e-11,5.580528549138332e-11]],"noise_covariance":[[1e-8,1.2441421942681818e-11,-6.160333745749568e-12],[1.2441421942681818e-11,1e-8,1.2441434226741252e-11],[-6.160333745749568e-12,1.2441434226741252e-11,1e-8]]}'
+- function: KalmanStepApi::advance
+  inputs: ['{"state":[0],"covariance":[[1]],"f":[[1]],"h":[[1]],"q":[[0]],"r":[[1]],"observation":[2]}']
+  expected: '{"filtered_covariance":[[0.5]],"filtered_state":[1.0],"innovation":[2.0],"innovation_covariance":[[2.0]],"kalman_gain":[[0.5]],"predicted_covariance":[[1.0]],"predicted_state":[0.0]}'

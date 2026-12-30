@@ -12,17 +12,11 @@ impl GrathCrateApi for PolynomialApi {
 impl PolynomialApi {
     /// Coefficients in ascending order. Preserve multiplicity and exact root formatting.
     pub fn solve_rational(coeffs: String) -> std::result::Result<String, String> {
-        let values = coeffs
-            .split(',')
-            .map(|s| s.trim().parse::<algebraic::rational::Rational>())
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(|e| e.to_string())?;
-        let roots = crate::solver::PolynomialSolver::solve_rational(values);
-        let output: Vec<_> = roots
-            .iter()
-            .map(|root| serde_json::json!({"text": root.to_string(), "latex": root.to_latex()}))
-            .collect();
-        serde_json::to_string(&output).map_err(|e| e.to_string())
+        let input = ExactPolynomialValue {
+            coefficients: coeffs.split(',').map(String::from).collect(),
+        };
+        let result = ExactPolynomialApi::solve(input)?;
+        serde_json::to_string(&result.roots).map_err(|e| e.to_string())
     }
 
     pub fn evaluate_expression(
@@ -100,4 +94,48 @@ fn parse_symbolic_coeffs(
     raw.split(',')
         .map(|s| s.trim().parse::<SymbolicExpr>())
         .collect()
+}
+
+use common::prelude::{GrathDto, GrathTypeApi};
+
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+pub struct ExactPolynomialValue {
+    /// 定数項から昇べき順。分数を丸めずに渡す。
+    pub coefficients: Vec<String>,
+}
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+pub struct FormattedRoot {
+    pub latex: String,
+    pub text: String,
+}
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+pub struct PolynomialRoots {
+    pub roots: Vec<FormattedRoot>,
+}
+impl GrathDto for ExactPolynomialValue {}
+impl GrathDto for FormattedRoot {}
+impl GrathDto for PolynomialRoots {}
+
+pub struct ExactPolynomialApi;
+impl GrathTypeApi for ExactPolynomialApi {
+    type Target = ExactPolynomialValue;
+    const TS_NAME: &'static str = "ExactPolynomial";
+}
+impl ExactPolynomialApi {
+    pub fn solve(value: ExactPolynomialValue) -> std::result::Result<PolynomialRoots, String> {
+        let values = value
+            .coefficients
+            .iter()
+            .map(|s| s.trim().parse::<algebraic::rational::Rational>())
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+        let roots = crate::solver::PolynomialSolver::solve_rational(values)
+            .into_iter()
+            .map(|root| FormattedRoot {
+                text: root.to_string(),
+                latex: root.to_latex(),
+            })
+            .collect();
+        Ok(PolynomialRoots { roots })
+    }
 }

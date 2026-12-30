@@ -84,6 +84,23 @@ impl WasmPolynomialApi {
 }
 
 #[wasm_bindgen]
+pub struct WasmExactPolynomialApi(pub(crate) ExactPolynomialApi);
+
+impl WasmExactPolynomialApi {
+    pub fn inner(&self) -> &ExactPolynomialApi {
+        &self.0
+    }
+}
+
+#[wasm_bindgen]
+impl WasmExactPolynomialApi {
+    #[wasm_bindgen(js_name = toString)]
+    pub fn to_string(&self) -> String {
+        stringify!(ExactPolynomialApi).to_string()
+    }
+}
+
+#[wasm_bindgen]
 pub struct WasmPolynomialSolver(pub(crate) PolynomialSolver);
 
 impl WasmPolynomialSolver {
@@ -116,4 +133,13 @@ impl WasmPolynomialApi {
         PolynomialApi::find_roots_symbolic_expr(coeffs)
             .map_err(|e| js_error_from_to_app_error(e, None))
     }
+}
+
+// --- Type API boundary functions ---
+#[wasm_bindgen]
+pub fn exact_polynomial_solve(value_value: JsValue) -> std::result::Result<JsValue, JsError> {
+    let value: ExactPolynomialValue =
+        serde_wasm_bindgen::from_value(value_value).map_err(|e| JsError::new(&e.to_string()))?;
+    let out = ExactPolynomialApi::solve(value).map_err(|e| js_error_from_to_app_error(e, None))?;
+    serde_wasm_bindgen::to_value(&out).map_err(|e| JsError::new(&e.to_string()))
 }

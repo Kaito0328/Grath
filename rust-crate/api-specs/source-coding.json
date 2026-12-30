@@ -1,6 +1,52 @@
 {
   "structs": [
     {
+      "name": "ArithmeticBitstreamError",
+      "crate_name": "source-coding",
+      "doc": "",
+      "fields": [
+        "NonAsciiInput",
+        "EmptyInput",
+        "InvalidMagic",
+        "UnsupportedVersion",
+        "Truncated",
+        "DecodeError",
+        "ProbabilityError"
+      ],
+      "enum_variants": [
+        {
+          "name": "NonAsciiInput",
+          "fields": "Unit"
+        },
+        {
+          "name": "EmptyInput",
+          "fields": "Unit"
+        },
+        {
+          "name": "InvalidMagic",
+          "fields": "Unit"
+        },
+        {
+          "name": "UnsupportedVersion",
+          "fields": "Unit"
+        },
+        {
+          "name": "Truncated",
+          "fields": "Unit"
+        },
+        {
+          "name": "DecodeError",
+          "fields": "Unit"
+        },
+        {
+          "name": "ProbabilityError",
+          "fields": "Unit"
+        }
+      ],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
       "name": "SymbolPr",
       "crate_name": "source-coding",
       "doc": "",
@@ -57,52 +103,6 @@
       "dto_enabled": false
     },
     {
-      "name": "ArithmeticBitstreamError",
-      "crate_name": "source-coding",
-      "doc": "",
-      "fields": [
-        "NonAsciiInput",
-        "EmptyInput",
-        "InvalidMagic",
-        "UnsupportedVersion",
-        "Truncated",
-        "DecodeError",
-        "ProbabilityError"
-      ],
-      "enum_variants": [
-        {
-          "name": "NonAsciiInput",
-          "fields": "Unit"
-        },
-        {
-          "name": "EmptyInput",
-          "fields": "Unit"
-        },
-        {
-          "name": "InvalidMagic",
-          "fields": "Unit"
-        },
-        {
-          "name": "UnsupportedVersion",
-          "fields": "Unit"
-        },
-        {
-          "name": "Truncated",
-          "fields": "Unit"
-        },
-        {
-          "name": "DecodeError",
-          "fields": "Unit"
-        },
-        {
-          "name": "ProbabilityError",
-          "fields": "Unit"
-        }
-      ],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
       "name": "EliasListBitstreamError",
       "crate_name": "source-coding",
       "doc": "",
@@ -141,18 +141,6 @@
           }
         }
       ],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
-      "name": "HuffmanCode",
-      "crate_name": "source-coding",
-      "doc": "",
-      "fields": [
-        "codes: HashMap < Symbol , Vec < u8 > >",
-        "decode_table: HashMap < (usize , u64) , Symbol >"
-      ],
-      "enum_variants": [],
       "dto_candidate": false,
       "dto_enabled": false
     },
@@ -198,6 +186,18 @@
       "dto_enabled": false
     },
     {
+      "name": "HuffmanCode",
+      "crate_name": "source-coding",
+      "doc": "",
+      "fields": [
+        "codes: HashMap < Symbol , Vec < u8 > >",
+        "decode_table: HashMap < (usize , u64) , Symbol >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
       "name": "SymbolsPr",
       "crate_name": "source-coding",
       "doc": "",
@@ -216,19 +216,6 @@
       "fields": [
         "q: usize",
         "symbols_pr: SymbolsPr"
-      ],
-      "enum_variants": [],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
-      "name": "JonesCode",
-      "crate_name": "source-coding",
-      "doc": "",
-      "fields": [
-        "alphabet: Alphabet",
-        "cum: HashMap < Symbol , (u64 , u64) >",
-        "total: u64"
       ],
       "enum_variants": [],
       "dto_candidate": false,
@@ -281,6 +268,19 @@
       "dto_enabled": false
     },
     {
+      "name": "JonesCode",
+      "crate_name": "source-coding",
+      "doc": "",
+      "fields": [
+        "alphabet: Alphabet",
+        "cum: HashMap < Symbol , (u64 , u64) >",
+        "total: u64"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
       "name": "SourceCodingApi",
       "crate_name": "source-coding",
       "doc": "",
@@ -290,32 +290,20 @@
       "dto_enabled": false
     },
     {
-      "name": "Lz78Code",
-      "crate_name": "source-coding",
-      "doc": "",
-      "fields": [],
-      "enum_variants": [],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
-      "name": "Lz78BitstreamError",
+      "name": "Lz78HuffmanError",
       "crate_name": "source-coding",
       "doc": "",
       "fields": [
         "NonAsciiInput",
-        "Truncated",
         "InvalidMagic",
         "UnsupportedVersion",
+        "Truncated",
+        "Huffman(String)",
         "DecodeError"
       ],
       "enum_variants": [
         {
           "name": "NonAsciiInput",
-          "fields": "Unit"
-        },
-        {
-          "name": "Truncated",
           "fields": "Unit"
         },
         {
@@ -325,6 +313,18 @@
         {
           "name": "UnsupportedVersion",
           "fields": "Unit"
+        },
+        {
+          "name": "Truncated",
+          "fields": "Unit"
+        },
+        {
+          "name": "Huffman",
+          "fields": {
+            "Unnamed": [
+              "String"
+            ]
+          }
         },
         {
           "name": "DecodeError",
@@ -371,20 +371,32 @@
       "dto_enabled": false
     },
     {
-      "name": "Lz78HuffmanError",
+      "name": "Lz78Code",
+      "crate_name": "source-coding",
+      "doc": "",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "Lz78BitstreamError",
       "crate_name": "source-coding",
       "doc": "",
       "fields": [
         "NonAsciiInput",
+        "Truncated",
         "InvalidMagic",
         "UnsupportedVersion",
-        "Truncated",
-        "Huffman(String)",
         "DecodeError"
       ],
       "enum_variants": [
         {
           "name": "NonAsciiInput",
+          "fields": "Unit"
+        },
+        {
+          "name": "Truncated",
           "fields": "Unit"
         },
         {
@@ -394,18 +406,6 @@
         {
           "name": "UnsupportedVersion",
           "fields": "Unit"
-        },
-        {
-          "name": "Truncated",
-          "fields": "Unit"
-        },
-        {
-          "name": "Huffman",
-          "fields": {
-            "Unnamed": [
-              "String"
-            ]
-          }
         },
         {
           "name": "DecodeError",

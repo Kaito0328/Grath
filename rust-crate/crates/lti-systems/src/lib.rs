@@ -10,6 +10,7 @@ pub mod plot;
 mod responses;
 mod sampling;
 pub mod statespace;
+mod svg;
 pub mod symbolic;
 pub mod transfer; // deprecated placeholder
 pub mod zpk;

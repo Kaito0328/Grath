@@ -35,7 +35,14 @@ fn write_file(path: &Path, content: &str) -> Result<()> {
 /// Generates a high-level, JS-value-only API for a given crate.
 pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str) -> Result<()> {
     // The legacy class template requires DTO definitions from the wrapper.
-    if !crate::ts_gen::uses_legacy_dto(report) && !report.structs.iter().any(|s| s.dto_enabled) {
+    let legacy = crate::ts_gen::uses_legacy_dto(report);
+    let enabled = report.structs.iter().filter(|s| {
+        s.dto_candidate
+            && (legacy || s.dto_enabled)
+            && !s.name.ends_with("Error")
+            && s.name != "Token"
+    });
+    if enabled.clone().next().is_none() {
         return Ok(());
     }
     let api_class_path = Path::new(output_dir).join(format!("{}Api.ts", target_crate));
@@ -47,10 +54,7 @@ pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str)
     let mut known_structs = std::collections::HashSet::new();
     let mut prefixes = Vec::new();
 
-    for s in report.structs.iter().filter(|s| s.dto_candidate) {
-        if s.name.ends_with("Error") || s.name == "Token" {
-            continue;
-        }
+    for s in enabled.clone() {
         known_structs.insert(s.name.clone());
         prefixes.push((s.name.to_case(convert_case::Case::Camel), s.name.clone()));
     }
@@ -106,19 +110,16 @@ pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str)
     struct SData {
         name: String,
         camel_name: String,
+        ts_dto_name: String,
         has_format: bool,
         static_methods: Vec<Meth>,
         instance_methods: Vec<Meth>,
     }
 
-    for s in report.structs.iter().filter(|s| s.dto_candidate) {
-        if s.name.ends_with("Error") || s.name == "Token" {
-            continue;
-        }
-
+    for s in enabled {
         let s_camel = s.name.to_case(convert_case::Case::Camel);
         let dto_name = format!("{}DTO", s.name);
-        let ts_dto_name = format!("W.{}Dto", s.name);
+        let ts_dto_name = format!("W.{}", crate::ts_gen::dto_ts_name(&s.name));
 
         let mut static_methods = Vec::new();
         let mut instance_methods = Vec::new();
@@ -278,6 +279,7 @@ pub fn generate_ts_api(report: &ApiReport, output_dir: &str, target_crate: &str)
         structs.push(SData {
             name: s.name.clone(),
             camel_name: s_camel,
+            ts_dto_name,
             has_format,
             static_methods,
             instance_methods,

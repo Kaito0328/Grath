@@ -33,6 +33,27 @@ export class WasmBCHCode {
     toString(): string;
 }
 
+export class WasmBayesianDataApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmBayesianEmDataApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmBayesianPrecisionDataApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
 export class WasmBernoulli {
     private constructor();
     free(): void;
@@ -134,6 +155,13 @@ export class WasmConcreteMathApi {
     toString(): string;
 }
 
+export class WasmCountTableApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
 export class WasmDirichlet {
     private constructor();
     free(): void;
@@ -149,6 +177,13 @@ export class WasmDtoFixtureApi {
 }
 
 export class WasmExactMatrixApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmExactPolynomialApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
@@ -212,6 +247,13 @@ export class WasmGamma {
     toString(): string;
 }
 
+export class WasmGoodnessOfFitApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
 export class WasmHamming74 {
     private constructor();
     free(): void;
@@ -246,6 +288,20 @@ export class WasmKalmanFilter {
     free(): void;
     [Symbol.dispose](): void;
     predict(): void;
+    toString(): string;
+}
+
+export class WasmKalmanSeriesApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmKalmanStepApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
     toString(): string;
 }
 
@@ -290,6 +346,13 @@ export class WasmLinalgApi {
     toString(): string;
 }
 
+export class WasmLinearSystemApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
 export class WasmLtiSystemsApi {
     private constructor();
     free(): void;
@@ -320,6 +383,13 @@ export class WasmMachineLearningApi {
 }
 
 export class WasmMarkov {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmMixtureDataApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
@@ -387,6 +457,20 @@ export class WasmPolynomialSolver {
     toString(): string;
 }
 
+export class WasmProportionApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmProportionPairApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
 export class WasmRational {
     private constructor();
     free(): void;
@@ -433,6 +517,27 @@ export class WasmRecurrenceRelation {
 }
 
 export class WasmReedSolomon {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmRegressionDataApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmSampleGroupsApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    toString(): string;
+}
+
+export class WasmSamplePairApi {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
@@ -515,6 +620,13 @@ export class WasmSpectrum {
     sample_rate(): number;
     save_svg_magnitude_db(path: string, width: number, height: number): void;
     save_svg_magnitude_db_with_axes(path: string, width: number, height: number, label: string): void;
+    toString(): string;
+}
+
+export class WasmStatSampleApi {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
     toString(): string;
 }
 
@@ -640,11 +752,19 @@ export function arith_geom_sum(a0_value: any, d_value: any, r_value: any, n_valu
 
 export function arithmetic_sum(a0_value: any, d_value: any, n_value: any): any;
 
+export function bayesian_data_bayesian_estimation(value_value: any): any;
+
+export function bayesian_em_data_bayesian_em(value_value: any, max_iter: number, tol: number): any;
+
+export function bayesian_precision_data_bayesian_estimation_with_precision(value_value: any): any;
+
 export function cm_binom_x_plus_k_choose_k_poly(k: number): any;
 
 export function cm_falling_factorial_poly(m: number): any;
 
 export function cm_rising_factorial_poly(m: number): any;
+
+export function count_table_chisq_independence(value_value: any, tail: string): any;
 
 export function discrete_diff(poly_coeffs: any[]): any;
 
@@ -684,9 +804,21 @@ export function exact_matrix_qr_symbolic(value_value: any): any;
 
 export function exact_matrix_svd_symbolic(value_value: any): any;
 
+export function exact_polynomial_solve(value_value: any): any;
+
 export function format_closed_form(dto_value: any): string;
 
 export function geometric_sum(r_value: any, n_value: any): any;
+
+export function goodness_of_fit_chisq_gof(value_value: any, tail: string): any;
+
+export function kalman_series_kalman_filter(value_value: any): any;
+
+export function kalman_step_advance(value_value: any): any;
+
+export function linear_system_ols_solve_linear_system(value_value: any): any;
+
+export function mixture_data_gmm_fit(value_value: any, k: number, max_iter: number, tol: number): any;
 
 export function numeric_matrix_eigen(value_value: any): any;
 
@@ -721,6 +853,10 @@ export function poly_sub_numeric(a: Float64Array, b: Float64Array): Float64Array
 export function poly_sub_rational(a_csv: string, b_csv: string): string;
 
 export function poly_sub_symbolic(a_csv: string, b_csv: string): string;
+
+export function proportion_pair_z_test_two_proportions(value_value: any, tail: string): any;
+
+export function proportion_z_test_proportion(value_value: any, p0: number, tail: string, alpha: number): any;
 
 export function rationalCheckedAddDto(a_value: any, b_value: any): any;
 
@@ -794,6 +930,28 @@ export function rational_matrix_transpose(a: string): string;
 
 export function rational_matrix_zeros(rows: number, cols: number): string;
 
+export function regression_data_lasso_regression(value_value: any, alpha: number, max_iter: number, tol: number): any;
+
+export function regression_data_logistic_regression(value_value: any, alpha: number, max_iter: number): any;
+
+export function regression_data_ridge_regression(value_value: any, alpha: number): any;
+
+export function sample_groups_kruskal_wallis(value_value: any, tail: string): any;
+
+export function sample_groups_one_way_anova(value_value: any, tail: string): any;
+
+export function sample_pair_f_test(value_value: any, tail: string, alpha: number): any;
+
+export function sample_pair_mann_whitney_u(value_value: any, tail: string, continuity: boolean): any;
+
+export function sample_pair_pearson_correlation(value_value: any, tail: string, alpha: number): any;
+
+export function sample_pair_simple_linear_regression(value_value: any): any;
+
+export function sample_pair_two_sample_t_test(value_value: any, pooled: boolean, tail: string, alpha: number): any;
+
+export function sample_pair_wilcoxon_signed_rank(value_value: any, tail: string, continuity: boolean): any;
+
 export function sf_beta(x: number, y: number): number;
 
 export function sf_erf(z: number): number;
@@ -813,6 +971,10 @@ export function solve_polynomial_symbolic(coeffs_csv: string): any;
 export function solve_recurrence(coeffs: Float64Array, initials: Float64Array, non_homogeneous_value: any): any;
 
 export function solve_recurrence_symbolic(coeffs_value: any, initials_value: any, non_homogeneous_value: any): any;
+
+export function stat_sample_describe(value_value: any): any;
+
+export function stat_sample_one_sample_t_test(value_value: any, mu0: number, tail: string, alpha: number): any;
 
 export function symbolicComplexAddDto(a_value: any, b_value: any): any;
 

@@ -24,6 +24,113 @@ describe('statistics wasm integration', () => {
     statistics.setWasmFromWasmLib(wasm);
   });
 
+  describe('BayesianDataApi::bayesian_estimation', () => {
+    it('case 1', () => {
+      const receiver = statistics.BayesianData.fromDto({"y": [1.0, 2.0, 3.0], "h": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]], "prior_mean": [0.0, 0.0], "prior_cov": [[1.0, 0.0], [0.0, 1.0]], "noise_cov": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]});
+      const result = receiver.bayesianEstimation();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"posterior_mean\":[0.8,0.9333333333333333],\"posterior_covariance\":[[0.4,-0.2],[-0.2,0.26666666666666666]]}")));
+    });
+  });
+
+  describe('BayesianEmDataApi::bayesian_em', () => {
+    it('case 1', () => {
+      const receiver = statistics.BayesianEmData.fromDto({"y": [1.0, 2.0, 3.0], "h": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]]});
+      const arg1 = 100;
+      const arg2 = 0.000001;
+      const result = receiver.bayesianEm(arg1, arg2);
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"prior_mean\":[0.9999999999996314,0.999999999999996],\"prior_covariance\":[[9.312953289333948e-11,-5.580526706529417e-11],[-5.580526706529417e-11,5.580528549138332e-11]],\"noise_covariance\":[[1e-8,1.2441421942681818e-11,-6.160333745749568e-12],[1.2441421942681818e-11,1e-8,1.2441434226741252e-11],[-6.160333745749568e-12,1.2441434226741252e-11,1e-8]]}")));
+    });
+  });
+
+  describe('BayesianPrecisionDataApi::bayesian_estimation_with_precision', () => {
+    it('case 1', () => {
+      const receiver = statistics.BayesianPrecisionData.fromDto({"y": [1.0, 2.0, 3.0], "h": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]], "prior_mean": [0.0, 0.0], "prior_precision": [[1.0, 0.0], [0.0, 1.0]], "noise_cov": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]});
+      const result = receiver.bayesianEstimationWithPrecision();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"posterior_mean\":[0.8,0.9333333333333333],\"posterior_covariance\":[[0.4,-0.2],[-0.2,0.26666666666666666]]}")));
+    });
+  });
+
+  describe('KalmanSeriesApi::kalman_filter', () => {
+    it('case 1', () => {
+      const receiver = statistics.KalmanSeries.fromDto({"initial_x": [0.0, 1.0], "initial_p": [[1.0, 0.0], [0.0, 1.0]], "f": [[1.0, 1.0], [0.0, 1.0]], "h": [[1.0, 0.0]], "q": [[0.001, 0.0], [0.0, 0.001]], "r": [[0.1]], "observations": [[1.0], [2.0], [3.0]]});
+      const result = receiver.kalmanFilter();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"states\":[[1.0,1.0],[2.0,1.0],[3.0,1.0]],\"covariance_diagonals\":[[0.09524036173250833,0.5250361732508328],[0.087752142063493,0.12441905920594712],[0.07794644557547738,0.04194333808749254]]}")));
+    });
+  });
+
+  describe('KalmanStepApi::advance', () => {
+    it('case 1', () => {
+      const receiver = statistics.KalmanStep.fromDto({"state":[0],"covariance":[[1]],"f":[[1]],"h":[[1]],"q":[[0]],"r":[[1]],"observation":[2]});
+      const result = receiver.advance();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"filtered_covariance\":[[0.5]],\"filtered_state\":[1.0],\"innovation\":[2.0],\"innovation_covariance\":[[2.0]],\"kalman_gain\":[[0.5]],\"predicted_covariance\":[[1.0]],\"predicted_state\":[0.0]}")));
+    });
+  });
+
+  describe('LinearSystemApi::ols_solve_linear_system', () => {
+    it('case 1', () => {
+      const receiver = statistics.LinearSystem.fromDto({"a": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]], "b": [1.0, 2.0, 3.0]});
+      const result = receiver.olsSolveLinearSystem();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"coefficients\":[1.0000000000000007,0.9999999999999993],\"residuals\":[-6.661338147750939e-16,0.0,8.881784197001252e-16]}")));
+    });
+  });
+
+  describe('MixtureDataApi::gmm_fit', () => {
+    it('case 1', () => {
+      const receiver = statistics.MixtureData.fromDto({"data": [[-0.1], [0.0], [0.2], [9.8], [10.0], [10.2]]});
+      const arg1 = 2;
+      const arg2 = 100;
+      const arg3 = 0.000001;
+      const result = receiver.gmmFit(arg1, arg2, arg3);
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"weights\":[0.5,0.5],\"means\":[[0.03333333333333333],[10.0]],\"covariance_diagonals\":[[0.015556555555555558],[0.026667666666666482]],\"assignments\":[0,0,0,1,1,1],\"log_likelihood\":-0.9909967367134296}")));
+    });
+  });
+
+  describe('RegressionDataApi::lasso_regression', () => {
+    it('case 1', () => {
+      const receiver = statistics.RegressionData.fromDto({"x": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0], [1.0, 3.0]], "y": [1.0, 3.0, 5.0, 7.0]});
+      const arg1 = 0.1;
+      const arg2 = 1000;
+      const arg3 = 0.000001;
+      const result = receiver.lassoRegression(arg1, arg2, arg3);
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"coefficients\":[0.9600014030235171,2.009999398704207],\"residuals\":[0.03999859697648289,0.02999919827227604,0.019999799568068966,0.010000400863861891]}")));
+    });
+  });
+
+  describe('RegressionDataApi::logistic_regression', () => {
+    it('case 1', () => {
+      const receiver = statistics.RegressionData.fromDto({"x": [[0.0], [1.0], [2.0], [3.0]], "y": [0.0, 0.0, 1.0, 1.0]});
+      const arg1 = 0.1;
+      const arg2 = 5000;
+      const result = receiver.logisticRegression(arg1, arg2);
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"coefficients\":[-12.84006769362724,8.718844289334482],\"probabilities\":[2.6523345435182076e-6,0.015965616399251096,0.9900247299259899,0.9999983528545878],\"predictions\":[0.0,0.0,1.0,1.0]}")));
+    });
+  });
+
+  describe('RegressionDataApi::ridge_regression', () => {
+    it('case 1', () => {
+      const receiver = statistics.RegressionData.fromDto({"x": [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0], [1.0, 3.0]], "y": [1.0, 3.0, 5.0, 7.0]});
+      const arg1 = 0.1;
+      const result = receiver.ridgeRegression(arg1);
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"coefficients\":[0.9990039692568391,1.998999013880011],\"residuals\":[0.0009960307431609028,0.001997016863149792,0.0029980029831389032,0.00399898910312757]}")));
+    });
+  });
+
+  describe('SamplePairApi::simple_linear_regression', () => {
+    it('case 1', () => {
+      const receiver = statistics.SamplePair.fromDto({"x": [1.0, 2.0, 3.0], "y": [2.0, 4.0, 6.0]});
+      const result = receiver.simpleLinearRegression();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"intercept\":-8.881784197001252e-16,\"slope\":2.000000000000001,\"r_squared\":1.0,\"coefficients\":[-8.881784197001252e-16,2.000000000000001],\"residuals\":[0.0,-8.881784197001252e-16,-1.7763568394002505e-15]}")));
+    });
+  });
+
+  describe('StatSampleApi::describe', () => {
+    it('case 1', () => {
+      const receiver = statistics.StatSample.fromDto({"data": [1.0, 2.0, 3.0]});
+      const result = receiver.describe();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"mean\":2.0,\"median\":2.0,\"variance\":1.0,\"std_dev\":1.0,\"skewness\":0.0,\"kurtosis\":-1.5,\"range\":2.0,\"q1\":1.5,\"q3\":2.5,\"iqr\":1.0,\"n\":3}")));
+    });
+  });
+
   describe('StatisticsApi::evaluate_expression', () => {
     it('case 1', () => {
       const arg0 = "normal_cdf(0,0,1)";

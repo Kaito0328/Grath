@@ -7,7 +7,7 @@ import { requireTrimmed, withReady } from "./runtime";
 
 // DTOs (serializable shapes). The classes below store these DTOs internally.
 {% for s in structs %}
-export type {{ s.name }}DTO = W.{{ s.name }}Dto;
+export type {{ s.name }}DTO = {{ s.ts_dto_name }};
 {% endfor %}
 
 // Shared helpers

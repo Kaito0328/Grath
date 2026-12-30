@@ -153,41 +153,6 @@ impl ContinuousStateSpace {
     }
 }
 
-// ---- Display ----
-impl fmt::Display for ContinuousStateSpace {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "ContinuousStateSpace A:{}x{}, B:{}x{}, C:{}x{}, D:{}x{}",
-            self.a.rows,
-            self.a.cols,
-            self.b.rows,
-            self.b.cols,
-            self.c.rows,
-            self.c.cols,
-            self.d.rows,
-            self.d.cols
-        )
-    }
-}
-
-impl fmt::Display for DiscreteStateSpace {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "DiscreteStateSpace A:{}x{}, B:{}x{}, C:{}x{}, D:{}x{}",
-            self.a.rows,
-            self.a.cols,
-            self.b.rows,
-            self.b.cols,
-            self.c.rows,
-            self.c.cols,
-            self.d.rows,
-            self.d.cols
-        )
-    }
-}
-
 impl DiscreteStateSpace {
     /// 離散の状態空間から SISO 伝達関数へ（多項式比）
     pub fn to_tf_siso(&mut self) -> RationalFunction<f64> {
@@ -305,3 +270,5 @@ pub fn tf_c2d_zoh_siso(
     let css = ContinuousStateSpace::from_tf_siso(num, den);
     css.c2d_zoh(fs)
 }
+
+mod display;

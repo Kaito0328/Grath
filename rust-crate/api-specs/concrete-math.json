@@ -39,29 +39,6 @@
       "dto_enabled": false
     },
     {
-      "name": "GeneralTerm",
-      "crate_name": "concrete-math",
-      "doc": "",
-      "fields": [
-        "polynomial: Polynomial < Complex < f64 > >",
-        "base: Complex < f64 >"
-      ],
-      "enum_variants": [],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
-      "name": "ClosedForm",
-      "crate_name": "concrete-math",
-      "doc": "",
-      "fields": [
-        "terms: Vec < GeneralTerm >"
-      ],
-      "enum_variants": [],
-      "dto_candidate": false,
-      "dto_enabled": false
-    },
-    {
       "name": "SeqStyle",
       "crate_name": "concrete-math",
       "doc": "",
@@ -80,6 +57,29 @@
         "cf: & 'a ClosedForm",
         "var: & 'static str",
         "style: SeqStyle"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "GeneralTerm",
+      "crate_name": "concrete-math",
+      "doc": "",
+      "fields": [
+        "polynomial: Polynomial < Complex < f64 > >",
+        "base: Complex < f64 >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
+      "name": "ClosedForm",
+      "crate_name": "concrete-math",
+      "doc": "",
+      "fields": [
+        "terms: Vec < GeneralTerm >"
       ],
       "enum_variants": [],
       "dto_candidate": false,
@@ -1152,6 +1152,135 @@
     },
     {
       "crate_name": "concrete-math",
+      "target_struct": "GeneralTerm",
+      "functions": []
+    },
+    {
+      "crate_name": "concrete-math",
+      "target_struct": "ClosedForm",
+      "functions": []
+    },
+    {
+      "crate_name": "concrete-math",
+      "target_struct": "ClosedForm",
+      "functions": [
+        {
+          "name": "display",
+          "visibility": "pub",
+          "args": [
+            "& self"
+          ],
+          "return_type": "ClosedFormDisplay < '_ >",
+          "doc": "表示ラッパ（変数名: 既定は \"n\"）",
+          "source_code": "# [doc = \" 表示ラッパ（変数名: 既定は \\\"n\\\"）\"] pub fn display (& self) -> ClosedFormDisplay < '_ > { ClosedFormDisplay :: new (self , \"n\") }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Path": {
+              "segments": [
+                "ClosedFormDisplay"
+              ],
+              "args": []
+            }
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Path": {
+                "segments": [
+                  "ClosedFormDisplay"
+                ],
+                "args": []
+              }
+            },
+            "supported": true,
+            "mode": "string",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "display_with",
+          "visibility": "pub",
+          "args": [
+            "& self",
+            "var : & 'static str"
+          ],
+          "return_type": "ClosedFormDisplay < '_ >",
+          "doc": "変数名指定付き表示ラッパ",
+          "source_code": "# [doc = \" 変数名指定付き表示ラッパ\"] pub fn display_with (& self , var : & 'static str) -> ClosedFormDisplay < '_ > { ClosedFormDisplay :: new (self , var) }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            },
+            {
+              "name": "var",
+              "rust_type": {
+                "Reference": {
+                  "mutable": false,
+                  "inner": "Str"
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Path": {
+              "segments": [
+                "ClosedFormDisplay"
+              ],
+              "args": []
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "Str",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Path": {
+                "segments": [
+                  "ClosedFormDisplay"
+                ],
+                "args": []
+              }
+            },
+            "supported": true,
+            "mode": "string",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "concrete-math",
       "target_struct": "ClosedForm",
       "functions": [
         {
@@ -1664,135 +1793,6 @@
             "mode": null,
             "reason": "custom type is not registered for string boundary: ConcreteMathResult<ClosedForm>",
             "recommendation": "derive serde::Serialize and serde::Deserialize on a public DTO, then expose it through the DTO boundary; alternatively expose an explicit string facade"
-          }
-        }
-      ]
-    },
-    {
-      "crate_name": "concrete-math",
-      "target_struct": "GeneralTerm",
-      "functions": []
-    },
-    {
-      "crate_name": "concrete-math",
-      "target_struct": "ClosedForm",
-      "functions": []
-    },
-    {
-      "crate_name": "concrete-math",
-      "target_struct": "ClosedForm",
-      "functions": [
-        {
-          "name": "display",
-          "visibility": "pub",
-          "args": [
-            "& self"
-          ],
-          "return_type": "ClosedFormDisplay < '_ >",
-          "doc": "表示ラッパ（変数名: 既定は \"n\"）",
-          "source_code": "# [doc = \" 表示ラッパ（変数名: 既定は \\\"n\\\"）\"] pub fn display (& self) -> ClosedFormDisplay < '_ > { ClosedFormDisplay :: new (self , \"n\") }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Path": {
-              "segments": [
-                "ClosedFormDisplay"
-              ],
-              "args": []
-            }
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Path": {
-                "segments": [
-                  "ClosedFormDisplay"
-                ],
-                "args": []
-              }
-            },
-            "supported": true,
-            "mode": "string",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "display_with",
-          "visibility": "pub",
-          "args": [
-            "& self",
-            "var : & 'static str"
-          ],
-          "return_type": "ClosedFormDisplay < '_ >",
-          "doc": "変数名指定付き表示ラッパ",
-          "source_code": "# [doc = \" 変数名指定付き表示ラッパ\"] pub fn display_with (& self , var : & 'static str) -> ClosedFormDisplay < '_ > { ClosedFormDisplay :: new (self , var) }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            },
-            {
-              "name": "var",
-              "rust_type": {
-                "Reference": {
-                  "mutable": false,
-                  "inner": "Str"
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Path": {
-              "segments": [
-                "ClosedFormDisplay"
-              ],
-              "args": []
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": "Str",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Path": {
-                "segments": [
-                  "ClosedFormDisplay"
-                ],
-                "args": []
-              }
-            },
-            "supported": true,
-            "mode": "string",
-            "reason": null,
-            "recommendation": null
           }
         }
       ]

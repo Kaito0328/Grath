@@ -24,6 +24,19 @@ describe('polynomial wasm integration', () => {
     polynomial.setWasmFromWasmLib(wasm);
   });
 
+  describe('ExactPolynomialApi::solve', () => {
+    it('case 1', () => {
+      const receiver = polynomial.ExactPolynomial.fromDto({"coefficients": ["1", "-2", "1"]});
+      const result = receiver.solve();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"roots\":[{\"latex\":\"1\",\"text\":\"1\"},{\"latex\":\"1\",\"text\":\"1\"}]}")));
+    });
+    it('case 2', () => {
+      const receiver = polynomial.ExactPolynomial.fromDto({"coefficients": ["6", "-5", "1"]});
+      const result = receiver.solve();
+      expect(normalizeJsonNumbers(result)).toEqual(normalizeJsonNumbers(JSON.parse("{\"roots\":[{\"latex\":\"2\",\"text\":\"2\"},{\"latex\":\"3\",\"text\":\"3\"}]}")));
+    });
+  });
+
   describe('PolynomialApi::evaluate_expression', () => {
     it('case 1', () => {
       const arg0 = "diff(P)";

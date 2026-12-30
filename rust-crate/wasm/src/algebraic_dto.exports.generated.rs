@@ -40,6 +40,16 @@ pub fn symbolic_complex_expand_dto(self_value: JsValue) -> Result<JsValue, JsErr
         .map_err(js_error_from_serde)
 }
 
+#[wasm_bindgen(js_name = symbolicExprSqrtDto)]
+pub fn symbolic_expr_sqrt_dto(self_value: JsValue) -> Result<JsValue, JsError> {
+    let self_dto: SymbolicExprDto =
+        serde_wasm_bindgen::from_value(self_value).map_err(js_error_from_serde)?;
+    let self_rust = symbolic_expr_from_dto(&self_dto)?;
+
+    serde_wasm_bindgen::to_value(&symbolic_expr_to_dto(&self_rust.sqrt()))
+        .map_err(js_error_from_serde)
+}
+
 #[wasm_bindgen(js_name = symbolicExprToLatexDto)]
 pub fn symbolic_expr_to_latex_dto(self_value: JsValue) -> Result<String, JsError> {
     let self_dto: SymbolicExprDto =
@@ -56,16 +66,6 @@ pub fn symbolic_expr_from_latex_dto(latex: &str) -> Result<JsValue, JsError> {
             SymbolicExpr::from_latex(latex).map_err(|e| js_error_from_to_app_error(e, None))?;
         serde_wasm_bindgen::to_value(&symbolic_expr_to_dto(&out)).map_err(js_error_from_serde)
     }
-}
-
-#[wasm_bindgen(js_name = symbolicExprSqrtDto)]
-pub fn symbolic_expr_sqrt_dto(self_value: JsValue) -> Result<JsValue, JsError> {
-    let self_dto: SymbolicExprDto =
-        serde_wasm_bindgen::from_value(self_value).map_err(js_error_from_serde)?;
-    let self_rust = symbolic_expr_from_dto(&self_dto)?;
-
-    serde_wasm_bindgen::to_value(&symbolic_expr_to_dto(&self_rust.sqrt()))
-        .map_err(js_error_from_serde)
 }
 
 #[wasm_bindgen(js_name = symbolicExprExpandDto)]

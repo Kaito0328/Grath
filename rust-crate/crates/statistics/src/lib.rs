@@ -30,6 +30,6 @@ pub use distribution::multivariate_continuous::t::MultivariateT;
 
 pub use distribution::multivariate_discrete::multinomial::Multinomial;
 
-pub use api::StatisticsApi; // Re-exporting StatisticsApi for easier access
+pub use api::*;
 pub use hypothesis::*;
 pub use modeling::KalmanFilter;

@@ -7,8 +7,8 @@ const getWasm = async () => {
 };
 
 export class PolynomialSolverHelper {
-	static async solveRationalFormatted(coeffsCsv: string): Promise<{ text: string; latex: string }[]> {
-		return withReady(() => JSON.parse(Polynomial.solveRational(coeffsCsv)));
+	static async solveRationalFormatted(coeffsCsv: string): Promise<Polynomial.FormattedRootDto[]> {
+		return withReady(() => Polynomial.ExactPolynomial.fromDto({ coefficients: coeffsCsv.split(",") }).solve().roots);
 	}
 
 	static async solveRationalCsv(coeffsCsv: string): Promise<SymbolicComplex[]> {

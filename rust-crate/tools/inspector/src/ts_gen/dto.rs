@@ -2,7 +2,7 @@ use super::mapping::dto_ts_type;
 use super::*;
 /// DTO Rust names conventionally end in `Dto`.  Avoid exposing an awkward
 /// `FooDtoDto` type while retaining the established `Foo` -> `FooDto` rule.
-pub(super) fn dto_ts_name(name: &str) -> String {
+pub(crate) fn dto_ts_name(name: &str) -> String {
     if name.ends_with("Dto") {
         name.to_string()
     } else {
@@ -37,7 +37,7 @@ fn rust_type_to_ts(ty: &str, known_structs: &HashSet<String>) -> String {
         );
     }
     if t.starts_with("Vec<") {
-        return format!("{}[]", rust_type_to_ts(&t[4..t.len() - 1], known_structs));
+        return super::mapping::array_type(rust_type_to_ts(&t[4..t.len() - 1], known_structs));
     }
     if t.starts_with("Box<") {
         return rust_type_to_ts(&t[4..t.len() - 1], known_structs);
@@ -166,4 +166,18 @@ pub(super) fn generate_enabled_dto_type_defs(report: &ApiReport) -> String {
         .map(|item| generate_ts_type_def(item, &dto_names))
         .collect::<Vec<_>>()
         .join("\n")
+}
+
+#[test]
+fn array_element_unions_preserve_nesting() {
+    let types = HashSet::new();
+    assert_eq!(
+        rust_type_to_ts("Vec<Vec<u64>>", &types),
+        "Array<Array<number | string>>"
+    );
+    assert_eq!(
+        rust_type_to_ts("Vec<Option<f64>>", &types),
+        "Array<number | null>"
+    );
+    assert_eq!(rust_type_to_ts("Vec<Vec<f64>>", &types), "number[][]");
 }

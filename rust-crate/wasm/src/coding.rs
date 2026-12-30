@@ -153,33 +153,6 @@ impl WasmReedSolomon {
 
 #[wasm_bindgen]
 impl WasmCodingApi {
-    pub fn hamming74_encode(bits4: String) -> std::result::Result<String, JsError> {
-        CodingApi::hamming74_encode(bits4).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn hamming74_encode_len(bits4: String) -> std::result::Result<usize, JsError> {
-        CodingApi::hamming74_encode_len(bits4).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn linear_code_gf5_third(u0: String, u1: String) -> std::result::Result<String, JsError> {
-        CodingApi::linear_code_gf5_third(u0, u1).map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn reed_solomon_encode(
-        k: usize,
-        n: usize,
-        msg: Vec<u8>,
-        primitive_px: Vec<u8>,
-    ) -> std::result::Result<Vec<u8>, JsError> {
-        CodingApi::reed_solomon_encode(k, n, msg, primitive_px)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
-    pub fn reed_solomon_decode_bm(
-        k: usize,
-        n: usize,
-        recv: Vec<u8>,
-        primitive_px: Vec<u8>,
-    ) -> std::result::Result<Vec<u8>, JsError> {
-        CodingApi::reed_solomon_decode_bm(k, n, recv, primitive_px)
-            .map_err(|e| JsError::new(&format!("{:?}", e)))
-    }
     pub fn bch_new_auto_json(m: usize, t: usize) -> std::result::Result<String, JsError> {
         CodingApi::bch_new_auto_json(m, t).map_err(|e| JsError::new(&format!("{:?}", e)))
     }
@@ -255,6 +228,37 @@ impl WasmCodingApi {
     }
     pub fn gf2_syndrome(h_csv: String, r_bits: String) -> std::result::Result<String, JsError> {
         CodingApi::gf2_syndrome(h_csv, r_bits).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+}
+
+#[wasm_bindgen]
+impl WasmCodingApi {
+    pub fn hamming74_encode(bits4: String) -> std::result::Result<String, JsError> {
+        CodingApi::hamming74_encode(bits4).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn hamming74_encode_len(bits4: String) -> std::result::Result<usize, JsError> {
+        CodingApi::hamming74_encode_len(bits4).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn linear_code_gf5_third(u0: String, u1: String) -> std::result::Result<String, JsError> {
+        CodingApi::linear_code_gf5_third(u0, u1).map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn reed_solomon_encode(
+        k: usize,
+        n: usize,
+        msg: Vec<u8>,
+        primitive_px: Vec<u8>,
+    ) -> std::result::Result<Vec<u8>, JsError> {
+        CodingApi::reed_solomon_encode(k, n, msg, primitive_px)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
+    }
+    pub fn reed_solomon_decode_bm(
+        k: usize,
+        n: usize,
+        recv: Vec<u8>,
+        primitive_px: Vec<u8>,
+    ) -> std::result::Result<Vec<u8>, JsError> {
+        CodingApi::reed_solomon_decode_bm(k, n, recv, primitive_px)
+            .map_err(|e| JsError::new(&format!("{:?}", e)))
     }
 }
 

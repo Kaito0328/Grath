@@ -14,3 +14,14 @@ pub enum StatisticsError {
 }
 
 pub type Result<T> = std::result::Result<T, StatisticsError>;
+
+impl common::error::ToAppError for StatisticsError {
+    fn to_app_error(&self, details: Option<String>) -> common::error::AppError {
+        let code = match self {
+            Self::InvalidParameter { .. } => "STATISTICS_INVALID_PARAMETER",
+            Self::DomainError { .. } => "STATISTICS_DOMAIN_ERROR",
+            Self::EmptyInput => "STATISTICS_EMPTY_INPUT",
+        };
+        common::error::AppError::new(code.into(), self.to_string(), details)
+    }
+}

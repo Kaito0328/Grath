@@ -343,11 +343,11 @@
       "dto_enabled": false
     },
     {
-      "name": "Signal",
+      "name": "Spectrum",
       "crate_name": "signal-processing",
-      "doc": "時間領域の実数信号。サンプル列とサンプルレート(Hz)を保持。",
+      "doc": "周波数領域の複素スペクトル。DFT/FFTの出力と同形。",
       "fields": [
-        "data: Vec < f64 >",
+        "data: Vec < Complex < f64 > >",
         "sample_rate: f64"
       ],
       "enum_variants": [],
@@ -355,11 +355,11 @@
       "dto_enabled": false
     },
     {
-      "name": "Spectrum",
+      "name": "Signal",
       "crate_name": "signal-processing",
-      "doc": "周波数領域の複素スペクトル。DFT/FFTの出力と同形。",
+      "doc": "時間領域の実数信号。サンプル列とサンプルレート(Hz)を保持。",
       "fields": [
-        "data: Vec < Complex < f64 > >",
+        "data: Vec < f64 >",
         "sample_rate: f64"
       ],
       "enum_variants": [],
@@ -844,489 +844,6 @@
       "crate_name": "signal-processing",
       "target_struct": "SignalProcessingApi",
       "functions": [
-        {
-          "name": "pitch_hz",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "sample_rate : f64"
-          ],
-          "return_type": "Result < f64 >",
-          "doc": "YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.",
-          "source_code": "# [doc = \" YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.\"] pub fn pitch_hz (signal : Vec < f64 > , sample_rate : f64) -> Result < f64 > { if ! (8000.0 ..= 192000.0) . contains (& sample_rate) || signal . len () < 32 || signal . len () > 16384 || signal . iter () . any (| v | ! v . is_finite ()) { return Err (invalid_arg (\"Expected 32–16384 samples at 8–192 kHz\")) ; } let end = (signal . len () / 2) . min ((sample_rate / 55.0) . ceil () as usize) ; let n = signal . len () - end ; let mean = signal . iter () . sum :: < f64 > () / signal . len () as f64 ; if signal . iter () . map (| v | (v - mean) . powi (2)) . sum :: < f64 > () < 1e-6 * signal . len () as f64 { return Ok (0.0) ; } let mut scores = vec ! [1.0 ; end + 1] ; let mut total = 0. ; for lag in 1 ..= end { let d = signal [.. n] . iter () . zip (& signal [lag ..]) . map (| (x , y) | (x - y) . powi (2)) . sum :: < f64 > () ; total += d ; if total > 0. { scores [lag] = d * lag as f64 / total ; } let k = lag - 1 ; if k >= (sample_rate / 1500.) . floor () as usize && scores [k] < 0.15 && scores [k] <= scores [lag] && scores [k] < scores [k - 1] { let (a , b , c) = (scores [k - 1] , scores [k] , scores [lag]) ; let offset = if b == 0. { 0. } else { 0.5 * (a - c) / (a + c - 2. * b) } ; return Ok (sample_rate / (k as f64 + offset)) ; } } Ok (0.) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "sample_rate",
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": {
-                "Primitive": "F64"
-              },
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": {
-                  "Primitive": "F64"
-                },
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "evaluate_expression",
-          "visibility": "pub",
-          "args": [
-            "expression : String",
-            "definitions : String"
-          ],
-          "return_type": "std :: result :: Result < String , String >",
-          "doc": "",
-          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; for (name , f) in [(\"sin\" , f64 :: sin as fn (f64) -> f64) , (\"cos\" , f64 :: cos) , (\"exp\" , f64 :: exp) , (\"db\" , | x | 20.0 * x . abs () . log10 ()) ,] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x] => Ok (f (* x)) , _ => Err (\"Expected one argument\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
-          "typed_args": [
-            {
-              "name": "expression",
-              "rust_type": "String",
-              "is_receiver": false
-            },
-            {
-              "name": "definitions",
-              "rust_type": "String",
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": "String",
-              "err": "String"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": "String",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": "String",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": "String",
-                "err": "String"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "conv_simple_f64",
-          "visibility": "pub",
-          "args": [
-            "x : Vec < f64 >",
-            "h : Vec < f64 >"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn conv_simple_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_simple_f64 (& x , & h) }",
-          "typed_args": [
-            {
-              "name": "x",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "h",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "conv_auto_f64",
-          "visibility": "pub",
-          "args": [
-            "x : Vec < f64 >",
-            "h : Vec < f64 >"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn conv_auto_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_auto_f64 (& x , & h) }",
-          "typed_args": [
-            {
-              "name": "x",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "h",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "decimate",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "factor : usize"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn decimate (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: decimate (& signal , factor) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "factor",
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "expand",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "factor : usize"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn expand (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: expand (& signal , factor) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "factor",
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "dft_magnitudes",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "sample_rate : f64"
-          ],
-          "return_type": "Result < Vec < f64 > >",
-          "doc": "",
-          "source_code": "pub fn dft_magnitudes (signal : Vec < f64 > , sample_rate : f64) -> Result < Vec < f64 > > { if ! sample_rate . is_finite () || sample_rate <= 0.0 { return Err (invalid_arg (\"sample_rate must be a finite number > 0\")) ; } let sig = crate :: signal :: Signal :: new (signal , sample_rate) ; Ok (sig . dft () . magnitudes ()) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "sample_rate",
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": {
-                  "Vec": {
-                    "Primitive": "F64"
-                  }
-                },
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
         {
           "name": "design_fir_lowpass_taps",
           "visibility": "pub",
@@ -2232,6 +1749,495 @@
             {
               "rust_type": {
                 "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Vec": {
+                    "Primitive": "F64"
+                  }
+                },
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "SignalProcessingApi",
+      "functions": [
+        {
+          "name": "pitch_hz",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "sample_rate : f64"
+          ],
+          "return_type": "Result < f64 >",
+          "doc": "YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.",
+          "source_code": "# [doc = \" YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.\"] pub fn pitch_hz (signal : Vec < f64 > , sample_rate : f64) -> Result < f64 > { if ! (8000.0 ..= 192000.0) . contains (& sample_rate) || signal . len () < 32 || signal . len () > 16384 || signal . iter () . any (| v | ! v . is_finite ()) { return Err (invalid_arg (\"Expected 32–16384 samples at 8–192 kHz\")) ; } let end = (signal . len () / 2) . min ((sample_rate / 55.0) . ceil () as usize) ; let n = signal . len () - end ; let mean = signal . iter () . sum :: < f64 > () / signal . len () as f64 ; if signal . iter () . map (| v | (v - mean) . powi (2)) . sum :: < f64 > () < 1e-6 * signal . len () as f64 { return Ok (0.0) ; } let mut scores = vec ! [1.0 ; end + 1] ; let mut total = 0. ; for lag in 1 ..= end { let d = signal [.. n] . iter () . zip (& signal [lag ..]) . map (| (x , y) | (x - y) . powi (2)) . sum :: < f64 > () ; total += d ; if total > 0. { scores [lag] = d * lag as f64 / total ; } let k = lag - 1 ; if k >= (sample_rate / 1500.) . floor () as usize && scores [k] < 0.15 && scores [k] <= scores [lag] && scores [k] < scores [k - 1] { let (a , b , c) = (scores [k - 1] , scores [k] , scores [lag]) ; let offset = if b == 0. { 0. } else { 0.5 * (a - c) / (a + c - 2. * b) } ; return Ok (sample_rate / (k as f64 + offset)) ; } } Ok (0.) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "sample_rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Primitive": "F64"
+              },
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Primitive": "F64"
+                },
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; for (name , f) in [(\"sin\" , f64 :: sin as fn (f64) -> f64) , (\"cos\" , f64 :: cos) , (\"exp\" , f64 :: exp) , (\"db\" , | x | 20.0 * x . abs () . log10 ()) ,] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x] => Ok (f (* x)) , _ => Err (\"Expected one argument\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "conv_simple_f64",
+          "visibility": "pub",
+          "args": [
+            "x : Vec < f64 >",
+            "h : Vec < f64 >"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn conv_simple_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_simple_f64 (& x , & h) }",
+          "typed_args": [
+            {
+              "name": "x",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "h",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "conv_auto_f64",
+          "visibility": "pub",
+          "args": [
+            "x : Vec < f64 >",
+            "h : Vec < f64 >"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn conv_auto_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_auto_f64 (& x , & h) }",
+          "typed_args": [
+            {
+              "name": "x",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "h",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "decimate",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "factor : usize"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn decimate (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: decimate (& signal , factor) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "factor",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "expand",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "factor : usize"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn expand (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: expand (& signal , factor) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "factor",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "dft_magnitudes",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "sample_rate : f64"
+          ],
+          "return_type": "Result < Vec < f64 > >",
+          "doc": "",
+          "source_code": "pub fn dft_magnitudes (signal : Vec < f64 > , sample_rate : f64) -> Result < Vec < f64 > > { if ! sample_rate . is_finite () || sample_rate <= 0.0 { return Err (invalid_arg (\"sample_rate must be a finite number > 0\")) ; } let sig = crate :: signal :: Signal :: new (signal , sample_rate) ; Ok (sig . dft () . magnitudes ()) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "sample_rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
               },
               "supported": true,
               "mode": "native",
@@ -5606,6 +5612,876 @@
     },
     {
       "crate_name": "signal-processing",
+      "target_struct": "Spectrum",
+      "functions": [
+        {
+          "name": "new",
+          "visibility": "pub",
+          "args": [
+            "data : Vec < Complex < f64 > >",
+            "sample_rate : f64"
+          ],
+          "return_type": "Self",
+          "doc": "",
+          "source_code": "pub fn new (data : Vec < Complex < f64 > > , sample_rate : f64) -> Self { Self { data , sample_rate } }",
+          "typed_args": [
+            {
+              "name": "data",
+              "rust_type": {
+                "Vec": {
+                  "Path": {
+                    "segments": [
+                      "Complex"
+                    ],
+                    "args": [
+                      {
+                        "Primitive": "F64"
+                      }
+                    ]
+                  }
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "sample_rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Path": {
+              "segments": [
+                "Self"
+              ],
+              "args": []
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Path": {
+                    "segments": [
+                      "Complex"
+                    ],
+                    "args": [
+                      {
+                        "Primitive": "F64"
+                      }
+                    ]
+                  }
+                }
+              },
+              "supported": false,
+              "mode": null,
+              "reason": "Vec inner type is not supported: Complex<f64>",
+              "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Path": {
+                "segments": [
+                  "Self"
+                ],
+                "args": []
+              }
+            },
+            "supported": true,
+            "mode": "string",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "len",
+          "visibility": "pub",
+          "args": [
+            "& self"
+          ],
+          "return_type": "usize",
+          "doc": "",
+          "source_code": "pub fn len (& self) -> usize { self . data . len () }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Primitive": "USize"
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Primitive": "USize"
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "is_empty",
+          "visibility": "pub",
+          "args": [
+            "& self"
+          ],
+          "return_type": "bool",
+          "doc": "",
+          "source_code": "pub fn is_empty (& self) -> bool { self . data . is_empty () }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Primitive": "Bool"
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Primitive": "Bool"
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "sample_rate",
+          "visibility": "pub",
+          "args": [
+            "& self"
+          ],
+          "return_type": "f64",
+          "doc": "",
+          "source_code": "pub fn sample_rate (& self) -> f64 { self . sample_rate }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Primitive": "F64"
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Primitive": "F64"
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "data",
+          "visibility": "pub",
+          "args": [
+            "& self"
+          ],
+          "return_type": "& [Complex < f64 >]",
+          "doc": "",
+          "source_code": "pub fn data (& self) -> & [Complex < f64 >] { & self . data }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Reference": {
+              "mutable": false,
+              "inner": {
+                "Slice": {
+                  "Path": {
+                    "segments": [
+                      "Complex"
+                    ],
+                    "args": [
+                      {
+                        "Primitive": "F64"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Slice": {
+                "Path": {
+                  "segments": [
+                    "Complex"
+                  ],
+                  "args": [
+                    {
+                      "Primitive": "F64"
+                    }
+                  ]
+                }
+              }
+            },
+            "supported": false,
+            "mode": null,
+            "reason": "slice boundaries are not supported; use Vec<T>",
+            "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+          }
+        },
+        {
+          "name": "into_inner",
+          "visibility": "pub",
+          "args": [
+            "self"
+          ],
+          "return_type": "(Vec < Complex < f64 > > , f64)",
+          "doc": "",
+          "source_code": "pub fn into_inner (self) -> (Vec < Complex < f64 > > , f64) { (self . data , self . sample_rate) }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Tuple": [
+              {
+                "Vec": {
+                  "Path": {
+                    "segments": [
+                      "Complex"
+                    ],
+                    "args": [
+                      {
+                        "Primitive": "F64"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "Primitive": "F64"
+              }
+            ]
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Tuple": [
+                {
+                  "Vec": {
+                    "Path": {
+                      "segments": [
+                        "Complex"
+                      ],
+                      "args": [
+                        {
+                          "Primitive": "F64"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Primitive": "F64"
+                }
+              ]
+            },
+            "supported": false,
+            "mode": null,
+            "reason": "tuple contains a non-DTO custom type; mark it GrathDto or expose a string facade",
+            "recommendation": "derive serde::Serialize and serde::Deserialize on a public DTO, then expose it through the DTO boundary; alternatively expose an explicit string facade"
+          }
+        },
+        {
+          "name": "bin_hz",
+          "visibility": "pub",
+          "args": [
+            "& self",
+            "k : usize"
+          ],
+          "return_type": "f64",
+          "doc": "k番目のビンの周波数(Hz)",
+          "source_code": "# [doc = \" k番目のビンの周波数(Hz)\"] pub fn bin_hz (& self , k : usize) -> f64 { if self . is_empty () { return 0.0 ; } (k as f64) * self . sample_rate / (self . len () as f64) }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            },
+            {
+              "name": "k",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Primitive": "F64"
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Primitive": "F64"
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "magnitude",
+          "visibility": "pub",
+          "args": [
+            "& self",
+            "k : usize"
+          ],
+          "return_type": "f64",
+          "doc": "",
+          "source_code": "pub fn magnitude (& self , k : usize) -> f64 { self . data . get (k) . map (| c | c . norm ()) . unwrap_or (0.0) }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            },
+            {
+              "name": "k",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Primitive": "F64"
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Primitive": "F64"
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "magnitudes",
+          "visibility": "pub",
+          "args": [
+            "& self"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn magnitudes (& self) -> Vec < f64 > { self . data . iter () . map (| c | c . norm ()) . collect () }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "save_svg_magnitude_db",
+          "visibility": "pub",
+          "args": [
+            "& self",
+            "path : & str",
+            "width : u32",
+            "height : u32"
+          ],
+          "return_type": "std :: io :: Result < () >",
+          "doc": "対数振幅(dB)の簡易SVGプロット。",
+          "source_code": "# [doc = \" 対数振幅(dB)の簡易SVGプロット。\"] pub fn save_svg_magnitude_db (& self , path : & str , width : u32 , height : u32 ,) -> std :: io :: Result < () > { use std :: fs :: File ; use std :: io :: Write ; let mut f = File :: create (path) ? ; let w = width as f64 ; let h = height as f64 ; let n = self . len () ; writeln ! (f , \"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'>\") ? ; writeln ! (f , \"<rect width='100%' height='100%' fill='white' />\") ? ; if n > 1 { let max_k = (n - 1) as f64 ; write ! (f , \"<polyline fill='none' stroke='black' stroke-width='1' points='\") ? ; for (k , c) in self . data . iter () . enumerate () { let x = (k as f64 / max_k) * w ; let mag = c . norm () ; let db = if mag > 0.0 { 20.0 * mag . log10 () } else { - 120.0 } ; let y = h * (1.0 - ((db + 120.0) / 120.0)) ; write ! (f , \"{x:.3},{y:.3} \") ? ; } writeln ! (f , \"' />\") ? ; } writeln ! (f , \"</svg>\") ? ; Ok (()) }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            },
+            {
+              "name": "path",
+              "rust_type": {
+                "Reference": {
+                  "mutable": false,
+                  "inner": "Str"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "height",
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "Unit",
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "Str",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "Unit",
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "save_svg_magnitude_db_with_axes",
+          "visibility": "pub",
+          "args": [
+            "& self",
+            "path : & str",
+            "width : u32",
+            "height : u32",
+            "label : & str"
+          ],
+          "return_type": "std :: io :: Result < () >",
+          "doc": "軸・凡例・複数系列対応の SVG（スペクトル用）。self の振幅(dB)を 1 系列として描画。",
+          "source_code": "# [doc = \" 軸・凡例・複数系列対応の SVG（スペクトル用）。self の振幅(dB)を 1 系列として描画。\"] pub fn save_svg_magnitude_db_with_axes (& self , path : & str , width : u32 , height : u32 , label : & str ,) -> std :: io :: Result < () > { let mags : Vec < f64 > = self . data . iter () . map (| c | { let m = c . norm () ; if m > 0.0 { 20.0 * m . log10 () } else { - 120.0 } }) . collect () ; let s = Series { y : & mags , label } ; plot :: save_svg_time_series (path , width , height , & [s] , Some (self . sample_rate)) }",
+          "typed_args": [
+            {
+              "name": "self",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "Self"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": true
+            },
+            {
+              "name": "path",
+              "rust_type": {
+                "Reference": {
+                  "mutable": false,
+                  "inner": "Str"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "height",
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "label",
+              "rust_type": {
+                "Reference": {
+                  "mutable": false,
+                  "inner": "Str"
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "Unit",
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "Str",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "Str",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "Unit",
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "save_svg_magnitude_db_multi",
+          "visibility": "pub",
+          "args": [
+            "path : & str",
+            "width : u32",
+            "height : u32",
+            "labeled_specs : & [(& Spectrum , & str)]"
+          ],
+          "return_type": "std :: io :: Result < () >",
+          "doc": "複数スペクトルの dB 振幅を重ね描き。全系列のサンプルレートが同一前提。",
+          "source_code": "# [doc = \" 複数スペクトルの dB 振幅を重ね描き。全系列のサンプルレートが同一前提。\"] pub fn save_svg_magnitude_db_multi (path : & str , width : u32 , height : u32 , labeled_specs : & [(& Spectrum , & str)] ,) -> std :: io :: Result < () > { if labeled_specs . is_empty () { return Ok (()) ; } let sr = labeled_specs [0] . 0 . sample_rate ; let mag_vecs : Vec < Vec < f64 > > = labeled_specs . iter () . map (| (sp , _) | { sp . data . iter () . map (| c | { let m = c . norm () ; if m > 0.0 { 20.0 * m . log10 () } else { - 120.0 } }) . collect () }) . collect () ; let series : Vec < Series > = mag_vecs . iter () . zip (labeled_specs . iter ()) . map (| (v , (_ , label)) | Series { y : v . as_slice () , label , }) . collect () ; plot :: save_svg_time_series (path , width , height , & series , Some (sr)) }",
+          "typed_args": [
+            {
+              "name": "path",
+              "rust_type": {
+                "Reference": {
+                  "mutable": false,
+                  "inner": "Str"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "width",
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "height",
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "labeled_specs",
+              "rust_type": {
+                "Reference": {
+                  "mutable": false,
+                  "inner": {
+                    "Slice": {
+                      "Tuple": [
+                        {
+                          "Reference": {
+                            "mutable": false,
+                            "inner": {
+                              "Path": {
+                                "segments": [
+                                  "Spectrum"
+                                ],
+                                "args": []
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "Reference": {
+                            "mutable": false,
+                            "inner": "Str"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "Unit",
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "Str",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "U32"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Slice": {
+                  "Tuple": [
+                    {
+                      "Reference": {
+                        "mutable": false,
+                        "inner": {
+                          "Path": {
+                            "segments": [
+                              "Spectrum"
+                            ],
+                            "args": []
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "Reference": {
+                        "mutable": false,
+                        "inner": "Str"
+                      }
+                    }
+                  ]
+                }
+              },
+              "supported": false,
+              "mode": null,
+              "reason": "slice boundaries are not supported; use Vec<T>",
+              "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "Unit",
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Spectrum",
+      "functions": []
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Spectrum",
+      "functions": []
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Spectrum",
+      "functions": []
+    },
+    {
+      "crate_name": "signal-processing",
       "target_struct": "Signal",
       "functions": [
         {
@@ -6669,877 +7545,7 @@
     },
     {
       "crate_name": "signal-processing",
-      "target_struct": "Spectrum",
-      "functions": [
-        {
-          "name": "new",
-          "visibility": "pub",
-          "args": [
-            "data : Vec < Complex < f64 > >",
-            "sample_rate : f64"
-          ],
-          "return_type": "Self",
-          "doc": "",
-          "source_code": "pub fn new (data : Vec < Complex < f64 > > , sample_rate : f64) -> Self { Self { data , sample_rate } }",
-          "typed_args": [
-            {
-              "name": "data",
-              "rust_type": {
-                "Vec": {
-                  "Path": {
-                    "segments": [
-                      "Complex"
-                    ],
-                    "args": [
-                      {
-                        "Primitive": "F64"
-                      }
-                    ]
-                  }
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "sample_rate",
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Path": {
-              "segments": [
-                "Self"
-              ],
-              "args": []
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Path": {
-                    "segments": [
-                      "Complex"
-                    ],
-                    "args": [
-                      {
-                        "Primitive": "F64"
-                      }
-                    ]
-                  }
-                }
-              },
-              "supported": false,
-              "mode": null,
-              "reason": "Vec inner type is not supported: Complex<f64>",
-              "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-            },
-            {
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Path": {
-                "segments": [
-                  "Self"
-                ],
-                "args": []
-              }
-            },
-            "supported": true,
-            "mode": "string",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "len",
-          "visibility": "pub",
-          "args": [
-            "& self"
-          ],
-          "return_type": "usize",
-          "doc": "",
-          "source_code": "pub fn len (& self) -> usize { self . data . len () }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Primitive": "USize"
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Primitive": "USize"
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "is_empty",
-          "visibility": "pub",
-          "args": [
-            "& self"
-          ],
-          "return_type": "bool",
-          "doc": "",
-          "source_code": "pub fn is_empty (& self) -> bool { self . data . is_empty () }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Primitive": "Bool"
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Primitive": "Bool"
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "sample_rate",
-          "visibility": "pub",
-          "args": [
-            "& self"
-          ],
-          "return_type": "f64",
-          "doc": "",
-          "source_code": "pub fn sample_rate (& self) -> f64 { self . sample_rate }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Primitive": "F64"
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Primitive": "F64"
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "data",
-          "visibility": "pub",
-          "args": [
-            "& self"
-          ],
-          "return_type": "& [Complex < f64 >]",
-          "doc": "",
-          "source_code": "pub fn data (& self) -> & [Complex < f64 >] { & self . data }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Reference": {
-              "mutable": false,
-              "inner": {
-                "Slice": {
-                  "Path": {
-                    "segments": [
-                      "Complex"
-                    ],
-                    "args": [
-                      {
-                        "Primitive": "F64"
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Slice": {
-                "Path": {
-                  "segments": [
-                    "Complex"
-                  ],
-                  "args": [
-                    {
-                      "Primitive": "F64"
-                    }
-                  ]
-                }
-              }
-            },
-            "supported": false,
-            "mode": null,
-            "reason": "slice boundaries are not supported; use Vec<T>",
-            "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-          }
-        },
-        {
-          "name": "into_inner",
-          "visibility": "pub",
-          "args": [
-            "self"
-          ],
-          "return_type": "(Vec < Complex < f64 > > , f64)",
-          "doc": "",
-          "source_code": "pub fn into_inner (self) -> (Vec < Complex < f64 > > , f64) { (self . data , self . sample_rate) }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Tuple": [
-              {
-                "Vec": {
-                  "Path": {
-                    "segments": [
-                      "Complex"
-                    ],
-                    "args": [
-                      {
-                        "Primitive": "F64"
-                      }
-                    ]
-                  }
-                }
-              },
-              {
-                "Primitive": "F64"
-              }
-            ]
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Tuple": [
-                {
-                  "Vec": {
-                    "Path": {
-                      "segments": [
-                        "Complex"
-                      ],
-                      "args": [
-                        {
-                          "Primitive": "F64"
-                        }
-                      ]
-                    }
-                  }
-                },
-                {
-                  "Primitive": "F64"
-                }
-              ]
-            },
-            "supported": false,
-            "mode": null,
-            "reason": "tuple contains a non-DTO custom type; mark it GrathDto or expose a string facade",
-            "recommendation": "derive serde::Serialize and serde::Deserialize on a public DTO, then expose it through the DTO boundary; alternatively expose an explicit string facade"
-          }
-        },
-        {
-          "name": "bin_hz",
-          "visibility": "pub",
-          "args": [
-            "& self",
-            "k : usize"
-          ],
-          "return_type": "f64",
-          "doc": "k番目のビンの周波数(Hz)",
-          "source_code": "# [doc = \" k番目のビンの周波数(Hz)\"] pub fn bin_hz (& self , k : usize) -> f64 { if self . is_empty () { return 0.0 ; } (k as f64) * self . sample_rate / (self . len () as f64) }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            },
-            {
-              "name": "k",
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Primitive": "F64"
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Primitive": "F64"
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "magnitude",
-          "visibility": "pub",
-          "args": [
-            "& self",
-            "k : usize"
-          ],
-          "return_type": "f64",
-          "doc": "",
-          "source_code": "pub fn magnitude (& self , k : usize) -> f64 { self . data . get (k) . map (| c | c . norm ()) . unwrap_or (0.0) }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            },
-            {
-              "name": "k",
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Primitive": "F64"
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Primitive": "F64"
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "magnitudes",
-          "visibility": "pub",
-          "args": [
-            "& self"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn magnitudes (& self) -> Vec < f64 > { self . data . iter () . map (| c | c . norm ()) . collect () }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "save_svg_magnitude_db",
-          "visibility": "pub",
-          "args": [
-            "& self",
-            "path : & str",
-            "width : u32",
-            "height : u32"
-          ],
-          "return_type": "std :: io :: Result < () >",
-          "doc": "対数振幅(dB)の簡易SVGプロット。",
-          "source_code": "# [doc = \" 対数振幅(dB)の簡易SVGプロット。\"] pub fn save_svg_magnitude_db (& self , path : & str , width : u32 , height : u32 ,) -> std :: io :: Result < () > { use std :: fs :: File ; use std :: io :: Write ; let mut f = File :: create (path) ? ; let w = width as f64 ; let h = height as f64 ; let n = self . len () ; writeln ! (f , \"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'>\") ? ; writeln ! (f , \"<rect width='100%' height='100%' fill='white' />\") ? ; if n > 1 { let max_k = (n - 1) as f64 ; write ! (f , \"<polyline fill='none' stroke='black' stroke-width='1' points='\") ? ; for (k , c) in self . data . iter () . enumerate () { let x = (k as f64 / max_k) * w ; let mag = c . norm () ; let db = if mag > 0.0 { 20.0 * mag . log10 () } else { - 120.0 } ; let y = h * (1.0 - ((db + 120.0) / 120.0)) ; write ! (f , \"{x:.3},{y:.3} \") ? ; } writeln ! (f , \"' />\") ? ; } writeln ! (f , \"</svg>\") ? ; Ok (()) }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            },
-            {
-              "name": "path",
-              "rust_type": {
-                "Reference": {
-                  "mutable": false,
-                  "inner": "Str"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "width",
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "height",
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": "Unit",
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": "Str",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": "Unit",
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "save_svg_magnitude_db_with_axes",
-          "visibility": "pub",
-          "args": [
-            "& self",
-            "path : & str",
-            "width : u32",
-            "height : u32",
-            "label : & str"
-          ],
-          "return_type": "std :: io :: Result < () >",
-          "doc": "軸・凡例・複数系列対応の SVG（スペクトル用）。self の振幅(dB)を 1 系列として描画。",
-          "source_code": "# [doc = \" 軸・凡例・複数系列対応の SVG（スペクトル用）。self の振幅(dB)を 1 系列として描画。\"] pub fn save_svg_magnitude_db_with_axes (& self , path : & str , width : u32 , height : u32 , label : & str ,) -> std :: io :: Result < () > { let mags : Vec < f64 > = self . data . iter () . map (| c | { let m = c . norm () ; if m > 0.0 { 20.0 * m . log10 () } else { - 120.0 } }) . collect () ; let s = Series { y : & mags , label } ; plot :: save_svg_time_series (path , width , height , & [s] , Some (self . sample_rate)) }",
-          "typed_args": [
-            {
-              "name": "self",
-              "rust_type": {
-                "Path": {
-                  "segments": [
-                    "Self"
-                  ],
-                  "args": []
-                }
-              },
-              "is_receiver": true
-            },
-            {
-              "name": "path",
-              "rust_type": {
-                "Reference": {
-                  "mutable": false,
-                  "inner": "Str"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "width",
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "height",
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "label",
-              "rust_type": {
-                "Reference": {
-                  "mutable": false,
-                  "inner": "Str"
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": "Unit",
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": "Str",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": "Str",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": "Unit",
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "save_svg_magnitude_db_multi",
-          "visibility": "pub",
-          "args": [
-            "path : & str",
-            "width : u32",
-            "height : u32",
-            "labeled_specs : & [(& Spectrum , & str)]"
-          ],
-          "return_type": "std :: io :: Result < () >",
-          "doc": "複数スペクトルの dB 振幅を重ね描き。全系列のサンプルレートが同一前提。",
-          "source_code": "# [doc = \" 複数スペクトルの dB 振幅を重ね描き。全系列のサンプルレートが同一前提。\"] pub fn save_svg_magnitude_db_multi (path : & str , width : u32 , height : u32 , labeled_specs : & [(& Spectrum , & str)] ,) -> std :: io :: Result < () > { if labeled_specs . is_empty () { return Ok (()) ; } let sr = labeled_specs [0] . 0 . sample_rate ; let mag_vecs : Vec < Vec < f64 > > = labeled_specs . iter () . map (| (sp , _) | { sp . data . iter () . map (| c | { let m = c . norm () ; if m > 0.0 { 20.0 * m . log10 () } else { - 120.0 } }) . collect () }) . collect () ; let series : Vec < Series > = mag_vecs . iter () . zip (labeled_specs . iter ()) . map (| (v , (_ , label)) | Series { y : v . as_slice () , label , }) . collect () ; plot :: save_svg_time_series (path , width , height , & series , Some (sr)) }",
-          "typed_args": [
-            {
-              "name": "path",
-              "rust_type": {
-                "Reference": {
-                  "mutable": false,
-                  "inner": "Str"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "width",
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "height",
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "labeled_specs",
-              "rust_type": {
-                "Reference": {
-                  "mutable": false,
-                  "inner": {
-                    "Slice": {
-                      "Tuple": [
-                        {
-                          "Reference": {
-                            "mutable": false,
-                            "inner": {
-                              "Path": {
-                                "segments": [
-                                  "Spectrum"
-                                ],
-                                "args": []
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "Reference": {
-                            "mutable": false,
-                            "inner": "Str"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": "Unit",
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": "Str",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "U32"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Slice": {
-                  "Tuple": [
-                    {
-                      "Reference": {
-                        "mutable": false,
-                        "inner": {
-                          "Path": {
-                            "segments": [
-                              "Spectrum"
-                            ],
-                            "args": []
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "Reference": {
-                        "mutable": false,
-                        "inner": "Str"
-                      }
-                    }
-                  ]
-                }
-              },
-              "supported": false,
-              "mode": null,
-              "reason": "slice boundaries are not supported; use Vec<T>",
-              "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": "Unit",
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        }
-      ]
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Spectrum",
-      "functions": []
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Spectrum",
-      "functions": []
-    },
-    {
-      "crate_name": "signal-processing",
       "target_struct": "Signal",
-      "functions": []
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Spectrum",
       "functions": []
     }
   ],
@@ -7549,489 +7555,6 @@
       "api_struct": "SignalProcessingApi",
       "api_crate_name": "signal-processing",
       "functions": [
-        {
-          "name": "pitch_hz",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "sample_rate : f64"
-          ],
-          "return_type": "Result < f64 >",
-          "doc": "YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.",
-          "source_code": "# [doc = \" YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.\"] pub fn pitch_hz (signal : Vec < f64 > , sample_rate : f64) -> Result < f64 > { if ! (8000.0 ..= 192000.0) . contains (& sample_rate) || signal . len () < 32 || signal . len () > 16384 || signal . iter () . any (| v | ! v . is_finite ()) { return Err (invalid_arg (\"Expected 32–16384 samples at 8–192 kHz\")) ; } let end = (signal . len () / 2) . min ((sample_rate / 55.0) . ceil () as usize) ; let n = signal . len () - end ; let mean = signal . iter () . sum :: < f64 > () / signal . len () as f64 ; if signal . iter () . map (| v | (v - mean) . powi (2)) . sum :: < f64 > () < 1e-6 * signal . len () as f64 { return Ok (0.0) ; } let mut scores = vec ! [1.0 ; end + 1] ; let mut total = 0. ; for lag in 1 ..= end { let d = signal [.. n] . iter () . zip (& signal [lag ..]) . map (| (x , y) | (x - y) . powi (2)) . sum :: < f64 > () ; total += d ; if total > 0. { scores [lag] = d * lag as f64 / total ; } let k = lag - 1 ; if k >= (sample_rate / 1500.) . floor () as usize && scores [k] < 0.15 && scores [k] <= scores [lag] && scores [k] < scores [k - 1] { let (a , b , c) = (scores [k - 1] , scores [k] , scores [lag]) ; let offset = if b == 0. { 0. } else { 0.5 * (a - c) / (a + c - 2. * b) } ; return Ok (sample_rate / (k as f64 + offset)) ; } } Ok (0.) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "sample_rate",
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": {
-                "Primitive": "F64"
-              },
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": {
-                  "Primitive": "F64"
-                },
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "evaluate_expression",
-          "visibility": "pub",
-          "args": [
-            "expression : String",
-            "definitions : String"
-          ],
-          "return_type": "std :: result :: Result < String , String >",
-          "doc": "",
-          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; for (name , f) in [(\"sin\" , f64 :: sin as fn (f64) -> f64) , (\"cos\" , f64 :: cos) , (\"exp\" , f64 :: exp) , (\"db\" , | x | 20.0 * x . abs () . log10 ()) ,] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x] => Ok (f (* x)) , _ => Err (\"Expected one argument\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
-          "typed_args": [
-            {
-              "name": "expression",
-              "rust_type": "String",
-              "is_receiver": false
-            },
-            {
-              "name": "definitions",
-              "rust_type": "String",
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": "String",
-              "err": "String"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": "String",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": "String",
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": "String",
-                "err": "String"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "conv_simple_f64",
-          "visibility": "pub",
-          "args": [
-            "x : Vec < f64 >",
-            "h : Vec < f64 >"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn conv_simple_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_simple_f64 (& x , & h) }",
-          "typed_args": [
-            {
-              "name": "x",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "h",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "conv_auto_f64",
-          "visibility": "pub",
-          "args": [
-            "x : Vec < f64 >",
-            "h : Vec < f64 >"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn conv_auto_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_auto_f64 (& x , & h) }",
-          "typed_args": [
-            {
-              "name": "x",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "h",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "decimate",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "factor : usize"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn decimate (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: decimate (& signal , factor) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "factor",
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "expand",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "factor : usize"
-          ],
-          "return_type": "Vec < f64 >",
-          "doc": "",
-          "source_code": "pub fn expand (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: expand (& signal , factor) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "factor",
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Vec": {
-              "Primitive": "F64"
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "USize"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Vec": {
-                "Primitive": "F64"
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
-        {
-          "name": "dft_magnitudes",
-          "visibility": "pub",
-          "args": [
-            "signal : Vec < f64 >",
-            "sample_rate : f64"
-          ],
-          "return_type": "Result < Vec < f64 > >",
-          "doc": "",
-          "source_code": "pub fn dft_magnitudes (signal : Vec < f64 > , sample_rate : f64) -> Result < Vec < f64 > > { if ! sample_rate . is_finite () || sample_rate <= 0.0 { return Err (invalid_arg (\"sample_rate must be a finite number > 0\")) ; } let sig = crate :: signal :: Signal :: new (signal , sample_rate) ; Ok (sig . dft () . magnitudes ()) }",
-          "typed_args": [
-            {
-              "name": "signal",
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "is_receiver": false
-            },
-            {
-              "name": "sample_rate",
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "is_receiver": false
-            }
-          ],
-          "typed_return": {
-            "Result": {
-              "ok": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "err": null
-            }
-          },
-          "codec_args": [
-            {
-              "rust_type": {
-                "Vec": {
-                  "Primitive": "F64"
-                }
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            },
-            {
-              "rust_type": {
-                "Primitive": "F64"
-              },
-              "supported": true,
-              "mode": "native",
-              "reason": null,
-              "recommendation": null
-            }
-          ],
-          "codec_return": {
-            "rust_type": {
-              "Result": {
-                "ok": {
-                  "Vec": {
-                    "Primitive": "F64"
-                  }
-                },
-                "err": null
-              }
-            },
-            "supported": true,
-            "mode": "native",
-            "reason": null,
-            "recommendation": null
-          }
-        },
         {
           "name": "design_fir_lowpass_taps",
           "visibility": "pub",
@@ -8971,6 +8494,489 @@
           }
         },
         {
+          "name": "pitch_hz",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "sample_rate : f64"
+          ],
+          "return_type": "Result < f64 >",
+          "doc": "YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.",
+          "source_code": "# [doc = \" YIN cumulative mean normalized difference. Zero denotes an unvoiced frame.\"] pub fn pitch_hz (signal : Vec < f64 > , sample_rate : f64) -> Result < f64 > { if ! (8000.0 ..= 192000.0) . contains (& sample_rate) || signal . len () < 32 || signal . len () > 16384 || signal . iter () . any (| v | ! v . is_finite ()) { return Err (invalid_arg (\"Expected 32–16384 samples at 8–192 kHz\")) ; } let end = (signal . len () / 2) . min ((sample_rate / 55.0) . ceil () as usize) ; let n = signal . len () - end ; let mean = signal . iter () . sum :: < f64 > () / signal . len () as f64 ; if signal . iter () . map (| v | (v - mean) . powi (2)) . sum :: < f64 > () < 1e-6 * signal . len () as f64 { return Ok (0.0) ; } let mut scores = vec ! [1.0 ; end + 1] ; let mut total = 0. ; for lag in 1 ..= end { let d = signal [.. n] . iter () . zip (& signal [lag ..]) . map (| (x , y) | (x - y) . powi (2)) . sum :: < f64 > () ; total += d ; if total > 0. { scores [lag] = d * lag as f64 / total ; } let k = lag - 1 ; if k >= (sample_rate / 1500.) . floor () as usize && scores [k] < 0.15 && scores [k] <= scores [lag] && scores [k] < scores [k - 1] { let (a , b , c) = (scores [k - 1] , scores [k] , scores [lag]) ; let offset = if b == 0. { 0. } else { 0.5 * (a - c) / (a + c - 2. * b) } ; return Ok (sample_rate / (k as f64 + offset)) ; } } Ok (0.) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "sample_rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Primitive": "F64"
+              },
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Primitive": "F64"
+                },
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "evaluate_expression",
+          "visibility": "pub",
+          "args": [
+            "expression : String",
+            "definitions : String"
+          ],
+          "return_type": "std :: result :: Result < String , String >",
+          "doc": "",
+          "source_code": "pub fn evaluate_expression (expression : String , definitions : String ,) -> std :: result :: Result < String , String > { let mut e = algebraic :: expr :: scalar_evaluator () ; e . define (& definitions , algebraic :: expr :: finite) ? ; for (name , f) in [(\"sin\" , f64 :: sin as fn (f64) -> f64) , (\"cos\" , f64 :: cos) , (\"exp\" , f64 :: exp) , (\"db\" , | x | 20.0 * x . abs () . log10 ()) ,] { e . functions . insert (name . into () , Box :: new (move | args | match args { [x] => Ok (f (* x)) , _ => Err (\"Expected one argument\" . into ()) , }) ,) ; } let result = e . evaluate (& expression) ? ; if ! result . is_finite () { return Err (\"Non-finite result\" . into ()) ; } Ok (result . to_string ()) }",
+          "typed_args": [
+            {
+              "name": "expression",
+              "rust_type": "String",
+              "is_receiver": false
+            },
+            {
+              "name": "definitions",
+              "rust_type": "String",
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": "String",
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": "String",
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": "String",
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "conv_simple_f64",
+          "visibility": "pub",
+          "args": [
+            "x : Vec < f64 >",
+            "h : Vec < f64 >"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn conv_simple_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_simple_f64 (& x , & h) }",
+          "typed_args": [
+            {
+              "name": "x",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "h",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "conv_auto_f64",
+          "visibility": "pub",
+          "args": [
+            "x : Vec < f64 >",
+            "h : Vec < f64 >"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn conv_auto_f64 (x : Vec < f64 > , h : Vec < f64 >) -> Vec < f64 > { dft :: conv_auto_f64 (& x , & h) }",
+          "typed_args": [
+            {
+              "name": "x",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "h",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "decimate",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "factor : usize"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn decimate (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: decimate (& signal , factor) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "factor",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "expand",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "factor : usize"
+          ],
+          "return_type": "Vec < f64 >",
+          "doc": "",
+          "source_code": "pub fn expand (signal : Vec < f64 > , factor : usize) -> Vec < f64 > { sampling :: expand (& signal , factor) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "factor",
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Vec": {
+              "Primitive": "F64"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "USize"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Vec": {
+                "Primitive": "F64"
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
+          "name": "dft_magnitudes",
+          "visibility": "pub",
+          "args": [
+            "signal : Vec < f64 >",
+            "sample_rate : f64"
+          ],
+          "return_type": "Result < Vec < f64 > >",
+          "doc": "",
+          "source_code": "pub fn dft_magnitudes (signal : Vec < f64 > , sample_rate : f64) -> Result < Vec < f64 > > { if ! sample_rate . is_finite () || sample_rate <= 0.0 { return Err (invalid_arg (\"sample_rate must be a finite number > 0\")) ; } let sig = crate :: signal :: Signal :: new (signal , sample_rate) ; Ok (sig . dft () . magnitudes ()) }",
+          "typed_args": [
+            {
+              "name": "signal",
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "is_receiver": false
+            },
+            {
+              "name": "sample_rate",
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "err": null
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Vec": {
+                  "Primitive": "F64"
+                }
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            },
+            {
+              "rust_type": {
+                "Primitive": "F64"
+              },
+              "supported": true,
+              "mode": "native",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Vec": {
+                    "Primitive": "F64"
+                  }
+                },
+                "err": null
+              }
+            },
+            "supported": true,
+            "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        },
+        {
           "name": "image_convolve2d_simple_f32",
           "visibility": "pub",
           "args": [
@@ -9382,100 +9388,6 @@
     },
     {
       "crate_name": "signal-processing",
-      "target_struct": "Signal",
-      "function": "from_slice",
-      "position": "arg:data",
-      "rust_type": {
-        "Slice": {
-          "Primitive": "F64"
-        }
-      },
-      "reason": "slice boundaries are not supported; use Vec<T>",
-      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Signal",
-      "function": "data",
-      "position": "return",
-      "rust_type": {
-        "Slice": {
-          "Primitive": "F64"
-        }
-      },
-      "reason": "slice boundaries are not supported; use Vec<T>",
-      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Signal",
-      "function": "data_mut",
-      "position": "return",
-      "rust_type": {
-        "Slice": {
-          "Primitive": "F64"
-        }
-      },
-      "reason": "slice boundaries are not supported; use Vec<T>",
-      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Signal",
-      "function": "to_complex_vec",
-      "position": "return",
-      "rust_type": {
-        "Vec": {
-          "Path": {
-            "segments": [
-              "Complex"
-            ],
-            "args": [
-              {
-                "Primitive": "F64"
-              }
-            ]
-          }
-        }
-      },
-      "reason": "Vec inner type is not supported: Complex<f64>",
-      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-    },
-    {
-      "crate_name": "signal-processing",
-      "target_struct": "Signal",
-      "function": "save_svg_multi",
-      "position": "arg:labeled_signals",
-      "rust_type": {
-        "Slice": {
-          "Tuple": [
-            {
-              "Reference": {
-                "mutable": false,
-                "inner": {
-                  "Path": {
-                    "segments": [
-                      "Signal"
-                    ],
-                    "args": []
-                  }
-                }
-              }
-            },
-            {
-              "Reference": {
-                "mutable": false,
-                "inner": "Str"
-              }
-            }
-          ]
-        }
-      },
-      "reason": "slice boundaries are not supported; use Vec<T>",
-      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
-    },
-    {
-      "crate_name": "signal-processing",
       "target_struct": "Spectrum",
       "function": "new",
       "position": "arg:data",
@@ -9562,6 +9474,100 @@
                   "Path": {
                     "segments": [
                       "Spectrum"
+                    ],
+                    "args": []
+                  }
+                }
+              }
+            },
+            {
+              "Reference": {
+                "mutable": false,
+                "inner": "Str"
+              }
+            }
+          ]
+        }
+      },
+      "reason": "slice boundaries are not supported; use Vec<T>",
+      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Signal",
+      "function": "from_slice",
+      "position": "arg:data",
+      "rust_type": {
+        "Slice": {
+          "Primitive": "F64"
+        }
+      },
+      "reason": "slice boundaries are not supported; use Vec<T>",
+      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Signal",
+      "function": "data",
+      "position": "return",
+      "rust_type": {
+        "Slice": {
+          "Primitive": "F64"
+        }
+      },
+      "reason": "slice boundaries are not supported; use Vec<T>",
+      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Signal",
+      "function": "data_mut",
+      "position": "return",
+      "rust_type": {
+        "Slice": {
+          "Primitive": "F64"
+        }
+      },
+      "reason": "slice boundaries are not supported; use Vec<T>",
+      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Signal",
+      "function": "to_complex_vec",
+      "position": "return",
+      "rust_type": {
+        "Vec": {
+          "Path": {
+            "segments": [
+              "Complex"
+            ],
+            "args": [
+              {
+                "Primitive": "F64"
+              }
+            ]
+          }
+        }
+      },
+      "reason": "Vec inner type is not supported: Complex<f64>",
+      "recommendation": "use a supported native boundary type, an explicit string facade, or a serde DTO"
+    },
+    {
+      "crate_name": "signal-processing",
+      "target_struct": "Signal",
+      "function": "save_svg_multi",
+      "position": "arg:labeled_signals",
+      "rust_type": {
+        "Slice": {
+          "Tuple": [
+            {
+              "Reference": {
+                "mutable": false,
+                "inner": {
+                  "Path": {
+                    "segments": [
+                      "Signal"
                     ],
                     "args": []
                   }

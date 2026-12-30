@@ -61,6 +61,10 @@ export { DtoPoint } from "./wrappers/coding";
 export type { DtoPointDto, DtoLabelDto } from "./wrappers/coding";
 export { RationalMatrix, RationalMatrixDto, ExactMatrix, NumericMatrix } from "./wrappers/linalg";
 export type { RationalValueDto, RationalMatrixValueDto, ExactMatrixValueDto, ExactLuDto, ExactQrDto, ExactSvdDto, ExactEigenDto, NumericMatrixValueDto, NumericLuDto, NumericQrDto, NumericSvdDto, NumericEigenDto } from "./wrappers/linalg";
+export { ExactPolynomial } from "./wrappers/polynomial";
+export type { ExactPolynomialValueDto, FormattedRootDto, PolynomialRootsDto } from "./wrappers/polynomial";
+export { KalmanStep, LinearSystem, RegressionData, KalmanSeries, MixtureData, BayesianData, BayesianPrecisionData, BayesianEmData, StatSample, SamplePair, SampleGroups, CountTable, GoodnessOfFit, Proportion, ProportionPair } from "./wrappers/statistics";
+export type { KalmanStepValueDto, KalmanStepResultDto, LinearSystemValueDto, RegressionDataValueDto, KalmanSeriesValueDto, MixtureDataValueDto, BayesianDataValueDto, BayesianPrecisionDataValueDto, BayesianEmDataValueDto, DescriptiveStatsDto, TestResultDto, RegressionResultDto, LogisticRegressionDto, KalmanFilterRunDto, GaussianMixtureFitDto, RegularizedRegressionDto, BayesianPosteriorDto, BayesianEmDto, StatSampleValueDto, SamplePairValueDto, SampleGroupsValueDto, CountTableValueDto, GoodnessOfFitValueDto, ProportionValueDto, ProportionPairValueDto } from "./wrappers/statistics";
 // </inspector:type-api-exports>
 
 // <inspector:generated-api-exports>

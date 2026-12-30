@@ -40,3 +40,20 @@ This keeps hand-written helpers and generated API surfaces separate:
 
 `web-app/generated/client-sdk` is the only SDK output target. The repository
 does not maintain a second root-level SDK workspace.
+
+## 型付きの計算結果を使う
+
+SDK 初期化後、公開エントリから生成クラスを読み込む。画面用に Rust と同じ型を再定義する必要はない。
+
+```ts
+import { ExactPolynomial, SamplePair, StatSample } from "@my-project/client-sdk";
+
+const { roots } = ExactPolynomial.fromDto({ coefficients: ["1/2", "-1", "1/2"] }).solve();
+const stats = StatSample.fromDto({ data: [1, 2, 3] }).describe();
+const fit = SamplePair.fromDto({ x: [1, 2, 3], y: [2, 4, 6] }).simpleLinearRegression();
+```
+
+- 多項式の係数は定数項から昇べき順に渡す。分数は文字列で保持し、解は重複を含む `{ text, latex }` の配列で返す。
+- 統計の検定結果で自由度や信頼区間などが定義されない場合、直接の数値 DTO では `NaN`、従来の JSON では `null`、画面用の `StatisticsApi` では `undefined` になる。
+- `RegressionData`、`MixtureData`、`BayesianData` などは行列を行ごとの配列で受け取る。`KalmanStep` は予測と補正を一回実行し、`KalmanSeries` は観測列全体を処理する。
+- 互換用の `PolynomialSolverHelper.solveRationalFormatted` と `StatisticsApi` の記述統計・検定・単回帰は型付き API を利用する。従来の Rust 文字列 API も同じ計算処理を呼び出す。既存の乱数生成、SVG、手動 WASM の互換関数は引き続き利用できる。

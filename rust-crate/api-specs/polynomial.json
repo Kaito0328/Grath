@@ -10,6 +10,49 @@
       "dto_enabled": false
     },
     {
+      "name": "ExactPolynomialValue",
+      "crate_name": "polynomial",
+      "doc": "",
+      "fields": [
+        "coefficients: Vec < String >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "FormattedRoot",
+      "crate_name": "polynomial",
+      "doc": "",
+      "fields": [
+        "latex: String",
+        "text: String"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "PolynomialRoots",
+      "crate_name": "polynomial",
+      "doc": "",
+      "fields": [
+        "roots: Vec < FormattedRoot >"
+      ],
+      "enum_variants": [],
+      "dto_candidate": true,
+      "dto_enabled": true
+    },
+    {
+      "name": "ExactPolynomialApi",
+      "crate_name": "polynomial",
+      "doc": "",
+      "fields": [],
+      "enum_variants": [],
+      "dto_candidate": false,
+      "dto_enabled": false
+    },
+    {
       "name": "Polynomial",
       "crate_name": "polynomial",
       "doc": "",
@@ -171,7 +214,7 @@
           ],
           "return_type": "std :: result :: Result < String , String >",
           "doc": "Coefficients in ascending order. Preserve multiplicity and exact root formatting.",
-          "source_code": "# [doc = \" Coefficients in ascending order. Preserve multiplicity and exact root formatting.\"] pub fn solve_rational (coeffs : String) -> std :: result :: Result < String , String > { let values = coeffs . split (',') . map (| s | s . trim () . parse :: < algebraic :: rational :: Rational > ()) . collect :: < Result < Vec < _ > , _ > > () . map_err (| e | e . to_string ()) ? ; let roots = crate :: solver :: PolynomialSolver :: solve_rational (values) ; let output : Vec < _ > = roots . iter () . map (| root | serde_json :: json ! ({ \"text\" : root . to_string () , \"latex\" : root . to_latex () })) . collect () ; serde_json :: to_string (& output) . map_err (| e | e . to_string ()) }",
+          "source_code": "# [doc = \" Coefficients in ascending order. Preserve multiplicity and exact root formatting.\"] pub fn solve_rational (coeffs : String) -> std :: result :: Result < String , String > { let input = ExactPolynomialValue { coefficients : coeffs . split (',') . map (String :: from) . collect () , } ; let result = ExactPolynomialApi :: solve (input) ? ; serde_json :: to_string (& result . roots) . map_err (| e | e . to_string ()) }",
           "typed_args": [
             {
               "name": "coeffs",
@@ -322,6 +365,84 @@
             },
             "supported": true,
             "mode": "native",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    },
+    {
+      "crate_name": "polynomial",
+      "target_struct": "ExactPolynomialApi",
+      "functions": [
+        {
+          "name": "solve",
+          "visibility": "pub",
+          "args": [
+            "value : ExactPolynomialValue"
+          ],
+          "return_type": "std :: result :: Result < PolynomialRoots , String >",
+          "doc": "",
+          "source_code": "pub fn solve (value : ExactPolynomialValue) -> std :: result :: Result < PolynomialRoots , String > { let values = value . coefficients . iter () . map (| s | s . trim () . parse :: < algebraic :: rational :: Rational > ()) . collect :: < Result < Vec < _ > , _ > > () . map_err (| e | e . to_string ()) ? ; let roots = crate :: solver :: PolynomialSolver :: solve_rational (values) . into_iter () . map (| root | FormattedRoot { text : root . to_string () , latex : root . to_latex () , }) . collect () ; Ok (PolynomialRoots { roots }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactPolynomialValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "PolynomialRoots"
+                  ],
+                  "args": []
+                }
+              },
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactPolynomialValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "PolynomialRoots"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "dto",
             "reason": null,
             "recommendation": null
           }
@@ -434,7 +555,7 @@
           ],
           "return_type": "std :: result :: Result < String , String >",
           "doc": "Coefficients in ascending order. Preserve multiplicity and exact root formatting.",
-          "source_code": "# [doc = \" Coefficients in ascending order. Preserve multiplicity and exact root formatting.\"] pub fn solve_rational (coeffs : String) -> std :: result :: Result < String , String > { let values = coeffs . split (',') . map (| s | s . trim () . parse :: < algebraic :: rational :: Rational > ()) . collect :: < Result < Vec < _ > , _ > > () . map_err (| e | e . to_string ()) ? ; let roots = crate :: solver :: PolynomialSolver :: solve_rational (values) ; let output : Vec < _ > = roots . iter () . map (| root | serde_json :: json ! ({ \"text\" : root . to_string () , \"latex\" : root . to_latex () })) . collect () ; serde_json :: to_string (& output) . map_err (| e | e . to_string ()) }",
+          "source_code": "# [doc = \" Coefficients in ascending order. Preserve multiplicity and exact root formatting.\"] pub fn solve_rational (coeffs : String) -> std :: result :: Result < String , String > { let input = ExactPolynomialValue { coefficients : coeffs . split (',') . map (String :: from) . collect () , } ; let result = ExactPolynomialApi :: solve (input) ? ; serde_json :: to_string (& result . roots) . map_err (| e | e . to_string ()) }",
           "typed_args": [
             {
               "name": "coeffs",
@@ -592,7 +713,95 @@
       ]
     }
   ],
-  "type_apis": [],
+  "type_apis": [
+    {
+      "crate_name": "polynomial",
+      "api_struct": "ExactPolynomialApi",
+      "target_type": {
+        "Path": {
+          "segments": [
+            "ExactPolynomialValue"
+          ],
+          "args": []
+        }
+      },
+      "ts_name": "ExactPolynomial",
+      "functions": [
+        {
+          "name": "solve",
+          "visibility": "pub",
+          "args": [
+            "value : ExactPolynomialValue"
+          ],
+          "return_type": "std :: result :: Result < PolynomialRoots , String >",
+          "doc": "",
+          "source_code": "pub fn solve (value : ExactPolynomialValue) -> std :: result :: Result < PolynomialRoots , String > { let values = value . coefficients . iter () . map (| s | s . trim () . parse :: < algebraic :: rational :: Rational > ()) . collect :: < Result < Vec < _ > , _ > > () . map_err (| e | e . to_string ()) ? ; let roots = crate :: solver :: PolynomialSolver :: solve_rational (values) . into_iter () . map (| root | FormattedRoot { text : root . to_string () , latex : root . to_latex () , }) . collect () ; Ok (PolynomialRoots { roots }) }",
+          "typed_args": [
+            {
+              "name": "value",
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactPolynomialValue"
+                  ],
+                  "args": []
+                }
+              },
+              "is_receiver": false
+            }
+          ],
+          "typed_return": {
+            "Result": {
+              "ok": {
+                "Path": {
+                  "segments": [
+                    "PolynomialRoots"
+                  ],
+                  "args": []
+                }
+              },
+              "err": "String"
+            }
+          },
+          "codec_args": [
+            {
+              "rust_type": {
+                "Path": {
+                  "segments": [
+                    "ExactPolynomialValue"
+                  ],
+                  "args": []
+                }
+              },
+              "supported": true,
+              "mode": "dto",
+              "reason": null,
+              "recommendation": null
+            }
+          ],
+          "codec_return": {
+            "rust_type": {
+              "Result": {
+                "ok": {
+                  "Path": {
+                    "segments": [
+                      "PolynomialRoots"
+                    ],
+                    "args": []
+                  }
+                },
+                "err": "String"
+              }
+            },
+            "supported": true,
+            "mode": "dto",
+            "reason": null,
+            "recommendation": null
+          }
+        }
+      ]
+    }
+  ],
   "unsupported": [
     {
       "crate_name": "polynomial",

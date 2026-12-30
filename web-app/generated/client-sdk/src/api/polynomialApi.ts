@@ -7,29 +7,11 @@ import { requireTrimmed, withReady } from "./runtime";
 
 // DTOs (serializable shapes). The classes below store these DTOs internally.
 
-export type PolynomialApiDTO = W.PolynomialApiDto;
+export type ExactPolynomialValueDTO = W.ExactPolynomialValueDto;
 
-export type PolynomialDTO = W.PolynomialDto;
+export type FormattedRootDTO = W.FormattedRootDto;
 
-export type PolyStyleDTO = W.PolyStyleDto;
-
-export type PolyDisplayDTO = W.PolyDisplayDto;
-
-export type RfDisplayDTO = W.RfDisplayDto;
-
-export type RationalFunctionDTO = W.RationalFunctionDto;
-
-export type PoleDTO = W.PoleDto;
-
-export type PoleTermDTO = W.PoleTermDto;
-
-export type PartialFractionExpansionDTO = W.PartialFractionExpansionDto;
-
-export type PolynomialSolverDTO = W.PolynomialSolverDto;
-
-export type RootMethodDTO = W.RootMethodDto;
-
-export type RootDTO = W.RootDto;
+export type PolynomialRootsDTO = W.PolynomialRootsDto;
 
 
 // Shared helpers
@@ -39,18 +21,18 @@ function requireSafeInteger(n: number, name: string) {
 }
 
 
-export class PolynomialApi {
-  private readonly _dto: PolynomialApiDTO;
+export class ExactPolynomialValue {
+  private readonly _dto: ExactPolynomialValueDTO;
 
-  private constructor(dto: PolynomialApiDTO) {
+  private constructor(dto: ExactPolynomialValueDTO) {
     this._dto = dto;
   }
 
-  static fromDTO(dto: PolynomialApiDTO) {
-    return new PolynomialApi(dto);
+  static fromDTO(dto: ExactPolynomialValueDTO) {
+    return new ExactPolynomialValue(dto);
   }
 
-  toDTO(): PolynomialApiDTO {
+  toDTO(): ExactPolynomialValueDTO {
     return this._dto;
   }
 
@@ -65,18 +47,18 @@ export class PolynomialApi {
 
 }
 
-export class Polynomial {
-  private readonly _dto: PolynomialDTO;
+export class FormattedRoot {
+  private readonly _dto: FormattedRootDTO;
 
-  private constructor(dto: PolynomialDTO) {
+  private constructor(dto: FormattedRootDTO) {
     this._dto = dto;
   }
 
-  static fromDTO(dto: PolynomialDTO) {
-    return new Polynomial(dto);
+  static fromDTO(dto: FormattedRootDTO) {
+    return new FormattedRoot(dto);
   }
 
-  toDTO(): PolynomialDTO {
+  toDTO(): FormattedRootDTO {
     return this._dto;
   }
 
@@ -91,252 +73,18 @@ export class Polynomial {
 
 }
 
-export class PolyStyle {
-  private readonly _dto: PolyStyleDTO;
+export class PolynomialRoots {
+  private readonly _dto: PolynomialRootsDTO;
 
-  private constructor(dto: PolyStyleDTO) {
+  private constructor(dto: PolynomialRootsDTO) {
     this._dto = dto;
   }
 
-  static fromDTO(dto: PolyStyleDTO) {
-    return new PolyStyle(dto);
+  static fromDTO(dto: PolynomialRootsDTO) {
+    return new PolynomialRoots(dto);
   }
 
-  toDTO(): PolyStyleDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class PolyDisplay {
-  private readonly _dto: PolyDisplayDTO;
-
-  private constructor(dto: PolyDisplayDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: PolyDisplayDTO) {
-    return new PolyDisplay(dto);
-  }
-
-  toDTO(): PolyDisplayDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class RfDisplay {
-  private readonly _dto: RfDisplayDTO;
-
-  private constructor(dto: RfDisplayDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: RfDisplayDTO) {
-    return new RfDisplay(dto);
-  }
-
-  toDTO(): RfDisplayDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class RationalFunction {
-  private readonly _dto: RationalFunctionDTO;
-
-  private constructor(dto: RationalFunctionDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: RationalFunctionDTO) {
-    return new RationalFunction(dto);
-  }
-
-  toDTO(): RationalFunctionDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class Pole {
-  private readonly _dto: PoleDTO;
-
-  private constructor(dto: PoleDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: PoleDTO) {
-    return new Pole(dto);
-  }
-
-  toDTO(): PoleDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class PoleTerm {
-  private readonly _dto: PoleTermDTO;
-
-  private constructor(dto: PoleTermDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: PoleTermDTO) {
-    return new PoleTerm(dto);
-  }
-
-  toDTO(): PoleTermDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class PartialFractionExpansion {
-  private readonly _dto: PartialFractionExpansionDTO;
-
-  private constructor(dto: PartialFractionExpansionDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: PartialFractionExpansionDTO) {
-    return new PartialFractionExpansion(dto);
-  }
-
-  toDTO(): PartialFractionExpansionDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class PolynomialSolver {
-  private readonly _dto: PolynomialSolverDTO;
-
-  private constructor(dto: PolynomialSolverDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: PolynomialSolverDTO) {
-    return new PolynomialSolver(dto);
-  }
-
-  toDTO(): PolynomialSolverDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class RootMethod {
-  private readonly _dto: RootMethodDTO;
-
-  private constructor(dto: RootMethodDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: RootMethodDTO) {
-    return new RootMethod(dto);
-  }
-
-  toDTO(): RootMethodDTO {
-    return this._dto;
-  }
-
-  toString(): string {
-
-    return JSON.stringify(this._dto);
-
-  }
-
-
-
-
-}
-
-export class Root {
-  private readonly _dto: RootDTO;
-
-  private constructor(dto: RootDTO) {
-    this._dto = dto;
-  }
-
-  static fromDTO(dto: RootDTO) {
-    return new Root(dto);
-  }
-
-  toDTO(): RootDTO {
+  toDTO(): PolynomialRootsDTO {
     return this._dto;
   }
 
