@@ -38,7 +38,9 @@ pub fn arithmetic_sum(a0: E, d: E, n: E) -> E {
 pub fn arith_geom_sum(a0: E, d: E, r: E, n: E) -> E {
     // sum_{k=0}^{n} (a0 + k d) r^k = a0 * S_geom + d * ( (r - (n+1) r^{n+1} + n r^{n+2}) / (1-r)^2 )
     let one = E::int(1);
-    if r == one { return arithmetic_sum(a0, d, n); }
+    if r == one {
+        return arithmetic_sum(a0, d, n);
+    }
     let s_geom = geometric_sum(r.clone(), n.clone());
     let n1 = E::add(vec![n.clone(), one.clone()]).simplify();
     let r_n1 = E::pow(r.clone(), n1.clone());

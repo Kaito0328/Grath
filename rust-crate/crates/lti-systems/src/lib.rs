@@ -6,9 +6,9 @@ pub mod diagram;
 pub mod discrete;
 pub mod error;
 mod margins;
-mod sampling;
 pub mod plot;
 mod responses;
+mod sampling;
 pub mod statespace;
 pub mod symbolic;
 pub mod transfer; // deprecated placeholder

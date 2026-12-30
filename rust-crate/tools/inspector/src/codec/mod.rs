@@ -5,6 +5,7 @@
 //! generator, but the meaning of a Rust type at the WASM/TS/test boundary belongs here.
 
 pub mod registry;
+mod report;
 pub mod type_api;
 pub mod type_model;
 

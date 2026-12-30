@@ -42,11 +42,8 @@ fn color_filter_pipeline() {
         g.as_mut_slice()[i] = gg;
         b.as_mut_slice()[i] = bb;
     }
-    let out_dir = Path::new(crate_dir)
-        .join("img")
-        .join("test_out")
-        .join("color");
-    let _ = fs::create_dir_all(&out_dir);
+    let out_dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("color");
+    fs::create_dir_all(&out_dir).unwrap();
     let gr = gaussian_blur_u8(&r, 1.2, 2, Border::Reflect);
     let gg = gaussian_blur_u8(&g, 1.2, 2, Border::Reflect);
     let gb = gaussian_blur_u8(&b, 1.2, 2, Border::Reflect);

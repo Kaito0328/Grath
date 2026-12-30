@@ -10,6 +10,15 @@ const compat = new FlatCompat({
   baseDirectory: path.resolve('.'),
 })
 
+const rawHtmlRules = [
+  {
+    selector:
+      'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^(a|article|aside|button|div|footer|form|h1|h2|h3|h4|h5|h6|header|img|input|label|li|main|nav|ol|option|p|section|select|span|textarea|ul)$/]',
+    message:
+      'Do not use raw HTML tags; use design primitives/base components instead.',
+  },
+]
+
 export default tseslint.config([
   {
   ignores: [
@@ -57,15 +66,26 @@ export default tseslint.config([
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/design/**'],
     rules: {
-      'no-restricted-syntax': [
-        'error',
+      'no-restricted-syntax': ['error', ...rawHtmlRules],
+    },
+  },
+  {
+    files: ['src/{app,features,shared}/**/*.{ts,tsx}'],
+    ignores: ['src/shared/wasm/**'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        ...rawHtmlRules,
         {
-          selector:
-            'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^(a|article|aside|button|div|footer|form|h1|h2|h3|h4|h5|h6|header|img|input|label|li|main|nav|ol|option|p|section|select|span|textarea|ul)$/]',
-          message:
-            'Do not use raw HTML tags; use design primitives/base components instead.',
+          selector: 'ImportExpression[source.value=/^(wasm-lib|.*wasm-pkg)/]',
+          message: 'WASM の読み込みは shared/wasm に集約してください。',
         },
       ],
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['wasm-lib', 'wasm-lib/*', '**/wasm-pkg', '**/wasm-pkg/**'],
+          message: '画面では SDK を使用し、WASM の初期化は shared/wasm に集約してください。',
+        }],
+      }],
     },
   },
 ])

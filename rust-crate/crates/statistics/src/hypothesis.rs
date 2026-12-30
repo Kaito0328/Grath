@@ -1,6 +1,10 @@
 use crate::common::{clean_finite, welford_sample_variance};
 use crate::distribution::continuous::{
-    chi_square::ChiSquare, core::Distribution, f::F, normal::Normal, t::{T, student_cdf, student_quantile},
+    chi_square::ChiSquare,
+    core::Distribution,
+    f::F,
+    normal::Normal,
+    t::{student_cdf, student_quantile, T},
 };
 use crate::error::{Result, StatisticsError};
 
@@ -261,8 +265,15 @@ pub fn chisq_gof(obs: &[f64], exp: &[f64], tail: Tail) -> Result<TestResult> {
     }
     let total: f64 = obs.iter().sum();
     let expected: f64 = exp.iter().sum();
-    if !total.is_finite() || !expected.is_finite() || total <= 0.0 || (total - expected).abs() > total * 1e-8 {
-        return Err(StatisticsError::DomainError { what: "chisq_gof", details: "totals must match and be positive" });
+    if !total.is_finite()
+        || !expected.is_finite()
+        || total <= 0.0
+        || (total - expected).abs() > total * 1e-8
+    {
+        return Err(StatisticsError::DomainError {
+            what: "chisq_gof",
+            details: "totals must match and be positive",
+        });
     }
     let stat: f64 = obs
         .iter()

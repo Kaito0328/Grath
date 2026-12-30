@@ -39,12 +39,13 @@ cargo build -p inspector --release
 
 実行内容:
 
-1. `spec`
-2. `runner`
-3. `wasm-gen`
-4. `wasm-build`
-5. `ts`
-6. `ts-test`
+1. API spec を生成し、単一 crate の指定時は公開 marker を検証する。
+2. WASM の依存関係とフロントエンドのエラー定義を同期する。
+3. Rust テストランナーと共通 dispatcher を更新する。
+4. WASM ソースと対応する DTO export を生成し、wasm-pack でビルドする。
+5. 手書き SDK のひな型を同期し、TypeScript wrapper、API、テストを生成する。
+
+`-n` は個別ファイルの生成対象を絞る。dispatcher や SDK の共通 export は他の crate の登録も維持する。
 
 ```bash
 cargo run -p inspector --
@@ -162,6 +163,14 @@ cargo run -p inspector -- ts
 cargo run -p inspector -- ts -n algebraic
 ```
 
+### 8.5. `ts-api`
+
+SDK のランタイムと対応する API クラスを生成し、[手書き互換 API](../../../docs/client-sdk-boundary.md) を同期します。
+
+```bash
+cargo run -p inspector -- ts-api -n algebraic
+```
+
 ### 9. `ts-test`
 
 YAML test_cases から TypeScript テスト（vitest）を生成します。
@@ -203,63 +212,41 @@ cargo run -p inspector -- test
 
 ---
 
-## 設定ファイル (`inspector_config.json`)
+## 設定ファイル
 
-ルートディレクトリに配置します。
+既定の設定は [rust-crate/inspector_config.json](../../inspector_config.json) にあります。
+`target_crates` が空の場合は crate を自動検出します。共通 YAML のファイル名も対象に加え、`ignored_crates` を除外します。
+WASM パッケージと TS の出力先は CLI の `--output-dir`、設定の `paths`、既定値の順に決まります。相対パスは rust-crate が基準です。
 
-```json
-{
-  "target_crates": [], // 空配列にしておくと自動検知される
-  "ignored_crates": ["common", "core", "wasm", "integration-tests"], // 除外リスト
-  "test_runner": {
-    "imports": [ ... ],
-    "extra_attributes": [ ... ]
-  }
-}
+## 変更内容と担当モジュール
 
+| 変更内容 | src 内の編集先 |
+| --- | --- |
+| オプションとコマンドの振り分け | `cli.rs`、`main.rs` |
+| 一括実行の順番、単一 crate の検証、runner の登録 | `pipeline.rs` |
+| WASM の依存関係、モジュール登録、ビルド | `pipeline/wasm.rs` |
+| SDK 同期、公開名、TS 生成の呼び出し | `pipeline/sdk.rs`、`pipeline/bindings.rs`、`pipeline/typescript.rs` |
+| AST 走査、属性、marker、非対応項目の記録 | `parser.rs`、`parser/` |
+| 境界型の解釈、登録、変換方式の選択 | `codec/type_model.rs`、`codec/report.rs`、`codec/registry.rs` とその子モジュール |
+| WASM の出力 | `wasm_gen/`、手書き DTO 対応は `wasm_dto_gen/` |
+| TS の型と API の出力 | `ts_gen/`、`ts_api_gen.rs`、`ts_api_gen/runtime.rs` |
+| YAML に基づく Rust と TS のテスト生成 | `test_gen.rs` と `test_gen/`、`ts_test_gen.rs` と `ts_test_gen/` |
+
+公開 API の追加方法と境界型の扱いは [新クレート追加手順](../../../docs/adding-a-crate-e2e.md) を参照してください。
+Type API の対象型と依存先の型は `CodecRegistry` に登録します。DTO は明示指定を確認し、コレクションは要素型を含めて判定します。
+従来の文字列 API と手書き DTO 用の変換は互換性のため独立しています。
+
+## 生成器を修正したときの確認
+
+`rust-crate` で次を実行します。変換仕様を維持する変更では、実行前後で生成物の差分を確認します。
+
+```bash
+cargo test --locked -p inspector
+cargo run --locked -p inspector -- dev
+cargo test --locked -p integration-tests
+cd ../web-app
+npm test
+npm run audit:wasm -- --strict
 ```
 
-## 典型的なワークフロー
-
-1. **コード変更時**:
-   `cargo run -p inspector --`（= dev）
-2. **AI にテストを書かせた後**:
-   `cargo run -p inspector -- push-tests` (YAML -> Notion)
-3. **Notion でテストを修正した後**:
-   `cargo run -p inspector -- fetch-tests` (Notion -> YAML)
-4. **テスト実行**:
-   `cargo test -p integration-tests`
-
----
-
-## 公開ルール（Wasm/TS 自動化を壊さないための前提）
-
-このプロジェクトの自動化は「Rust の公開 API(pub)」を出発点にしますが、現状の Wasm 境界には制約があります。
-
-### 1) Wasm に出せる引数/返り値（現状）
-
-- プリミティブ: `i64/u64/...`（TS では `bigint`/`number` などへ）
-- `bool`
-- `String` / `&str`
-- 生成された Wasm wrapper 型（例: `WasmRational`）
-
-未対応（= そのままでは自動生成されない/されても動かない）:
-
-- `Vec<T>` などのコレクション
-- enum 的な型（例: `Token`）や、複雑なエラー型をそのまま JS へ公開
-
-### 2) TS テストケース運用（yml）
-
-- `integration-tests/test_cases/<crate>.yml` を正として、Rust 側/TS 側のテストを自動生成します。
-- `fromString` / `toString` による入出力が前提です。
-- wasm-bindgen が move 消費する値（`self` by-value / 引数 by-value）は、生成テストで `free()` しない設計にしています。
-
-### 3) 新しいクレート追加時の最小作業
-
-基本は以下だけで進められる状態を目標にしています。
-
-- 公開したい型/関数を `pub` にする
-- その型が `FromStr` / `Display`（少なくとも `fromString` / `toString` に相当）で扱えるようにする
-- `Vec<T>` を API 境界に出さない（必要なら、固定個引数の API に分ける等）
-
-この条件を満たす限り、`pipeline --preset dev` で生成物をまとめて更新できます。
+再現性と手書き WASM の検証範囲は [テストと CI](../../../docs/testing.md) を参照してください。

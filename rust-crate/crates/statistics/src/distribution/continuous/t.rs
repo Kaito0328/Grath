@@ -93,21 +93,39 @@ impl Distribution for T {
 }
 
 pub(crate) fn student_cdf(df: f64, x: f64) -> f64 {
-    let tail = 0.5 * regularized_beta(df / 2.0, 0.5, df / (df + x*x));
-    if x < 0.0 { tail } else { 1.0 - tail }
+    let tail = 0.5 * regularized_beta(df / 2.0, 0.5, df / (df + x * x));
+    if x < 0.0 {
+        tail
+    } else {
+        1.0 - tail
+    }
 }
 
 pub(crate) fn student_quantile(df: f64, p: f64) -> f64 {
-    if !(0.0..=1.0).contains(&p) { return f64::NAN; }
-    if p == 0.5 { return 0.0; }
-    if p > 0.5 { return -student_quantile(df, 1.0-p); }
-    if p == 0.0 { return f64::NEG_INFINITY; }
+    if !(0.0..=1.0).contains(&p) {
+        return f64::NAN;
+    }
+    if p == 0.5 {
+        return 0.0;
+    }
+    if p > 0.5 {
+        return -student_quantile(df, 1.0 - p);
+    }
+    if p == 0.0 {
+        return f64::NEG_INFINITY;
+    }
     let mut lo = -1.0;
     let mut hi = 0.0;
-    while student_cdf(df, lo) > p { lo *= 2.0; }
-    for _ in 0..64 {
-        let mid = lo/2.0 + hi/2.0;
-        if student_cdf(df, mid) < p { lo = mid; } else { hi = mid; }
+    while student_cdf(df, lo) > p {
+        lo *= 2.0;
     }
-    (lo + hi)/2.0
+    for _ in 0..64 {
+        let mid = lo / 2.0 + hi / 2.0;
+        if student_cdf(df, mid) < p {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    (lo + hi) / 2.0
 }

@@ -67,16 +67,20 @@ cargo run -p inspector -- dev -n <crate>
 ```bash
 # Rust
 cd rust-crate
-cargo test --workspace
+cargo test --locked --workspace
 
 # Web / 生成済み SDK の Vitest を含む
 cd ../web-app
+npm run typecheck
 npm test
+npm run audit:wasm -- --strict
 npm run build
 ```
 
 ## ドキュメント
 
+- [設計規約と300行の目安](docs/architecture.md)
+- [テストと CI の検証手順](docs/testing.md)
 - [ドキュメント一覧](docs/README.md)
 - [新クレート追加手順](docs/adding-a-crate-e2e.md)
 - [SDK の責務境界](docs/client-sdk-boundary.md)

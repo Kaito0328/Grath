@@ -37,22 +37,15 @@ jobs:
 
       - name: Check formatting
         working-directory: ./rust-crate
-        run: cargo fmt -- --check
+        run: cargo fmt --all -- --check
 
       - name: Clippy (workspace)
         working-directory: ./rust-crate
-        run: cargo clippy --workspace --all-targets
+        run: cargo clippy --locked --workspace --all-targets
 
-      - name: Tests (core crates)
+      - name: Test workspace including YAML integration tests
         working-directory: ./rust-crate
-        run: |
-          cargo test -p common
-          cargo test -p algebraic
-          cargo test -p inspector
-
-      - name: Tests (integration-tests)
-        working-directory: ./rust-crate
-        run: cargo test -p integration-tests
+        run: cargo test --locked --workspace --no-fail-fast
 
   generated-check:
     name: Generated files are up-to-date
@@ -74,18 +67,15 @@ jobs:
 
       - name: Re-generate error message maps
         working-directory: ./rust-crate
-        run: cargo run -p inspector -- error-messages
+        run: cargo run --locked -p inspector -- error-messages
 
       - name: Fail if generated files changed
         run: |
-          changed_files=$(git status --porcelain | awk '{print $2}')
-          echo "$changed_files" | grep -E '^(web-app/src/features/.*/config/errorCodeMessages\.generated\.ts|web-app/src/shared/errors/commonErrorCodeMessages\.generated\.ts)$' >/dev/null && {
-            echo "Generated files are out-of-date. Run: cargo run -p inspector -- error-messages"
-            git diff -- web-app/src/features web-app/src/shared/errors/commonErrorCodeMessages.generated.ts || true
+          changes=$(git status --porcelain --untracked-files=all)
+          if [[ -n "$changes" ]]; then
+            echo "$changes"
             exit 1
-          }
-          # A non-matching grep is expected when generated files are current.
-          true
+          fi
 
   web-app-check:
     name: web-app (test/build)
@@ -99,10 +89,21 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             web-app/package-lock.json
+
+      - name: Review source file sizes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE" =~ ^[0-9a-f]{40}$ && ! "$BASE" =~ ^0+$ ]]; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+            node scripts/check-size.mjs "$BASE"
+          else
+            node scripts/check-size.mjs
+          fi
 
       - name: Setup Rust (for wasm-pack)
         uses: dtolnay/rust-toolchain@stable
@@ -121,30 +122,49 @@ jobs:
       - name: Install wasm-pack
         uses: jetli/wasm-pack-action@v0.4.0
 
-      - name: Generate wasm/TS artifacts (inspector dev)
-        working-directory: ./rust-crate
-        run: cargo run -p inspector -- dev
-
-      - name: Fail if pipeline-generated artifacts changed
-        run: |
-          git diff --exit-code -- \
-            rust-crate/api-specs \
-            rust-crate/integration-tests/tests/common \
-            rust-crate/wasm/src \
-            web-app/generated/client-sdk
-
       - name: Install web-app dependencies
         working-directory: ./web-app
         run: npm ci
+
+      - name: Test committed SDK and WASM
+        working-directory: ./web-app
+        run: npm test
+
+      - name: Verify generated files and reproducibility
+        run: |
+          wasm=web-app/generated/client-sdk/wasm-pkg/wasm_lib_bg.wasm
+          git ls-files --error-unmatch "$wasm"
+          # Cargo の絶対パスが入るバイナリは同じ環境で2回生成して比較する。
+          for pass in 1 2; do
+            (cd rust-crate && cargo run --locked -p inspector -- dev)
+            changes=$(git status --porcelain --untracked-files=all -- . ":(exclude)$wasm")
+            if [[ -n "$changes" ]]; then
+              echo "$changes"
+              exit 1
+            fi
+            if [[ "$pass" == 1 ]]; then
+              sha256sum "$wasm" > "$RUNNER_TEMP/wasm.sha256"
+            else
+              sha256sum --check "$RUNNER_TEMP/wasm.sha256"
+            fi
+          done
 
       - name: web-app lint
         working-directory: ./web-app
         run: npm run lint
 
-      - name: web-app tests
+      - name: TypeScript
         working-directory: ./web-app
-        run: npm test
+        run: npm run typecheck
+
+      - name: Audit generated WASM tests
+        working-directory: ./web-app
+        run: npm run audit:wasm -- --strict
+
+      - name: Test UI and SDK contracts after generation
+        working-directory: ./web-app
+        run: npm test -- src/__tests__
 
       - name: web-app build
         working-directory: ./web-app
-        run: npm run build
+        run: npm exec -- next build

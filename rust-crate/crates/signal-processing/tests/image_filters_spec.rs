@@ -36,11 +36,8 @@ fn filter_suite_runs_and_saves() {
         Ok(i) => i,
         Err(_) => return,
     };
-    let out_dir = Path::new(crate_dir)
-        .join("img")
-        .join("test_out")
-        .join("filters");
-    let _ = fs::create_dir_all(&out_dir);
+    let out_dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("filters");
+    fs::create_dir_all(&out_dir).unwrap();
 
     let g = gaussian_blur_u8(&img, 1.2, 2, Border::Reflect);
     let s = sobel_magnitude_u8(&img, Border::Replicate);
@@ -82,11 +79,8 @@ fn dft_roundtrip_and_spectrum() {
         Err(_) => return,
     };
     let img = img_u8.map(|v| v as f32);
-    let out_dir = Path::new(crate_dir)
-        .join("img")
-        .join("test_out")
-        .join("dft");
-    let _ = fs::create_dir_all(&out_dir);
+    let out_dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("dft");
+    fs::create_dir_all(&out_dir).unwrap();
 
     let (mut r, mut i) = dft::dft2d(&img);
     dft::fftshift(&mut r, &mut i);

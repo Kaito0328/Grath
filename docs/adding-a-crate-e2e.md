@@ -223,10 +223,14 @@ UI 構成は状況に応じて:
 ```bash
 # Rust 側
 cd rust-crate
-cargo test -p <crate>
+cargo test --locked -p <crate> -p integration-tests
 
 # web-app 側（生成 SDK の Vitest も含む）
 cd ../web-app
+npm run typecheck
 npm test
+npm run audit:wasm -- --strict
 npm run build
 ```
+
+ワークスペース全体と生成物の再現性は [検証手順](testing.md) を参照してください。

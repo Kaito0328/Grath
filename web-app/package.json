@@ -11,6 +11,7 @@
     "start": "next start",
     "wasm:build": "bash -lc 'cd ../rust-crate && cargo run -p inspector -- dev'",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "audit:wasm": "node scripts/audit-wasm.mjs",
     "test:watch": "vitest"
