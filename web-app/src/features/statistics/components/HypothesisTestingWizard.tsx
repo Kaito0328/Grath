@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import { StatisticsApi, DescriptiveStats, TestResult } from "@my-project/client-sdk";
 import { Stack } from "../../../design/primitives/Stack";
 import { View } from "../../../design/primitives/View";
@@ -17,14 +17,31 @@ import { useVariableManagerStore } from "../../../stores/variableManager/store";
 import { SAMPLE_DATA_SETS } from "../constants/sampleData";
 import { Save, Plus, Trash2, Play } from "lucide-react";
 
+function parseNumber(token: string): number {
+    const value = Number(token);
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(token) || !Number.isFinite(value)) {
+        throw new Error(token ? `「${token}」は有効な数値ではありません。` : "空の値があります。数値を入力してください。");
+    }
+    return value;
+}
+
+function parseData(input: string): number[] {
+    return input.split(",").flatMap(part => part.trim().split(/\s+/).map(parseNumber));
+}
+
 export const HypothesisTestingWizard: React.FC = () => {
-    // States for Analysis
-    const [testType, setTestType] = useState<string>("one-sample-t");
-    const [directInput, setDirectInput] = useState<string>("1, 2, 3, 4, 5");
-    const [multiGroupData, setMultiGroupData] = useState<string[]>(["10, 11, 12", "15, 14, 16"]);
-    const [matrixData, setMatrixData] = useState<string>("10, 20\n30, 40");
-    const [mu0, setMu0] = useState<number>(0);
-    const [pooled, setPooled] = useState<boolean>(false);
+    const [inputs, setInputs] = useState({
+        testType: "one-sample-t",
+        directInput: "1, 2, 3, 4, 5",
+        multiGroupData: ["10, 11, 12", "15, 14, 16"],
+        matrixData: "10, 20\n30, 40",
+        mu0: "0",
+        pooled: false,
+    });
+    const { testType, directInput, multiGroupData, matrixData, mu0, pooled } = inputs;
+    const groups = testType === "two-sample-t" ? multiGroupData.slice(0, 2) : multiGroupData;
+    const revision = useRef(0);
+    const [error, setError] = useState("");
 
     const [stats, setStats] = useState<DescriptiveStats | null>(null);
     const [testResult, setTestResult] = useState<TestResult | null>(null);
@@ -35,54 +52,53 @@ export const HypothesisTestingWizard: React.FC = () => {
     const entries = useVariableManagerStore(s => s.entries);
     const sampleVariables = useMemo(() => entries.filter(e => e.kind === "statistics.sample"), [entries]);
 
-    const parseData = (s: string): number[] => {
-        return s.split(/[\s,]+/).map(v => parseFloat(v)).filter(v => !isNaN(v));
-    };
-
-    const handleCalculate = async () => {
-        const data = parseData(directInput);
-        if (data.length === 0) return;
-        setBusy(true);
-        try {
-            const res = await StatisticsApi.getDescriptiveStats(data);
-            setStats(res);
-        } catch (e) {
-            console.error(e);
-        } finally {
-            setBusy(false);
-        }
-    };
-
-    const handleRunTest = async () => {
-        setBusy(true);
+    function update(changes: Partial<typeof inputs>) {
+        revision.current++;
+        setInputs(current => ({ ...current, ...changes }));
         setTestResult(null);
-        try {
-            let res: TestResult;
-            if (testType === "one-sample-t") {
-                res = await StatisticsApi.runOneSampleTTest(parseData(directInput), mu0);
-            } else if (testType === "two-sample-t") {
-                const x = parseData(multiGroupData[0] || "");
-                const y = parseData(multiGroupData[1] || "");
-                res = await StatisticsApi.runTwoSampleTTest(x, y, pooled);
-            } else if (testType === "anova") {
-                const groups = multiGroupData.map(parseData).filter(g => g.length > 0);
-                res = await StatisticsApi.runOneWayAnova(groups);
-            } else if (testType === "chisq-independence") {
-                const table = matrixData.split("\n").map(line =>
-                    line.trim() ? line.trim().split(/[\s,]+/).map(Number) : []
-                ).filter(row => row.length > 0);
-                if (table.some(row => row.some(x => !Number.isSafeInteger(x) || x < 0))) {
-                    throw new Error("度数は0以上の整数で入力してください。");
-                }
-                res = await StatisticsApi.runChisqIndependence(table);
-            } else return;
-            setTestResult(res);
-        } catch (e) {
-            alert("Error: " + e);
-        } finally {
-            setBusy(false);
+        setStats(null);
+        setError("");
+        setBusy(false);
+    }
+
+    async function runTest(): Promise<TestResult> {
+        if (testType === "one-sample-t") {
+            return StatisticsApi.runOneSampleTTest(parseData(directInput), parseNumber(mu0.trim()));
         }
-    };
+        if (testType === "two-sample-t") {
+            return StatisticsApi.runTwoSampleTTest(parseData(groups[0]), parseData(groups[1]), pooled);
+        }
+        if (testType === "anova") {
+            return StatisticsApi.runOneWayAnova(groups.map(parseData));
+        }
+        const table = matrixData.trim().split("\n").map(parseData);
+        if (table.some(row => row.length !== table[0].length)) {
+            throw new Error("分割表の各行の列数をそろえてください。");
+        }
+        if (table.some(row => row.some(x => !Number.isSafeInteger(x) || x < 0))) {
+            throw new Error("度数は0以上の整数で入力してください。");
+        }
+        return StatisticsApi.runChisqIndependence(table);
+    }
+
+    async function calculate(descriptive: boolean) {
+        const request = ++revision.current;
+        setBusy(true);
+        setError("");
+        try {
+            if (descriptive) {
+                const result = await StatisticsApi.getDescriptiveStats(parseData(directInput));
+                if (request === revision.current) setStats(result);
+            } else {
+                const result = await runTest();
+                if (request === revision.current) setTestResult(result);
+            }
+        } catch (e) {
+            if (request === revision.current) setError(e instanceof Error ? e.message : String(e));
+        } finally {
+            if (request === revision.current) setBusy(false);
+        }
+    }
 
     const variableOptions = useMemo(() => [
         { label: "(変数からロード)", value: "" },
@@ -116,7 +132,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                                     key={t.value}
                                     variant={testType === t.value ? "solid" : "ghost"}
                                     size="sm"
-                                    onClick={() => setTestType(t.value)}
+                                    onClick={() => update({ testType: t.value })}
                                     className={testType === t.value ? "shadow-md bg-white text-slate-800" : "text-slate-500"}
                                 >
                                     {t.label}
@@ -127,12 +143,12 @@ export const HypothesisTestingWizard: React.FC = () => {
                     {testType === "one-sample-t" && (
                         <Stack gap="sm" className="w-48">
                             <Text variant="detail">期待値 (μ0)</Text>
-                            <Input type="number" value={mu0} onChange={(e) => setMu0(parseFloat(e.target.value))} />
+                            <Input type="number" value={mu0} onChange={(e) => update({ mu0: e.target.value })} />
                         </Stack>
                     )}
                     {testType === "two-sample-t" && (
                         <Stack direction="row" gap="md" className="items-center">
-                            <Switch checked={pooled} onChange={(e) => setPooled(e.target.checked)} />
+                            <Switch checked={pooled} onChange={(e) => update({ pooled: e.target.checked })} />
                             <Text variant="xs" color="secondary">等分散を仮定 (Pooled Variance)</Text>
                         </Stack>
                     )}
@@ -152,7 +168,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                                             className="w-48 h-8 text-xs py-0"
                                             onChange={(e) => {
                                                 const v = sampleVariables.find((entry) => entry.id === e.target.value);
-                                                if (v) setDirectInput(v.value);
+                                                if (v) update({ directInput: v.value });
                                             }}
                                             value=""
                                             options={variableOptions}
@@ -161,7 +177,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                                 </Stack>
                                 <TextArea
                                     value={directInput}
-                                    onChange={(e) => setDirectInput(e.target.value)}
+                                    onChange={(e) => update({ directInput: e.target.value })}
                                     rows={4}
                                     placeholder="例: 1.2, 3.4, 5.6..."
                                     className="font-mono bg-slate-50 dark:bg-slate-950/50"
@@ -169,7 +185,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                                 <Stack direction="row" gap="xs" className="flex-wrap">
                                     <Text variant="xs" color="secondary" className="mr-2 self-center">サンプル:</Text>
                                     {SAMPLE_DATA_SETS.map((s) => (
-                                        <Button key={s.name} size="sm" variant="outline" onClick={() => setDirectInput(s.data.join(", "))}>
+                                        <Button key={s.name} size="sm" variant="outline" onClick={() => update({ directInput: s.data.join(", ") })}>
                                             {s.name}
                                         </Button>
                                     ))}
@@ -179,7 +195,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                     ) : (testType === "two-sample-t" || testType === "anova") ? (
                         <Stack gap="lg">
                             <View className="grid md:grid-cols-2 gap-4">
-                                {multiGroupData.map((d, i) => (
+                                {groups.map((d, i) => (
                                     <Stack key={i} gap="sm" className="bg-slate-50 dark:bg-slate-900 /20 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
                                         <Stack direction="row" className="justify-between items-center">
                                             <Text variant="detail" weight="semibold">グループ {i + 1}</Text>
@@ -192,15 +208,15 @@ export const HypothesisTestingWizard: React.FC = () => {
                                                             if (v) {
                                                                 const next = [...multiGroupData];
                                                                 next[i] = v.value;
-                                                                setMultiGroupData(next);
+                                                                update({ multiGroupData: next });
                                                             }
                                                         }}
                                                         value=""
                                                         options={variableOptions}
                                                     />
                                                 )}
-                                                {multiGroupData.length > 2 && (
-                                                    <IconButton size="sm" onClick={() => setMultiGroupData(multiGroupData.filter((_, idx) => idx !== i))} color="danger">
+                                                {groups.length > 2 && (
+                                                    <IconButton size="sm" onClick={() => update({ multiGroupData: multiGroupData.filter((_, idx) => idx !== i) })} color="danger">
                                                         <Trash2 size={14} />
                                                     </IconButton>
                                                 )}
@@ -211,7 +227,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                                             onChange={(e) => {
                                                 const next = [...multiGroupData];
                                                 next[i] = e.target.value;
-                                                setMultiGroupData(next);
+                                                update({ multiGroupData: next });
                                             }}
                                             rows={3}
                                             className="font-mono text-sm"
@@ -220,17 +236,17 @@ export const HypothesisTestingWizard: React.FC = () => {
                                 ))}
                             </View>
                             {testType === "anova" && (
-                                <Button variant="outline" size="sm" onClick={() => setMultiGroupData([...multiGroupData, ""])} className="w-32 border-dashed">
+                                <Button variant="outline" size="sm" onClick={() => update({ multiGroupData: [...multiGroupData, ""] })} className="w-32 border-dashed">
                                     <Plus size={16} className="mr-1" /> グループ追加
                                 </Button>
                             )}
                         </Stack>
                     ) : (
                         <Stack gap="md">
-                            <Text variant="detail">分割表 (行: カンマ区切り, 列: 換行)</Text>
+                            <Text variant="detail">分割表 (列はカンマ区切り、行は改行)</Text>
                             <TextArea
                                 value={matrixData}
-                                onChange={(e) => setMatrixData(e.target.value)}
+                                onChange={(e) => update({ matrixData: e.target.value })}
                                 rows={4}
                                 placeholder="10, 20&#10;30, 40"
                                 className="font-mono bg-slate-50 dark:bg-slate-950/50"
@@ -246,9 +262,10 @@ export const HypothesisTestingWizard: React.FC = () => {
         <View border="base" rounded="lg" padding="lg" bg="card" className="shadow-sm border-2 border-slate-200 dark:border-slate-700">
             <Stack gap="md" className="items-center">
                 <Text weight="bold" variant="body">実行 (Execution)</Text>
+                {error && <Text role="alert" color="danger">{error}</Text>}
                 <Stack direction="row" gap="lg" className="justify-center w-full">
                     <Button
-                        onClick={handleRunTest}
+                        onClick={() => calculate(false)}
                         color="primary"
                         size="lg"
                         loading={busy}
@@ -259,7 +276,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                     </Button>
                     {testType === "one-sample-t" && (
                         <Button
-                            onClick={handleCalculate}
+                            onClick={() => calculate(true)}
                             variant="outline"
                             size="lg"
                             loading={busy}
@@ -272,7 +289,7 @@ export const HypothesisTestingWizard: React.FC = () => {
                 <Stack direction="row" gap="sm">
                     <IconButton
                         variant="ghost"
-                        onClick={() => setPendingSave({ value: testType === "one-sample-t" ? directInput : JSON.stringify(multiGroupData), kind: "statistics.sample" })}
+                        onClick={() => setPendingSave({ value: testType === "one-sample-t" ? directInput : testType === "chisq-independence" ? matrixData : JSON.stringify(groups), kind: "statistics.sample" })}
                         title="入力を変数として保存"
                         className="text-slate-400 hover:text-slate-600"
                     >
