@@ -136,14 +136,14 @@ export const FiniteCalculusOperation = () => {
                             <Text variant="xs" weight="semibold" color="secondary">次数 m</Text>
                             <NumberInput value={specialM} onChangeNumber={v => setSpecialM(v ?? 0)} />
                         </Stack>
-                        <Flex gap="sm">
+                        <Flex gap="xs" wrap className="w-full sm:w-auto [&>button]:grow">
                             <Button onClick={() => onGenerateSpecial("falling")} loading={busy} variant="outline" size="sm">n^(m) 下降階乗</Button>
                             <Button onClick={() => onGenerateSpecial("rising")} loading={busy} variant="outline" size="sm">n^[m] 上昇階乗</Button>
                             <Button onClick={() => onGenerateSpecial("binom")} loading={busy} variant="outline" size="sm">(n choose m)</Button>
                         </Flex>
                     </Flex>
                     <Text variant="xs" color="secondary" className="italic">
-                        ※ 生成された多項式は下の「多項式 P(n)」に反映されませんが、直接計算結果として表示されます。
+                        生成した多項式は結果欄に表示されます。入力中の P(n) はそのまま残ります。
                     </Text>
                 </Stack>
             </View>
@@ -193,11 +193,11 @@ export const FiniteCalculusOperation = () => {
                 {operation === "diff" ? "差分結果 ΔP(n)" : operation === "gen" ? "生成多項式" : "結果"}
             </Text>
             <View bg="card" rounded="lg" padding="lg" className="relative shadow-2xl border border-slate-200 dark:border-slate-800 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 ring-1 ring-black/5 dark:ring-white/10">
-                <Stack direction="row" className="justify-between items-center" gap="sm">
-                    <View className="flex-1 overflow-x-auto min-h-[4rem] flex items-center justify-center">
-                        <Markdown className="text-2xl py-2">{`$$${resultLatex}${operation === "sum" ? " + C" : ""}$$`}</Markdown>
+                <Stack direction="row" className="flex-col sm:flex-row justify-between items-center" gap="sm">
+                    <View className="w-full min-w-0 sm:flex-1 overflow-x-auto min-h-[4rem] flex items-center">
+                        <Markdown className="mx-auto shrink-0 text-xl sm:text-2xl py-2">{`$$${resultLatex}${operation === "sum" ? " + C" : ""}$$`}</Markdown>
                     </View>
-                    <Stack direction="row" gap="xs" className="shrink-0 self-start mt-1">
+                    <Stack direction="row" gap="xs" className="shrink-0 self-end sm:self-start mt-1">
                         <Button variant="ghost" size="icon" onClick={() => navigator.clipboard.writeText(resultStr ?? "")}>
                             <CopyIcon size={20} className="text-slate-500" />
                         </Button>

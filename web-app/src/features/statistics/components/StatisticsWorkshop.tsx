@@ -236,9 +236,9 @@ export const StatisticsWorkshop: React.FC = () => {
         const getPos = (v: number) => ((v - minVal) / range) * 100;
 
         return (
-            <View border="base" rounded="lg" bg="card" padding="xl" className="shadow-sm border-2">
+            <View border="base" rounded="lg" bg="card" padding="sm" className="sm:p-6 shadow-sm border-2">
                 <Stack gap="lg">
-                    <Stack direction="row" className="justify-between items-center">
+                    <Stack direction="row" className="justify-between items-center flex-wrap">
                         <Stack gap="xs">
                             <Text weight="bold">標本の分布（ストリッププロット）</Text>
                             <Text variant="xs" color="secondary">各点は個別の観測値を、縦位置はグループ、横位置は値の大きさを表します。</Text>
@@ -264,7 +264,7 @@ export const StatisticsWorkshop: React.FC = () => {
                             {[minVal, (minVal + maxVal) / 2, maxVal].map((v, i) => (
                                 <View key={i} className="flex flex-col items-center">
                                     <View className="w-px h-2 bg-slate-300 dark:bg-slate-700" />
-                                    <View className="h-6 w-20 flex justify-center items-center">
+                                    <View className="h-6 flex justify-center items-center">
                                         <Text variant="xs" color="secondary">{v.toFixed(1)}</Text>
                                     </View>
                                 </View>
@@ -285,7 +285,7 @@ export const StatisticsWorkshop: React.FC = () => {
                         ))}
                     </View>
 
-                    <View className={`grid ${series.length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-4 pt-4`}>
+                    <View className={`grid ${series.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-4 pt-4`}>
                         {series.map((s, i) => (
                             <Stack key={i} gap="xs" className={`p-3 rounded-lg ${s.bgLight} border ${s.borderLight}`}>
                                 <Text variant="xs" color="secondary">{s.label} 標本平均</Text>
@@ -316,29 +316,29 @@ export const StatisticsWorkshop: React.FC = () => {
 
     const inputBlock = (
         <Stack gap="xl">
-            <View border="base" rounded="lg" padding="xl" bg="card" className="relative overflow-hidden border-2">
+            <View border="base" rounded="lg" padding="md" bg="card" className="sm:p-8 relative overflow-hidden border-2">
                 <View className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                     <Layers size={140} />
                 </View>
                 <Stack gap="lg">
                     <Stack direction="row" gap="md" className="items-center">
-                        <View bg="primary" rounded="full" className="w-10 h-10 flex items-center justify-center text-white font-bold">1</View>
+                        <View bg="primary" rounded="full" className="w-10 h-10 shrink-0 flex items-center justify-center text-white font-bold">1</View>
                         <Stack gap="none">
                             <Text weight="bold" variant="h4">検証計画の基本設定</Text>
                             <Text variant="xs" color="secondary">検証の目的および数学的モデル（尤度関数）を選択します。</Text>
                         </Stack>
                     </Stack>
 
-                    <View className="grid md:grid-cols-2 gap-12">
+                    <View className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12">
                         <Stack gap="sm">
                             <Text variant="body" weight="bold">検証モデル (Verification Model)</Text>
-                            <View className="grid grid-cols-2 gap-2 bg-muted p-1 rounded-lg">
+                            <View className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-muted p-1 rounded-lg">
                                 <Button
                                     size="sm"
                                     variant={mode === "single" ? "solid" : "ghost"}
                                     color="primary"
                                     onClick={() => setMode("single")}
-                                    className="rounded-md shadow-sm"
+                                    className="rounded-md shadow-sm h-auto min-h-10 whitespace-normal"
                                 >
                                     単一母集団 検定
                                 </Button>
@@ -347,7 +347,7 @@ export const StatisticsWorkshop: React.FC = () => {
                                     variant={mode === "comparison" ? "solid" : "ghost"}
                                     color="primary"
                                     onClick={() => setMode("comparison")}
-                                    className="rounded-md shadow-sm"
+                                    className="rounded-md shadow-sm h-auto min-h-10 whitespace-normal"
                                 >
                                     2群の比較 (A/B比較)
                                 </Button>
@@ -377,20 +377,20 @@ export const StatisticsWorkshop: React.FC = () => {
                 </Stack>
             </View>
 
-            <View border="base" rounded="lg" padding="xl" bg="card" className="relative border-2">
+            <View border="base" rounded="lg" padding="md" bg="card" className="sm:p-8 relative border-2">
                 <Stack gap="lg">
                     <Stack direction="row" gap="md" className="items-center">
-                        <View bg="primary" rounded="full" className="w-10 h-10 flex items-center justify-center text-white font-bold">2</View>
+                        <View bg="primary" rounded="full" className="w-10 h-10 shrink-0 flex items-center justify-center text-white font-bold">2</View>
                         <Stack gap="none">
                             <Text weight="bold" variant="h4">母集団パラメータおよび観測誤差の設定</Text>
                             <Text variant="xs" color="secondary">「真理のパラメータ」と、観測時に混入する「誤差」を定義します。</Text>
                         </Stack>
                     </Stack>
 
-                    <View className="grid lg:grid-cols-2 gap-8">
+                    <View className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         {configs.map((config, i) => (
-                            <Stack key={i} gap="md" className={`p-6 rounded-xl border-l-4 ${i === 0 ? "border-blue-500 bg-blue-500/5" : i === 1 ? "border-rose-500 bg-rose-500/5" : i === 2 ? "border-emerald-500 bg-emerald-500/5" : i === 3 ? "border-amber-500 bg-amber-500/5" : "border-purple-500 bg-purple-500/5"} shadow-inner relative`}>
-                                <Stack direction="row" className="justify-between items-center">
+                            <Stack key={i} gap="md" className={`min-w-0 p-3 sm:p-6 rounded-xl border-l-4 ${i === 0 ? "border-blue-500 bg-blue-500/5" : i === 1 ? "border-rose-500 bg-rose-500/5" : i === 2 ? "border-emerald-500 bg-emerald-500/5" : i === 3 ? "border-amber-500 bg-amber-500/5" : "border-purple-500 bg-purple-500/5"} shadow-inner relative`}>
+                                <Stack direction="row" className="justify-between items-center flex-wrap">
                                     <Text weight="bold" className={i === 0 ? "text-blue-500" : i === 1 ? "text-rose-500" : i === 2 ? "text-emerald-500" : i === 3 ? "text-amber-500" : "text-purple-500"}>
                                         Group {String.fromCharCode(65 + i)} {mode === "comparison" && i === 0 ? "(対照群)" : mode === "comparison" && i === 1 ? "(実験群)" : ""}
                                     </Text>
@@ -435,7 +435,7 @@ export const StatisticsWorkshop: React.FC = () => {
                         {mode === "comparison" && configs.length < 5 && (
                             <Button
                                 variant="outline"
-                                className="h-full border-dashed border-2 flex flex-col gap-2 min-h-[300px] opacity-60 hover:opacity-100"
+                                className="h-full border-dashed border-2 flex flex-col gap-2 min-h-32 sm:min-h-[300px] whitespace-normal opacity-60 hover:opacity-100"
                                 onClick={addGroup}
                             >
                                 <Zap size={32} />
@@ -450,30 +450,30 @@ export const StatisticsWorkshop: React.FC = () => {
     );
 
     const actionBlock = (
-        <Button color="primary" size="lg" className="w-full h-16 shadow-lg hover:shadow-xl transition-all" onClick={handleRunLab} loading={busy}>
+        <Button color="primary" size="lg" className="w-full h-16 px-3 whitespace-normal shadow-lg hover:shadow-xl transition-all" onClick={handleRunLab} loading={busy}>
             <FlaskConical size={24} className="mr-3" />
             検証シミュレーションの実行
         </Button>
     );
 
     const outputBlock = dataList[0].clean ? (
-        <View border="base" rounded="lg" padding="xl" bg="card" className="border-2 animate-in slide-in-from-bottom-6 duration-700">
+        <View border="base" rounded="lg" padding="sm" bg="card" className="sm:p-8 border-2 animate-in slide-in-from-bottom-6 duration-700">
             <Stack gap="xl">
                 <Stack direction="row" gap="md" className="items-center">
-                    <View bg="primary" rounded="full" className="w-10 h-10 flex items-center justify-center text-white font-bold">3</View>
+                    <View bg="primary" rounded="full" className="w-10 h-10 shrink-0 flex items-center justify-center text-white font-bold">3</View>
                     <Stack gap="none">
                         <Text weight="bold" variant="h4">分析結果：統計的推論による検証</Text>
                         <Text variant="xs" color="secondary">収集された標本データから、母集団の真理を統計的に推定します。</Text>
                     </Stack>
                 </Stack>
 
-                <View className="grid lg:grid-cols-12 gap-10 items-start">
+                <View className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <View className="lg:col-span-7">
                         {visualization}
                     </View>
 
                     <Stack gap="lg" className="lg:col-span-5">
-                        <View border="base" rounded="lg" padding="xl" bg="muted" className="border-2 border-brand-primary/20 shadow-inner">
+                        <View border="base" rounded="lg" padding="sm" bg="muted" className="sm:p-5 border-2 border-brand-primary/20 shadow-inner">
                             <Stack gap="lg">
                                 <Stack gap="sm">
                                     <Text variant="detail" weight="bold">統計的検定手法</Text>
@@ -493,7 +493,7 @@ export const StatisticsWorkshop: React.FC = () => {
 
                                 {testResult && (
                                     <Stack gap="lg">
-                                        <View className="grid grid-cols-2 gap-4">
+                                        <View className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-4">
                                             <Stack gap="xs" className="p-4 bg-card rounded-xl border-2">
                                                 <Text variant="xs" color="secondary" className="uppercase tracking-widest text-[9px] font-bold">P-VALUE</Text>
                                                 <Text weight="bold" variant="h3" color={testResult.p_value < 0.05 ? "success" : "danger"}>
@@ -506,7 +506,7 @@ export const StatisticsWorkshop: React.FC = () => {
                                             </Stack>
                                         </View>
 
-                                        <View padding="xl" rounded="lg" className={testResult.p_value < 0.05 ? "bg-green-500/5 border-2 border-green-500/30 shadow-sm" : "bg-red-500/5 border-2 border-red-500/30 shadow-sm"}>
+                                        <View padding="md" rounded="lg" className={testResult.p_value < 0.05 ? "bg-green-500/5 border-2 border-green-500/30 shadow-sm" : "bg-red-500/5 border-2 border-red-500/30 shadow-sm"}>
                                             <Stack gap="sm">
                                                 <Stack direction="row" gap="sm" className="items-center">
                                                     {testResult.p_value < 0.05 ? <CheckCircle2 className="text-green-500" size={24} /> : <AlertCircle className="text-red-500" size={24} />}

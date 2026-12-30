@@ -520,7 +520,7 @@ export const CodingOperations = () => {
 		<Stack gap={"lg"}>
 			<Stack gap={"sm"}>
 				<Text weight="bold" variant="body">誤り訂正符号（Channel）の設定</Text>
-				<Stack direction="row" gap={"sm"} className="items-end">
+				<Stack direction="row" gap={"sm"} wrap className="items-end [&>*]:w-auto">
 					<FormField label="方式">
 						<Select
 							value={scheme}
@@ -604,7 +604,7 @@ export const CodingOperations = () => {
 
 							{scheme === "rs" && (
 								<>
-									<Stack direction="row" gap={"sm"} className="items-end">
+									<Stack direction="row" gap={"sm"} wrap className="items-end [&>*]:w-auto">
 										<FormField label="パラメータ">
 											<Select
 												value={rsParamMode}
@@ -701,7 +701,7 @@ export const CodingOperations = () => {
 										)}
 									</Stack>
 
-										<Stack direction="row" gap={"sm"} className="items-end">
+										<Stack direction="row" gap={"sm"} wrap className="items-end [&>*]:w-auto">
 											<FormField label="フィールド">
 												<Select
 													value={rsFieldMode}
@@ -807,7 +807,7 @@ export const CodingOperations = () => {
 
 							{scheme === "bch" && (
 								<>
-									<Stack direction="row" gap={"sm"} className="items-end">
+									<Stack direction="row" gap={"sm"} wrap className="items-end [&>*]:w-auto">
 										<FormField label="パラメータ">
 											<Select
 												value={bchParamMode}
@@ -919,7 +919,7 @@ export const CodingOperations = () => {
 							)}
 							{scheme === "cyclic" && (
 								<>
-									<Stack direction="row" gap={"sm"} className="items-end">
+									<Stack direction="row" gap={"sm"} wrap className="items-end [&>*]:w-auto">
 										<FormField label="n">
 											<Input value={cyclicN} onChange={(e) => setCyclicN(e.target.value)} className="w-28" />
 										</FormField>
@@ -1192,7 +1192,7 @@ export const CodingOperations = () => {
 								<Stack gap={"sm"}>
 									<Text weight="bold" variant="body">検証（BSC）</Text>
 									<Stack gap={"sm"}>
-										<Stack direction="row" gap={"sm"} className="items-end">
+										<Stack direction="row" gap={"sm"} wrap className="items-end [&>*]:w-auto">
 											<FormField label="誤り確率 p (0〜1)">
 												<Input value={bscP} onChange={(e) => setBscP(e.target.value)} className="w-40" />
 											</FormField>

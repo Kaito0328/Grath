@@ -33,8 +33,8 @@ export const MatrixInput = ({
 }: MatrixInputProps) => {
     return (
         <Stack gap="sm">
-            <Flex align="center" justify="between">
-                <Flex align="center" gap="sm">
+            <Flex align="center" justify="between" gap="xs" wrap>
+                <Flex align="center" gap="xs" className="sm:gap-4">
                     <Markdown className="font-bold">{label}</Markdown>
                     <Text>行:</Text>
                     <NumberInput
@@ -56,7 +56,7 @@ export const MatrixInput = ({
                     />
                 </Flex>
 
-                <Flex align="center" gap="xs">
+                <Flex align="center" gap="xs" className="ml-auto">
                     <VariablePickerIconButton
                         kind="linalg.matrix"
                         onPick={(e) => {

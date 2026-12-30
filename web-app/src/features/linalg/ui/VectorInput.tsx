@@ -33,8 +33,8 @@ export const VectorInput = ({ label, dim, data, onChange, onResize, coeffType }:
 
 	return (
 		<Stack gap="sm">
-			<Flex align="center" justify="between">
-				<Flex align="center" gap="sm">
+			<Flex align="center" justify="between" gap="xs" wrap>
+				<Flex align="center" gap="xs" className="sm:gap-4">
 					<Markdown className="font-bold">{label}</Markdown>
 					<Text>次元:</Text>
 					<NumberInput
@@ -47,7 +47,7 @@ export const VectorInput = ({ label, dim, data, onChange, onResize, coeffType }:
 					/>
 				</Flex>
 
-				<Flex align="center" gap="xs">
+				<Flex align="center" gap="xs" className="ml-auto">
 					<VariablePickerIconButton
 						kind="linalg.vector"
 						onPick={(e) => {
