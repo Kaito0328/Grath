@@ -12,6 +12,7 @@
     "wasm:build": "bash -lc 'cd ../rust-crate && cargo run -p inspector -- dev'",
     "lint": "eslint .",
     "test": "vitest run",
+    "audit:wasm": "node scripts/audit-wasm.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {
