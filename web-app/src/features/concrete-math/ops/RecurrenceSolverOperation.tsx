@@ -333,7 +333,7 @@ export const RecurrenceSolverOperation = () => {
     const outputBlock = result ? (
         <Stack gap="xl">
             <SymbolicExprOutput
-                label={<Text variant="h3" weight="bold">一般項 $a_n$</Text>}
+                label={<Text variant="h3" weight="bold">一般項 aₙ</Text>}
                 value={symbolicResult ? symbolicResult.toString() : result}
                 latex={result}
                 onRequestSave={(args) => setPendingSave({ ...args, kind: "algebraic.symbolicComplex" })}

@@ -133,7 +133,7 @@ export const LinalgOperations = ({ forcedGroup }: LinalgOperationsProps) => {
 
             {selectedOp && (
                 <Flex>
-                    <Text className="text-muted-foreground">{selectedOp.description}</Text>
+                    <Markdown className="text-muted-foreground">{selectedOp.description}</Markdown>
                 </Flex>
             )}
         </Stack>

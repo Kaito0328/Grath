@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "../../design/baseComponents/Markdown";
 import { useMemo, useState } from "react";
 import { Stack } from "../../design/primitives/Stack";
 import { View } from "../../design/primitives/View";
@@ -678,7 +679,7 @@ export const AliasingLab = () => {
 
 	const outputBlock = (
 		<Stack gap="md">
-			<Text color="muted">ダウンサンプル後のサンプルレートは $fs′ = fs/M$ です（復元後は $fs$ に戻ります）。</Text>
+			<Markdown className="text-muted-foreground">ダウンサンプル後のサンプルレートは $f_s&apos; = f_s / M$ です（復元後は $f_s$ に戻ります）。</Markdown>
 
 			<View className="grid lg:grid-cols-2 gap-4">
 				<View>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "../../../design/baseComponents/Markdown";
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import { StatisticsApi, RegressionResult } from "@my-project/client-sdk";
 import { Stack } from "../../../design/primitives/Stack";
@@ -93,7 +94,7 @@ export const RegressionLab: React.FC = () => {
                     <Zap size={18} className="text-amber-500" />
                     パラメータ設定
                 </Text>
-                <Text variant="xs" color="secondary">真の線形モデル $y = \beta_0 + \beta_1 x + \epsilon$ を定義します。</Text>
+                <Markdown className="text-xs sm:text-sm md:text-base text-slate-500 dark:text-slate-400">{String.raw`真の線形モデル $y = \beta_0 + \beta_1 x + \epsilon$ を定義します。`}</Markdown>
             </Stack>
 
             <Stack gap="md" className="p-4 rounded-xl bg-muted/50 border border-base">
@@ -134,7 +135,7 @@ export const RegressionLab: React.FC = () => {
                     </View>
                     <View border="base" className="border-dashed opacity-20" />
                     <Text variant="xs" color="secondary" className="leading-relaxed">
-                        決定係数 $R^2$ は、目的変数の分散のうちモデルで説明できる割合を示します。
+                        決定係数 R² は、目的変数の分散のうちモデルで説明できる割合を示します。
                     </Text>
                 </Stack>
             )}

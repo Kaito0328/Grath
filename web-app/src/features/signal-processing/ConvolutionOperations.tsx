@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "../../design/baseComponents/Markdown";
 import { useMemo, useState } from "react";
 import { SignalProcessingApi } from "@my-project/client-sdk";
 import { Button } from "../../design/baseComponents/Button";
@@ -98,7 +99,7 @@ export const ConvolutionOperations = () => {
 
     const outputBlock = (
         <Stack gap="sm">
-            <Text color="muted">離散畳み込み $y = x * h$ の結果を表示します。</Text>
+            <Markdown className="text-muted-foreground">離散畳み込み $y = x * h$ の結果を表示します。</Markdown>
             <Stack gap="sm">
                 <SignalOutputTabs
                     label={yCount === null ? "結果 y" : `結果 y（${yCount}点）`}

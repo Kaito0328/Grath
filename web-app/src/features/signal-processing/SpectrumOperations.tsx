@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Markdown } from "../../design/baseComponents/Markdown";
 import { Button } from "../../design/baseComponents/Button";
 import { Text } from "../../design/baseComponents/Text";
 import { FormField } from "../../design/baseComponents/FormField";
@@ -120,7 +121,9 @@ export const SpectrumOperations = () => {
 
 	const outputBlock = (
 		<Stack gap="md">
-			<Text color="muted">周波数ビン: $f_k = k\\,fs / N$（k = 0..⌊N/2⌋）</Text>
+			<Markdown className="text-muted-foreground">
+				{String.raw`周波数ビン $f_k = k f_s / N$（$k = 0, 1, \ldots, \lfloor N/2 \rfloor$）`}
+			</Markdown>
 			<FormField label={magCount === null ? "|X[k]|" : `|X[k]|（${magCount}点）`}>
 				<Stack gap="sm">
 					<Stack direction="row" gap="sm" className="justify-end">

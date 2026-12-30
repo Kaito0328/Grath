@@ -140,9 +140,7 @@ export const LinalgVectorOperation = ({ mode, coeffType, startIndex = 1 }: Props
 	const settingBlock = startIndex > 1 ? undefined : (
 		<Stack gap="sm">
 			<Text weight="semibold" variant="detail">ベクトル演算</Text>
-			<Text variant="detail" color="secondary">
-				行列 $A$ とベクトルを入力して、$Av$ または $Ax=b$ を解きます。
-			</Text>
+			<Markdown className="text-sm text-slate-500 dark:text-slate-400">行列 $A$ とベクトルを入力して、$Av$ を計算するか $Ax=b$ を解きます。</Markdown>
 			<Text variant="xs" color="secondary">
 				モード: {modeLabel} / 係数型: {coeffLabel}
 			</Text>

@@ -30,7 +30,7 @@ export default function PolynomialPage() {
                     <FeatureLinkCard
                         href={routes.polynomial.solver}
                         title="方程式ソルバ"
-                        description="多項式方程式 $P(x)=0$ の解（根）を計算します。"
+                        description="多項式方程式 P(x) = 0 の解（根）を計算します。"
                         icon={<Calculator size={28} className="text-blue-500" />}
                     />
                     <FeatureLinkCard

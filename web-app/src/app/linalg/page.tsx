@@ -42,7 +42,7 @@ export default function LinalgPage() {
                     <FeatureLinkCard
                         href={routes.linalg.vector}
                         title="ベクトル演算"
-                        description="行列×ベクトルと連立一次方程式 $Ax=b$ の計算を行います。"
+                        description="行列とベクトルの積を計算し、連立一次方程式 Ax = b を解きます。"
                         icon={<Route size={28} className="text-amber-500" />}
                     />
                 </View>

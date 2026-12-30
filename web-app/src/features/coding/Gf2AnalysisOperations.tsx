@@ -413,7 +413,7 @@ export const Gf2AnalysisOperations = () => {
 		<Stack gap="sm">
 			<Text weight="semibold" variant="detail">GF(2) 解析ツール</Text>
 			<Text variant="detail" color="secondary">
-				生成行列/検査行列の構成、シンドローム計算、$GH^T=0$ の整合性検証を行います。
+				生成行列/検査行列の構成、シンドローム計算、GHᵀ = 0 の整合性検証を行います。
 			</Text>
 			{toolSelect}
 			{formatHint}
