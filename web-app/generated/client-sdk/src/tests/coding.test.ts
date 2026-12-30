@@ -41,6 +41,39 @@ describe('coding wasm integration', () => {
     });
   });
 
+  describe('CodingApi::reed_solomon_decode_bm', () => {
+    it('case 1', () => {
+      const arg0 = 8;
+      const arg1 = 12;
+      const arg2 = new Uint8Array([29, 5, 145, 125, 72, 85, 70, 1, 0, 0, 0, 0]);
+      const arg3 = new Uint8Array([]);
+      const result = coding.reedSolomonDecodeBm(arg0, arg1, arg2, arg3);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("72,85,70,1,0,0,0,0");
+    });
+    it('case 2', () => {
+      const arg0 = 8;
+      const arg1 = 12;
+      const arg2 = new Uint8Array([29, 5, 145, 125, 73, 84, 70, 1, 0, 0, 0, 0]);
+      const arg3 = new Uint8Array([]);
+      const result = coding.reedSolomonDecodeBm(arg0, arg1, arg2, arg3);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("72,85,70,1,0,0,0,0");
+    });
+  });
+
+  describe('CodingApi::reed_solomon_encode', () => {
+    it('case 1', () => {
+      const arg0 = 8;
+      const arg1 = 12;
+      const arg2 = new Uint8Array([72, 85, 70, 1, 0, 0, 0, 0]);
+      const arg3 = new Uint8Array([]);
+      const result = coding.reedSolomonEncode(arg0, arg1, arg2, arg3);
+      const out = Array.from(result as any).join(',');
+      expect(out).toBe("29,5,145,125,72,85,70,1,0,0,0,0");
+    });
+  });
+
   describe('DtoFixtureApi::batch', () => {
     it('case 1', () => {
       const arg0 = [{"x":1.0,"y":2.0},{"x":-3.0,"y":4.5}];

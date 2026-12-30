@@ -89,6 +89,70 @@ pub fn run_dynamic_test(func_key: &str, inputs: &[String]) -> std::result::Resul
             let result = DtoFixtureApi::checked(arg0).map_err(|e| format!("{:?}", e))?;
             Ok(serde_json::to_string(&result).map_err(|e| e.to_string())?)
         }
+        "CodingApi::reed_solomon_encode" => {
+            let arg0 = inputs[0]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let raw = inputs[2].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg2 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg2 Vec error: {}", e))?
+            };
+            let raw = inputs[3].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg3 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg3 Vec error: {}", e))?
+            };
+
+            let result = CodingApi::reed_solomon_encode(arg0, arg1, arg2, arg3)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(vec_to_csv(&result))
+        }
+        "CodingApi::reed_solomon_decode_bm" => {
+            let arg0 = inputs[0]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg0 error: {}", e))?;
+            let arg1 = inputs[1]
+                .parse::<usize>()
+                .map_err(|e| format!("Parse arg1 error: {}", e))?;
+            let raw = inputs[2].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg2 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg2 Vec error: {}", e))?
+            };
+            let raw = inputs[3].trim();
+            let raw = raw.trim_start_matches('[').trim_end_matches(']');
+            let arg3 = if raw.is_empty() {
+                Vec::new()
+            } else {
+                raw.split(',')
+                    .map(|s| s.trim().parse())
+                    .collect::<std::result::Result<Vec<_>, _>>()
+                    .map_err(|e| format!("Parse arg3 Vec error: {}", e))?
+            };
+
+            let result = CodingApi::reed_solomon_decode_bm(arg0, arg1, arg2, arg3)
+                .map_err(|e| format!("{:?}", e))?;
+            Ok(vec_to_csv(&result))
+        }
         _ => Err(format!("Unknown function: {}", func_key)),
     }
 }

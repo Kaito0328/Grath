@@ -56,8 +56,8 @@ export const CodingOperations = () => {
 	const [rsPreset, setRsPreset] = useState("8/12");
 	const [rsAutoT, setRsAutoT] = useState("2");
 	const [rsFieldMode, setRsFieldMode] = useState<"default" | "advanced">("default");
-	// AES modulus: x^8 + x^4 + x^3 + x + 1 (0x11B)
-	const [rsPrimitiveBits, setRsPrimitiveBits] = useState("1,1,0,1,1,0,0,0,1");
+	// RS modulus: x^8 + x^4 + x^3 + x^2 + 1 (0x11D)
+	const [rsPrimitiveBits, setRsPrimitiveBits] = useState("1,0,1,1,1,0,0,0,1");
 	const [rsMessageHex, setRsMessageHex] = useState("0001020304050607");
 	const [rsReceivedHex, setRsReceivedHex] = useState("");
 
@@ -144,7 +144,7 @@ export const CodingOperations = () => {
 			const px = parseBits01(rsPrimitiveBits);
 			if (px.length !== 9) return "p(x) は次数 8（係数 9 個）で入力してください";
 			if ((px[0] & 1) === 0 || (px[8] & 1) === 0) return "p(x) の定数項と最高次係数は 1 である必要があります";
-			if (!isPrimitiveModulusGF2(px)) return "p(x) は原始多項式ではありません（GF(2^8) を生成できません）。例: AES 0x11B = 1,1,0,1,1,0,0,0,1";
+			if (!isPrimitiveModulusGF2(px)) return "p(x) は原始多項式ではありません（GF(2^8) を生成できません）。例: 0x11D = 1,0,1,1,1,0,0,0,1";
 			return null;
 		} catch (e) {
 			return e instanceof Error ? e.message : String(e);
@@ -708,7 +708,7 @@ export const CodingOperations = () => {
 													onChange={(e) => setRsFieldMode(e.target.value as "default" | "advanced")}
 													className="w-56"
 													options={[
-														{ value: "default", label: "Default (AES 0x11B)" },
+														{ value: "default", label: "Default (0x11D)" },
 														{ value: "advanced", label: "Advanced (p(x))" },
 													]}
 												/>
@@ -726,7 +726,7 @@ export const CodingOperations = () => {
 													kind="coding.channel.rs.primitiveBits"
 													suggestedName="p_bits"
 													rows={2}
-													placeholder="e.g. 1,1,0,1,1,0,0,0,1"
+													placeholder="e.g. 1,0,1,1,1,0,0,0,1"
 													helpText="定数項→高次（x^0..x^8）の順に 0/1。長さ 9 で入力します。"
 												/>
 												{rsPrimitiveError ? <Text variant="xs" className="text-brand-danger">{rsPrimitiveError}</Text> : null}

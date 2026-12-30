@@ -92,7 +92,7 @@ export const CodingCommOperations = () => {
 	const [rsPreset, setRsPreset] = useState("8/12");
 	const [rsAutoT, setRsAutoT] = useState("2");
 	const [rsFieldMode, setRsFieldMode] = useState<"default" | "advanced">("default");
-	const [rsPrimitiveBits, setRsPrimitiveBits] = useState("1,1,0,1,1,0,0,0,1");
+	const [rsPrimitiveBits, setRsPrimitiveBits] = useState("1,0,1,1,1,0,0,0,1");
 
 	const [bchT, setBchT] = useState("1");
 	const [bchParamMode, setBchParamMode] = useState<"auto" | "advanced">("auto");
@@ -123,7 +123,7 @@ export const CodingCommOperations = () => {
 		if (px.length !== 9) return "原始多項式 p(x) は次数 8（係数 9 個）で指定してください";
 		if (px[0] !== 1) return "p(x) の定数項は 1 である必要があります";
 		if (px[8] !== 1) return "p(x) は monic（最高次係数が 1）である必要があります";
-		if (!isPrimitiveModulusGF2(px)) return "p(x) は原始多項式ではありません（GF(2^8) を生成できません）。例: AES 0x11B = 1,1,0,1,1,0,0,0,1";
+		if (!isPrimitiveModulusGF2(px)) return "p(x) は原始多項式ではありません（GF(2^8) を生成できません）。例: 0x11D = 1,0,1,1,1,0,0,0,1";
 		return null;
 	}, [channel, rsFieldMode, rsPrimitiveBits]);
 
@@ -145,14 +145,8 @@ export const CodingCommOperations = () => {
 		return validateGeneratorPolynomialDividesXnPlus1GF2(n, g);
 	}, [channel, cyclicN, cyclicG]);
 
-	const textBytesLen = useMemo(() => {
-		try {
-			return new TextEncoder().encode(text).length;
-		} catch {
-			return null;
-		}
-	}, [text]);
-
+	// The three source codecs currently accept ASCII symbols only.
+	const hasNonAscii = /[^\p{ASCII}]/u.test(text);
 
 	const ber = useMemo(() => {
 		if (!result) return null;
@@ -161,12 +155,12 @@ export const CodingCommOperations = () => {
 
 	const canRun = useMemo(() => {
 		if (loading) return false;
-		if (text.trim().length === 0) return false;
+		if (hasNonAscii || text.trim().length === 0) return false;
 		if (channel === "rs" && rsPrimitiveError) return false;
 		if (channel === "bch" && bchGeneratorError) return false;
 		if (channel === "cyclic" && cyclicGeneratorError) return false;
 		return true;
-	}, [loading, text, channel, rsPrimitiveError, bchGeneratorError, cyclicGeneratorError]);
+	}, [loading, text, hasNonAscii, channel, rsPrimitiveError, bchGeneratorError, cyclicGeneratorError]);
 
 	const run = async () => {
 		setLoading(true);
@@ -664,7 +658,7 @@ export const CodingCommOperations = () => {
 														onChange={(e) => setRsFieldMode(e.target.value as "default" | "advanced")}
 														className="w-56"
 														options={[
-															{ value: "default", label: "Default (AES 0x11B)" },
+															{ value: "default", label: "Default (0x11D)" },
 															{ value: "advanced", label: "Advanced (p(x))" },
 														]}
 													/>
@@ -715,7 +709,7 @@ export const CodingCommOperations = () => {
 										kind="coding.comm.rs.primitiveBits"
 										suggestedName="p_bits"
 										rows={2}
-										placeholder="e.g. 1,1,0,1,1,0,0,0,1"
+										placeholder="e.g. 1,0,1,1,1,0,0,0,1"
 										helpText="定数項→高次（x^0..x^8）の順に 0/1。長さ 9 で入力します。"
 									/>
 									{rsPrimitiveError ? <Text variant="xs" className="text-brand-danger">{rsPrimitiveError}</Text> : null}
@@ -778,12 +772,18 @@ export const CodingCommOperations = () => {
 									multeline
 									rows={5}
 									value={text}
-									onChange={(e) => setText(e.target.value)}
+									onChange={(e) => {
+										setText(e.target.value);
+										setResult(null);
+										setError(null);
+									}}
 									disabled={loading}
 								/>
 							</FormField>
-							<Text variant="xs" color="muted">
-								現在: {textBytesLen ?? "-"} byte（UTF-8）
+							<Text variant="xs" color={hasNonAscii ? "danger" : "muted"}>
+								{hasNonAscii
+									? "ASCII文字のみ使用できます。半角の英数字や記号を入力してください。"
+									: `現在: ${text.length} byte（ASCII）`}
 							</Text>
 						</Stack>
 					}

@@ -54,3 +54,14 @@
   expected_error:
     code: InvalidParameters
     message: point coordinates must be finite and non-negative
+
+# The first Huffman block of "hello hello hello" must survive shortened RS.
+- function: CodingApi::reed_solomon_encode
+  inputs: [8, 12, "72,85,70,1,0,0,0,0", ""]
+  expected: "29,5,145,125,72,85,70,1,0,0,0,0"
+- function: CodingApi::reed_solomon_decode_bm
+  inputs: [8, 12, "29,5,145,125,72,85,70,1,0,0,0,0", ""]
+  expected: "72,85,70,1,0,0,0,0"
+- function: CodingApi::reed_solomon_decode_bm
+  inputs: [8, 12, "29,5,145,125,73,84,70,1,0,0,0,0", ""]
+  expected: "72,85,70,1,0,0,0,0"

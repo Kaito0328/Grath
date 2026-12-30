@@ -461,10 +461,24 @@ fn parse_binary_poly(bits: &[u8], name: &str) -> Result<Vec<GFp<2>>> {
 }
 
 fn build_reed_solomon(k: usize, n: usize, primitive_px: &[u8]) -> Result<ReedSolomon> {
-    if primitive_px.is_empty() {
-        return ReedSolomon::new_auto(k, n);
+    // Each API symbol is a byte, even for short codewords. Use GF(256)
+    // with x^8 + x^4 + x^3 + x^2 + 1 (0x11D), low coefficient first.
+    let bits = if primitive_px.is_empty() {
+        &[1, 0, 1, 1, 1, 0, 0, 0, 1][..]
+    } else {
+        primitive_px
+    };
+    if bits.len() != 9 {
+        return Err(CodingError::InvalidParameters {
+            text: "byte symbols require a degree-8 modulus".into(),
+        });
     }
-    let field = FiniteField2m::new(&parse_binary_poly(primitive_px, "primitive_px")?);
+    let field = FiniteField2m::new(&parse_binary_poly(bits, "primitive_px")?);
+    if !primitive_px.is_empty() && (1..field.n).any(|i| field.alpha_pow(i) == 1) {
+        return Err(CodingError::InvalidParameters {
+            text: "primitive_px must generate all 255 nonzero symbols".into(),
+        });
+    }
     ReedSolomon::new_with_field(k, n, &field)
 }
 
