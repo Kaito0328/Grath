@@ -475,12 +475,24 @@ pub fn generate_ts_wrapper(
         }
     }
 
+    // Prefer the serialized DTO over the domain type when a manual WASM boundary exists.
+    let module = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../wasm/src")
+        .join(format!("{}_dto.rs", crate::to_rust_ident(target_crate)));
+    let wire_types = if module.try_exists()? {
+        crate::parser::wasm_dto_types(&module)?
+    } else {
+        Vec::new()
+    };
+    known_structs.extend(wire_types.iter().map(|ty| ty.name.clone()));
     let mut type_defs = Vec::new();
     for s in report.structs.iter().filter(|s| s.dto_candidate) {
         if s.name.ends_with("Error") || s.name == "Token" {
             continue;
         }
-        type_defs.push(generate_ts_type_def(s, &known_structs));
+        let name = dto_ts_name(&s.name);
+        let boundary = wire_types.iter().find(|ty| ty.name == name).unwrap_or(s);
+        type_defs.push(generate_ts_type_def(boundary, &known_structs));
     }
 
     // Parse wasm_lib.d.ts to find all dynamically generated and handcrafted Wasm exports

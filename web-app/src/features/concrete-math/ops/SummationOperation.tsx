@@ -11,7 +11,7 @@ import { Select } from "../../../design/baseComponents/Select";
 import {
     ConcreteMathHelper
 } from "@my-project/client-sdk/api/concreteMath";
-import type { RationalDTO as RationalDto, SymbolicExprDTO as SymbolicExprDto } from "@my-project/client-sdk/api/algebraicDtoApi";
+import type { SymbolicExprDTO as SymbolicExprDto } from "@my-project/client-sdk/api/algebraicDtoApi";
 import { SymbolicExpr } from "@my-project/client-sdk/api/algebraicApi";
 import { UnaryOperationLayout } from "../../../shared/layouts/UnaryOperationLayout";
 import { SymbolicExprOutput } from "../../algebraic/types/SymbolicExprOutput";
@@ -42,27 +42,18 @@ export const SummationOperation = () => {
     const [pendingSave, setPendingSave] = useState<{ value: string; latex?: string; kind: VariableKind } | null>(null);
 
     const toExpr = (raw: string): SymbolicExprDto => {
-        const text = (raw ?? "").trim() || "0";
-
-        const toRationalDto = (input: string): RationalDto => {
-            const safe = (input ?? "").trim() || "0";
-            const [numerRaw, denomRaw] = safe.split("/", 2);
-            const numer = (numerRaw ?? "").trim() || "0";
-            const denom = (denomRaw ?? "").trim() || "1";
-            return { numer, denom, dirty: false };
-        };
-
+        const text = raw.trim();
         if (/^[+-]?\d+\/[+-]?\d+$/.test(text)) {
-            const value = toRationalDto(text);
-            if (BigInt(value.denom) === BigInt(0)) throw new Error("分母に0は指定できません。");
-            return { kind: "Rational", value };
+            const [numer, denom] = text.split("/");
+            if (BigInt(denom) === BigInt(0)) throw new Error("分母に0は指定できません。");
+            return { kind: "Rational", numer, denom };
         }
         if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text)) {
             const decimals = text.split(".")[1]?.length ?? 0;
-            return { kind: "Rational", value: { numer: BigInt(text.replace(".", "")).toString(), denom: "1" + "0".repeat(decimals), dirty: false } };
+            return { kind: "Rational", numer: BigInt(text.replace(".", "")).toString(), denom: "1" + "0".repeat(decimals) };
         }
         if (!/^[a-zA-Z_]\w*$/.test(text)) throw new Error("数値、分数または変数名を入力してください。");
-        return { kind: "Symbol", value: text };
+        return { kind: "Symbol", name: text };
     };
 
     async function onCalculateSum() {
@@ -133,7 +124,7 @@ export const SummationOperation = () => {
                     </Stack>
                 )}
                 <Stack gap="xs">
-                    <Text variant="xs" weight="semibold" color="secondary">項数 (上限 n)</Text>
+                    <Text variant="xs" weight="semibold" color="secondary">上限 n（0 から n まで）</Text>
                     <Input className="w-24 h-10 px-3" value={n} onChange={(e) => setN(e.target.value)} />
                 </Stack>
             </Flex>

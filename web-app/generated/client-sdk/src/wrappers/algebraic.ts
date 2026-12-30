@@ -11,19 +11,18 @@ export type SymbolicComplexDto =
 
 
 export type SymbolicExprDto =
-  | { kind: "Rational"; value: RationalDto }
-  | { kind: "Symbol"; value: string }
-  | { kind: "Add"; value: SymbolicExprDto[] }
-  | { kind: "Mul"; value: SymbolicExprDto[] }
-  | { kind: "Pow"; value: [SymbolicExprDto, SymbolicExprDto] }
+  | { kind: "Rational"; numer: string; denom: string; }
+  | { kind: "Symbol"; name: string; }
+  | { kind: "Add"; terms: SymbolicExprDto[]; }
+  | { kind: "Mul"; factors: SymbolicExprDto[]; }
+  | { kind: "Pow"; base: SymbolicExprDto; exp: SymbolicExprDto; }
 ;
 
 
 export type RationalDto =
   {
-    numer: number | string;
-    denom: number | string;
-    dirty: boolean;
+    numer: string;
+    denom: string;
   };
 
 

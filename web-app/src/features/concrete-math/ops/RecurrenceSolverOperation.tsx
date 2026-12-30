@@ -88,14 +88,13 @@ export const RecurrenceSolverOperation = () => {
 
                     return {
                         numer,
-                        denom,
-                        dirty: false
+                        denom
                     };
                 };
 
                 const toRationalExpr = (raw: string, defaultNumer: string): SymbolicExprDto => ({
                     kind: "Rational",
-                    value: toRationalDto(raw, defaultNumer)
+                    ...toRationalDto(raw, defaultNumer)
                 });
 
                 const cDtos: RationalDto[] = coeffs.map((c) => toRationalDto(c, "0"));

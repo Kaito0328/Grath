@@ -53,6 +53,22 @@ impl<'a> ApiVisitor<'a> {
     }
 }
 
+/// Read the public wire types independently of the domain crate's internal types.
+pub(crate) fn wasm_dto_types(path: &Path) -> Result<Vec<StructInfo>> {
+    let file = syn::parse_file(&fs::read_to_string(path)?)?;
+    let config = InspectorConfig::default();
+    let mut visitor = ApiVisitor::new("wasm", &config);
+    visitor.set_current_crate("wasm".into());
+    for item in &file.items {
+        match item {
+            syn::Item::Struct(item) => visitor.visit_item_struct(item),
+            syn::Item::Enum(item) => visitor.visit_item_enum(item),
+            _ => {}
+        }
+    }
+    Ok(visitor.report.structs)
+}
+
 impl<'a, 'ast> Visit<'ast> for ApiVisitor<'a> {
     fn visit_item_struct(&mut self, node: &'ast ItemStruct) {
         // 現在のファイルがターゲットクレートでなければスキップ
